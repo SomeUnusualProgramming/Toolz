@@ -25,19 +25,19 @@ interface Props {
 }
 
 const categoryPaths: Record<CategoryId, ComponentChildren> = {
-  pdf: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12h1.5a1.5 1.5 0 0 1 0 3H9v2M13 12v5"/></>,
-  image: <><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-4.5-4.5L7 21"/></>,
-  video: <><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></>,
-  audio: <><path d="M4 14v-4M8 18V6M12 16V8M16 19V5M20 14v-4"/></>,
-  document: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></>,
-  developer: <><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></>,
-  business: <><path d="M4 19h16M6 16V9M10 16V5M14 16v-4M18 16v-7"/></>,
-  text: <><path d="M4 7h16M4 12h10M4 17h14"/></>,
+  pdf: <><path class="cat-primary" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path class="cat-detail" d="M14 3v5h5"/><path class="cat-detail" d="M9 12h1.5a1.5 1.5 0 0 1 0 3H9v2M13 12v5"/></>,
+  image: <><rect class="cat-frame" x="3" y="5" width="18" height="14" rx="2"/><circle class="cat-sun" cx="8.5" cy="10" r="1.5"/><path class="cat-primary cat-landscape" d="M3 17l5-4 4 3 4-5 5 6"/><path class="cat-accent" d="M3 17h18"/></>,
+  video: <><rect class="cat-primary" x="3" y="6" width="13" height="12" rx="2"/><path class="cat-accent" d="m16 10 5-3v10l-5-3z"/></>,
+  audio: <><path class="cat-primary" d="M4 14v-4M8 18V6M16 19V5"/><path class="cat-accent" d="M12 16V8M20 14v-4"/></>,
+  document: <><path class="cat-primary" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path class="cat-detail" d="M14 3v5h5"/><path class="cat-accent" d="M9 13h6M9 17h6"/></>,
+  developer: <><path class="cat-primary" d="m8 9-3 3 3 3M16 9l3 3-3 3"/><path class="cat-accent" d="M13 6l-2 12"/></>,
+  business: <><path class="cat-neutral" d="M4 19h16"/><path class="cat-primary" d="M6 16V9M10 16V5"/><path class="cat-accent" d="M14 16v-4M18 16v-7"/></>,
+  text: <><path class="cat-primary" d="M4 7h16M4 12h10"/><path class="cat-accent" d="M4 17h14"/></>,
 };
 
 function CategoryIcon({ category, className = '' }: { category: CategoryId; className?: string }) {
   return (
-    <svg class={`category-icon ${className}`} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class={`category-icon category-${category} ${className}`} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       {categoryPaths[category]}
     </svg>
   );
@@ -122,7 +122,7 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
               return (
                 <button
                   type="button"
-                  class={`category-filter-button${pressed ? ' is-selected' : ''}`}
+                  class={`category-filter-button category-filter-${category.id}${pressed ? ' is-selected' : ''}`}
                   aria-label={name}
                   title={name}
                   aria-pressed={pressed}
@@ -140,7 +140,7 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
               aria-pressed={favoritesOnly}
               onClick={() => setFavoritesOnly((current) => !current)}
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill={favoritesOnly ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
             </button>
@@ -166,7 +166,7 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
                   aria-label={`${item.name}: ${item.summary}`}
                   aria-current={item.id === currentActiveId ? 'page' : undefined}
                 >
-                  <ToolPreview id={item.id} compact />
+                  <ToolPreview id={item.id} category={item.category} compact />
                   <span class="catalog-row-copy">
                     <span class="catalog-row-name">{item.name}</span>
                   </span>

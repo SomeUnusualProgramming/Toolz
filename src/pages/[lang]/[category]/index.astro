@@ -56,7 +56,7 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, categoryPath(l, categ
         {tools.map((tool) => (
           <li>
             <a href={toolPath(lang, tool)} title={tool.meta[lang].summary}>
-              <ToolPreview id={tool.id} compact />
+              <ToolPreview id={tool.id} category={tool.category} compact />
               <span>
                 <strong>{tool.meta[lang].name}</strong>
                 <small>{tool.meta[lang].summary}</small>

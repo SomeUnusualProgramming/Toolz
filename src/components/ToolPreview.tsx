@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import type { CategoryId } from '../core/types';
 
 const previews: Record<string, ComponentChildren> = {
   'image-converter': (
@@ -104,13 +105,14 @@ const categoryPreviews: Record<string, ComponentChildren> = {
   text: <span class="category-art category-art-text"><b>Aa</b><i>abc</i><i>ABC</i></span>,
 };
 
-export default function ToolPreview({ id, compact = false }: { id: string; compact?: boolean }) {
+export default function ToolPreview({ id, category, compact = false }: { id: string; category?: CategoryId; compact?: boolean }) {
   const content = id.startsWith('category-')
     ? categoryPreviews[id.slice('category-'.length)]
     : previews[id];
+  const previewCategory = category ?? (id.startsWith('category-') ? id.slice('category-'.length) as CategoryId : undefined);
 
   return (
-    <span class={`tool-preview ${compact ? 'tool-preview-compact' : ''} preview-${id}`} aria-hidden="true">
+    <span class={`tool-preview ${previewCategory ? `preview-category-${previewCategory}` : ''} ${compact ? 'tool-preview-compact' : ''} preview-${id}`} aria-hidden="true">
       {content ?? <span class="preview-fallback">{id.slice(0, 3).toUpperCase()}</span>}
     </span>
   );

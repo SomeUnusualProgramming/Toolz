@@ -50,7 +50,7 @@ export default function SearchBox({ groups, strings }: { groups: Group[]; string
                     {g.items.map((item) => (
                       <li key={item.id}>
                         <a class="tile tile-tool" href={item.href} title={item.summary}>
-                          <ToolPreview id={item.id} />
+                          <ToolPreview id={item.id} category={item.category} />
                           <span class="tile-label">{item.name}</span>
                           <span class="tile-meta">{item.summary}</span>
                         </a>
