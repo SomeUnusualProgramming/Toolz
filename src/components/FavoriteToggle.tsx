@@ -11,7 +11,13 @@ export default function FavoriteToggle({ toolId, addLabel, removeLabel }: Props)
   const [favorite, setFavorite] = useState(false);
 
   useEffect(() => {
-    const sync = () => setFavorite(readFavoriteIds(window.localStorage).has(toolId));
+    const sync = () => {
+      try {
+        setFavorite(readFavoriteIds(window.localStorage).has(toolId));
+      } catch {
+        setFavorite(false);
+      }
+    };
     sync();
 
     const onStorage = (event: StorageEvent) => {
@@ -28,12 +34,16 @@ export default function FavoriteToggle({ toolId, addLabel, removeLabel }: Props)
   }, [toolId]);
 
   const toggle = () => {
-    const ids = readFavoriteIds(window.localStorage);
-    if (ids.has(toolId)) ids.delete(toolId);
-    else ids.add(toolId);
-    writeFavoriteIds(ids, window.localStorage);
-    setFavorite(ids.has(toolId));
-    window.dispatchEvent(new Event('toolz:favorites-change'));
+    try {
+      const ids = readFavoriteIds(window.localStorage);
+      if (ids.has(toolId)) ids.delete(toolId);
+      else ids.add(toolId);
+      writeFavoriteIds(ids, window.localStorage);
+      setFavorite(ids.has(toolId));
+      window.dispatchEvent(new Event('toolz:favorites-change'));
+    } catch {
+      /* ignore unavailable or corrupted storage */
+    }
   };
 
   return (

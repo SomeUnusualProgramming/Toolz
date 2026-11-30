@@ -1,33 +1,46 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { PDFDocument } from 'pdf-lib';
-import type { Lang } from '../../core/types';
+import type { Lang, ToolInput } from '../../core/types';
+import { format, formatSize } from '../../core/format';
+import { validateFiles, type FileIssue } from '../../core/validation';
+import Dropzone from '../../components/Dropzone';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
+
+const PDF_INPUT: ToolInput = {
+  accept: ['application/pdf', '.pdf'],
+  multiple: false,
+  maxSizeMB: 50,
+  label: { en: 'PDF', pl: 'PDF' },
+};
+
+const ISSUE_KEY: Record<FileIssue['reason'], string> = {
+  type: 'err_unsupported',
+  size: 'err_size',
+  empty: 'err_empty',
+  count: 'err_count',
+};
 
 const T = {
   en: {
     choose: 'Choose PDF',
-    fileHint: 'Accepts PDF files up to 50 MB.',
     pages: 'Page count',
+    singlePage: 'This PDF has 1 page.',
     from: 'From page',
     to: 'To page',
     range: 'Selected range',
     extract: 'Extract pages',
-    sizeError: 'The PDF is larger than 50 MB.',
-    emptyRange: 'Enter the pages you want to extract.',
     invalidRange: 'Check the range. Pages must be positive and exist in this PDF.',
     readError: 'Could not read this PDF.',
     done: 'The extracted PDF is ready.',
   },
   pl: {
     choose: 'Wybierz PDF',
-    fileHint: 'Obsługuje pliki PDF do 50 MB.',
     pages: 'Liczba stron',
+    singlePage: 'Ten plik PDF ma 1 stronę.',
     from: 'Od strony',
     to: 'Do strony',
     range: 'Wybrany zakres',
     extract: 'Wyodrębnij strony',
-    sizeError: 'PDF jest większy niż 50 MB.',
-    emptyRange: 'Wpisz strony, które chcesz wyodrębnić.',
     invalidRange: 'Sprawdź zakres. Numery stron muszą być dodatnie i istnieć w tym PDF.',
     readError: 'Nie udało się odczytać tego PDF.',
     done: 'Wyodrębniony PDF jest gotowy.',
@@ -41,7 +54,7 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
   const [from, setFrom] = useState(1);
   const [to, setTo] = useState(1);
   const [error, setError] = useState('');
-  const [result, setResult] = useState<{ name: string; url: string } | null>(null);
+  const [result, setResult] = useState<{ name: string; size: number; url: string } | null>(null);
   const [running, setRunning] = useState(false);
   const resultUrl = useRef<string | null>(null);
 
@@ -55,36 +68,38 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
     setResult(null);
   };
 
-  const selectFile = async (picked?: File) => {
-    if (!picked) return;
+  const selectFiles = async (picked: File[]) => {
     clearResult();
-    setError('');
+    setFile(null);
     setPageCount(0);
     setFrom(1);
     setTo(1);
-    const isPdf = picked.type === 'application/pdf' || picked.name.toLowerCase().endsWith('.pdf');
-    if (!isPdf) {
-      setFile(null);
-      setError(t.readError);
-    } else if (picked.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setError(t.sizeError);
-    } else {
-      setFile(picked);
-      try {
-        const document = await PDFDocument.load(await picked.arrayBuffer());
-        const count = document.getPageCount();
-        setPageCount(count);
-        setFrom(1);
-        setTo(count);
-      } catch {
+    const { ok, issues } = validateFiles(picked, PDF_INPUT);
+    if (issues.length > 0 && ok.length === 0) {
+      setError(issues.map((i) => format(strings[ISSUE_KEY[i.reason]], { file: i.file, size: PDF_INPUT.maxSizeMB })).join(' '));
+      return;
+    }
+    const chosen = ok[0];
+    if (!chosen) return;
+    setError(issues.length ? issues.map((i) => format(strings[ISSUE_KEY[i.reason]], { file: i.file, size: PDF_INPUT.maxSizeMB })).join(' ') : '');
+    try {
+      const document = await PDFDocument.load(await chosen.arrayBuffer());
+      const count = document.getPageCount();
+      if (count < 1) {
         setError(t.readError);
+        return;
       }
+      setFile(chosen);
+      setPageCount(count);
+      setFrom(1);
+      setTo(count);
+    } catch {
+      setError(t.readError);
     }
   };
 
   const extract = async () => {
-    if (!file) return;
+    if (!file || pageCount < 1) return;
     clearResult();
     setError('');
     setRunning(true);
@@ -99,10 +114,11 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
       const pages = await output.copyPages(source, indexes);
       pages.forEach((page) => output.addPage(page));
       const bytes = await output.save();
-      const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }));
+      const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
       const base = file.name.replace(/\.pdf$/i, '');
       resultUrl.current = url;
-      setResult({ name: `${base}-split.pdf`, url });
+      setResult({ name: `${base}-split.pdf`, size: blob.size, url });
     } catch {
       setError(t.readError);
     } finally {
@@ -113,23 +129,12 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
   return (
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
-        <label class="drop">
-          <input
-            class="sr-only"
-            type="file"
-            accept="application/pdf,.pdf"
-            disabled={running}
-            onChange={(e) => selectFile((e.currentTarget as HTMLInputElement).files?.[0])}
-          />
-          <span class="drop-title">{t.choose}</span>
-          <span>{strings.dropOr} <u>{strings.chooseFiles}</u></span>
-          <span class="drop-hint">{t.fileHint}</span>
-        </label>
-        {file && <p class="muted">{file.name}</p>}
+        <Dropzone input={PDF_INPUT} lang={lang} strings={strings} disabled={running} onFiles={(picked) => void selectFiles(picked)} />
+        {file && <p class="muted" style={{ marginTop: '0.5rem' }}>{file.name} ({formatSize(file.size)})</p>}
         {error && <p class="err" role="alert">{error}</p>}
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
-        {pageCount > 0 ? (
+        {pageCount > 1 ? (
           <>
             <p class="muted">{t.pages}: <strong>{pageCount}</strong></p>
             <div class="pdf-range-control">
@@ -141,8 +146,8 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
                 <div
                   class="pdf-range-selection"
                   style={{
-                    left: `${((from - 1) / Math.max(1, pageCount - 1)) * 100}%`,
-                    right: `${100 - ((to - 1) / Math.max(1, pageCount - 1)) * 100}%`,
+                    left: `${((from - 1) / (pageCount - 1)) * 100}%`,
+                    right: `${100 - ((to - 1) / (pageCount - 1)) * 100}%`,
                   }}
                 />
                 <input
@@ -152,6 +157,7 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
                   max={pageCount}
                   value={from}
                   disabled={running}
+                  style={{ zIndex: from > pageCount / 2 ? 4 : 2 }}
                   onInput={(event) => {
                     const value = Number((event.currentTarget as HTMLInputElement).value);
                     setFrom(Math.min(value, to));
@@ -166,6 +172,7 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
                   max={pageCount}
                   value={to}
                   disabled={running}
+                  style={{ zIndex: 3 }}
                   onInput={(event) => {
                     const value = Number((event.currentTarget as HTMLInputElement).value);
                     setTo(Math.max(value, from));
@@ -177,11 +184,13 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
             </div>
             <p class="pdf-range-summary">{t.range}: <strong>{from}–{to}</strong></p>
           </>
+        ) : pageCount === 1 ? (
+          <p class="muted">{t.singlePage}</p>
         ) : (
           <p class="muted">{t.choose}</p>
         )}
         <div class="actions">
-          <button class="btn" type="button" disabled={!file || running} onClick={extract}>
+          <button class="btn" type="button" disabled={!file || pageCount < 1 || running} onClick={extract}>
             {running ? strings.working.replace('{done}', '1').replace('{total}', '1') : t.extract}
           </button>
         </div>
@@ -190,9 +199,12 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
         {result ? (
           <div role="status">
             <p><strong>{t.done}</strong></p>
-            <div class="actions">
-              <a class="btn" href={result.url} download={result.name}>{strings.download}</a>
-            </div>
+            <ul class="files">
+              <li>
+                <span>{result.name} <span class="muted">({formatSize(result.size)})</span></span>
+                <a class="btn" href={result.url} download={result.name}>{strings.download}</a>
+              </li>
+            </ul>
           </div>
         ) : (
           <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>

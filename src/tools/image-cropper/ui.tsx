@@ -1,11 +1,28 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Lang } from '../../core/types';
+import type { Lang, ToolInput } from '../../core/types';
+import { ToolError } from '../../core/types';
 import { decode, encode, EXT, uniqueName } from '../../core/image-canvas';
+import { format, formatSize } from '../../core/format';
+import { validateFiles, type FileIssue } from '../../core/validation';
+import Dropzone from '../../components/Dropzone';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
+
+const CROP_INPUT: ToolInput = {
+  accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],
+  multiple: true,
+  maxSizeMB: 25,
+  label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP' },
+};
+
+const ISSUE_KEY: Record<FileIssue['reason'], string> = {
+  type: 'err_unsupported',
+  size: 'err_size',
+  empty: 'err_empty',
+  count: 'err_count',
+};
 
 const T = {
   en: {
-    choose: 'Choose images',
     format: 'Output format',
     same: 'Same as input',
     png: 'PNG',
@@ -16,9 +33,9 @@ const T = {
     download: 'Download',
     remove: 'Remove',
     empty: 'Choose one or more images.',
+    resizeHandle: 'Resize crop area',
   },
   pl: {
-    choose: 'Wybierz obrazy',
     format: 'Format wyniku',
     same: 'Jak wejściowy',
     png: 'PNG',
@@ -29,6 +46,7 @@ const T = {
     download: 'Pobierz',
     remove: 'Usuń',
     empty: 'Wybierz jeden lub więcej obrazów.',
+    resizeHandle: 'Zmień rozmiar obszaru przycinania',
   },
 } as const;
 
@@ -40,33 +58,49 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
   const [files, setFiles] = useState<File[]>([]);
   const [previewUrl, setPreviewUrl] = useState('');
   const [selection, setSelection] = useState<Selection>({ x: 0.18, y: 0.18, w: 0.64, h: 0.64 });
-  const [format, setFormat] = useState('same');
+  const [formatOpt, setFormatOpt] = useState('same');
   const [running, setRunning] = useState(false);
   const [error, setError] = useState('');
-  const [results, setResults] = useState<{ name: string; url: string }[]>([]);
+  const [errorStage, setErrorStage] = useState<'input' | 'configuration'>('input');
+  const [results, setResults] = useState<{ name: string; size: number; url: string }[]>([]);
   const previewRef = useRef<HTMLDivElement | null>(null);
+  const resultUrls = useRef<string[]>([]);
   const drag = useRef<{ mode: DragMode; px: number; py: number; start: Selection } | null>(null);
+
+  const clearResults = () => {
+    resultUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    resultUrls.current = [];
+    setResults([]);
+  };
 
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
 
-  const clearResults = () => {
-    results.forEach((item) => URL.revokeObjectURL(item.url));
-    setResults([]);
+  useEffect(() => () => {
+    resultUrls.current.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
+
+  const addFiles = (picked: File[]) => {
+    clearResults();
+    const { ok, issues } = validateFiles([...files, ...picked], CROP_INPUT);
+    setFiles(ok);
+    if (ok[0] && ok[0] !== files[0]) {
+      setPreviewUrl(URL.createObjectURL(ok[0]));
+    } else if (!ok[0]) {
+      setPreviewUrl('');
+    }
+    setErrorStage('input');
+    setError(issues.length ? issues.map((i) => format(strings[ISSUE_KEY[i.reason]], { file: i.file, size: CROP_INPUT.maxSizeMB })).join(' ') : '');
   };
 
-  const selectFiles = (picked: File[]) => {
+  const removeFile = (index: number) => {
     clearResults();
-    const valid = picked.filter((file) => file.type.startsWith('image/') && file.size <= 25 * 1024 * 1024);
-    setFiles(valid);
-    if (!valid[0]) {
-      setPreviewUrl('');
-      setError(t.empty);
-      return;
+    const next = files.filter((_, i) => i !== index);
+    setFiles(next);
+    if (index === 0) {
+      setPreviewUrl(next[0] ? URL.createObjectURL(next[0]) : '');
     }
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(URL.createObjectURL(valid[0]));
     setError('');
   };
 
@@ -109,7 +143,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
   const stopDrag = () => { drag.current = null; };
 
   const outputType = (file: File) => {
-    if (format !== 'same') return format;
+    if (formatOpt !== 'same') return formatOpt;
     if (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/webp') return file.type;
     return 'image/png';
   };
@@ -119,7 +153,8 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
     clearResults();
     setRunning(true);
     setError('');
-    const nextResults: { name: string; url: string }[] = [];
+    setErrorStage('configuration');
+    const nextResults: { name: string; size: number; url: string }[] = [];
     const used = new Set<string>();
     try {
       for (const file of files) {
@@ -132,7 +167,10 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
         canvas.width = sw;
         canvas.height = sh;
         const context = canvas.getContext('2d');
-        if (!context) throw new Error('canvas');
+        if (!context) {
+          bitmap.close();
+          throw new ToolError('encode_failed', file.name);
+        }
         const type = outputType(file);
         if (type === 'image/jpeg') {
           context.fillStyle = '#ffffff';
@@ -144,11 +182,17 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
         const extension = EXT[type] ?? 'png';
         const base = file.name.replace(/\.[^.]+$/, '');
         const name = uniqueName(`${base}-cropped`, extension, used);
-        nextResults.push({ name, url: URL.createObjectURL(blob) });
+        const url = URL.createObjectURL(blob);
+        resultUrls.current.push(url);
+        nextResults.push({ name, size: blob.size, url });
       }
       setResults(nextResults);
-    } catch {
-      setError(strings.err_unknown);
+    } catch (e) {
+      nextResults.forEach((item) => URL.revokeObjectURL(item.url));
+      resultUrls.current = [];
+      const code = e instanceof ToolError ? e.code : 'unknown';
+      const detail = e instanceof ToolError ? (e.detail ?? '') : '';
+      setError(format(strings[`err_${code}`] ?? strings.err_unknown, { file: detail }));
     } finally {
       setRunning(false);
     }
@@ -157,28 +201,18 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
   return (
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
-        <label class="drop">
-          <input
-            class="sr-only"
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp"
-            multiple
-            onChange={(e) => selectFiles(Array.from((e.currentTarget as HTMLInputElement).files ?? []))}
-          />
-          <span class="drop-title">{t.choose}</span>
-          <span>{strings.dropOr} <u>{strings.chooseFiles}</u></span>
-          <span class="drop-hint">PNG, JPG, WebP, GIF, BMP · 25 MB</span>
-        </label>
+        <Dropzone input={CROP_INPUT} lang={lang} strings={strings} disabled={running} onFiles={addFiles} />
         {files.length > 0 && (
           <ul class="files">
             {files.map((file, index) => (
               <li key={`${file.name}-${index}`}>
-                <span>{file.name}</span>
-                <button type="button" class="btn btn-quiet" onClick={() => selectFiles(files.filter((_, i) => i !== index))}>{t.remove}</button>
+                <span>{file.name} <span class="muted">({formatSize(file.size)})</span></span>
+                <button type="button" class="btn btn-quiet" disabled={running} onClick={() => removeFile(index)}>{t.remove}</button>
               </li>
             ))}
           </ul>
         )}
+        {error && errorStage === 'input' && <p class="err" role="alert">{error}</p>}
       </WorkflowStage>
 
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
@@ -205,7 +239,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
                 <button
                   type="button"
                   class="crop-resize-handle"
-                  aria-label="Resize crop"
+                  aria-label={t.resizeHandle}
                   onPointerDown={(event) => {
                     event.stopPropagation();
                     startDrag(event as unknown as PointerEvent, 'resize');
@@ -226,30 +260,33 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
               ['image/jpeg', t.jpg],
               ['image/webp', t.webp],
             ] as const).map(([value, label]) => (
-              <button type="button" key={value} aria-pressed={format === value} onClick={() => setFormat(value)}>
+              <button type="button" key={value} aria-pressed={formatOpt === value} onClick={() => setFormatOpt(value)}>
                 {label}
               </button>
             ))}
           </div>
         </div>
-        {error && <p class="err" role="alert">{error}</p>}
+        {error && errorStage === 'configuration' && <p class="err" role="alert">{error}</p>}
         <div class="actions">
           <button type="button" class="btn" disabled={!previewUrl || running} onClick={crop}>
-            {running ? strings.working.replace('{done}', '1').replace('{total}', '1') : t.crop}
+            {running ? strings.working.replace('{done}', '1').replace('{total}', String(files.length)) : t.crop}
           </button>
         </div>
       </WorkflowStage>
 
       <WorkflowStage step={3} title={strings.workflowOutput}>
         {results.length ? (
-          <ul class="files">
-            {results.map((result) => (
-              <li key={result.url}>
-                <span>{result.name}</span>
-                <a class="btn" href={result.url} download={result.name}>{t.download}</a>
-              </li>
-            ))}
-          </ul>
+          <div role="status">
+            <p><strong>{t.ready}</strong></p>
+            <ul class="files">
+              {results.map((result) => (
+                <li key={result.url}>
+                  <span>{result.name} <span class="muted">({formatSize(result.size)})</span></span>
+                  <a class="btn" href={result.url} download={result.name}>{t.download}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : (
           <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>
         )}

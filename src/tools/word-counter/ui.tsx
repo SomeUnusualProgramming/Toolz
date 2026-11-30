@@ -6,6 +6,7 @@ import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 const T = {
   en: {
     input: 'Your text',
+    placeholder: 'Paste or type text…',
     chars: 'Characters',
     charsNo: 'Characters (no spaces)',
     words: 'Words',
@@ -18,6 +19,7 @@ const T = {
   },
   pl: {
     input: 'Twój tekst',
+    placeholder: 'Wklej lub wpisz tekst…',
     chars: 'Znaki',
     charsNo: 'Znaki (bez spacji)',
     words: 'Słowa',
@@ -45,7 +47,7 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
             id="wc-input"
             value={text}
             onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)}
-            placeholder={lang === 'pl' ? 'Wklej lub wpisz tekst…' : 'Paste or type text…'}
+            placeholder={t.placeholder}
           />
         </div>
         <div class="actions">

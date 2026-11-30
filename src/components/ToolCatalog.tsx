@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { SearchItem } from '../core/search';
-import { normalize } from '../core/search';
-import { categoriesWithTools } from '../core/registry';
-import { categoryById } from '../core/categories';
+import { searchTools, type SearchItem } from '../core/search';
+import { CATEGORIES, categoryById } from '../core/categories';
 import type { CategoryId, Lang } from '../core/types';
 import type { ComponentChildren } from 'preact';
 import ToolPreview from './ToolPreview';
@@ -57,24 +55,40 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
   const [filtersLoadedFor, setFiltersLoadedFor] = useState<Lang | null>(null);
 
   useEffect(() => {
-    const filters = readCatalogFilters(window.sessionStorage, lang);
-    setQuery(filters.query);
-    setSelectedCategories(new Set(filters.categories));
-    setFavoritesOnly(filters.favoritesOnly);
+    try {
+      const filters = readCatalogFilters(window.sessionStorage, lang);
+      setQuery(filters.query);
+      setSelectedCategories(new Set(filters.categories));
+      setFavoritesOnly(filters.favoritesOnly);
+    } catch {
+      setQuery('');
+      setSelectedCategories(new Set());
+      setFavoritesOnly(false);
+    }
     setFiltersLoadedFor(lang);
   }, [lang]);
 
   useEffect(() => {
     if (filtersLoadedFor !== lang) return;
-    writeCatalogFilters(
-      { query, categories: [...selectedCategories], favoritesOnly },
-      window.sessionStorage,
-      lang,
-    );
+    try {
+      writeCatalogFilters(
+        { query, categories: [...selectedCategories], favoritesOnly },
+        window.sessionStorage,
+        lang,
+      );
+    } catch {
+      /* ignore unavailable or quota-exceeded storage */
+    }
   }, [query, selectedCategories, favoritesOnly, filtersLoadedFor, lang]);
 
   useEffect(() => {
-    const sync = () => setFavoriteIds(readFavoriteIds(window.localStorage));
+    const sync = () => {
+      try {
+        setFavoriteIds(readFavoriteIds(window.localStorage));
+      } catch {
+        setFavoriteIds(new Set());
+      }
+    };
     sync();
     const onStorage = (event: StorageEvent) => {
       if (event.key === FAVORITES_STORAGE_KEY) sync();
@@ -100,12 +114,10 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
     : activeId;
 
   const shown = useMemo(() => {
-    const tokens = normalize(query).split(/\s+/).filter(Boolean);
-    return items.filter((item) => {
-      if (!matchesCatalogFilters(item.id, item.category, selectedCategories, favoriteIds, favoritesOnly)) return false;
-      const haystack = normalize(`${item.name} ${item.summary} ${item.keywords.join(' ')}`);
-      return tokens.every((token) => haystack.includes(token));
-    });
+    const filtered = items.filter((item) =>
+      matchesCatalogFilters(item.id, item.category, selectedCategories, favoriteIds, favoritesOnly),
+    );
+    return searchTools(filtered, query);
   }, [items, query, selectedCategories, favoritesOnly, favoriteIds]);
 
   const toggleCategory = (id: CategoryId) => {
@@ -117,7 +129,10 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
     });
   };
 
-  const availableCategories = categoriesWithTools();
+  const availableCategories = useMemo(
+    () => CATEGORIES.filter((category) => items.some((item) => item.category === category.id)),
+    [items],
+  );
 
   return (
     <aside class="tool-catalog" aria-label={strings.searchLabel}>

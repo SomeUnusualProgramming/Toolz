@@ -70,6 +70,21 @@ const { label, closeLabel, howTo, faq, steps, faqItems } = Astro.props;
       }) as EventListener);
     });
   };
+  if (!(window as unknown as { __toolzHelpClick?: boolean }).__toolzHelpClick) {
+    (window as unknown as { __toolzHelpClick?: boolean }).__toolzHelpClick = true;
+    document.addEventListener('click', (event) => {
+      document.querySelectorAll('[data-help-panel]').forEach((panel) => {
+        const dialog = panel.querySelector<HTMLElement>('.help-dialog');
+        const launcher = panel.querySelector<HTMLButtonElement>('.help-launcher');
+        if (!dialog || !launcher || dialog.hidden) return;
+        if (event.target instanceof Node && !panel.contains(event.target)) {
+          dialog.hidden = true;
+          launcher.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('help-open');
+        }
+      });
+    });
+  }
   setupHelpPanels();
   document.addEventListener('astro:page-load', setupHelpPanels);
 </script>

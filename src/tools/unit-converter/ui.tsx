@@ -32,8 +32,8 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
   const [to, setTo] = useState('km');
   const units = UNIT_CATEGORIES[category].units;
   const parseValue = (raw: string) => {
-    const normalized = lang === 'pl' && !raw.includes('.') ? raw.replace(',', '.') : raw;
-    return normalized.trim() === '' ? Number.NaN : Number(normalized);
+    const normalized = raw.trim().replace(/\s/g, '').replace(',', '.');
+    return normalized === '' ? Number.NaN : Number(normalized);
   };
   const result = convertUnit(parseValue(value), category, from, to);
   const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 8 });

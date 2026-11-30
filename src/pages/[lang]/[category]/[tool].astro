@@ -25,6 +25,9 @@ const t = strings[lang];
 const tool = getTool(toolId)!;
 const content = getContent(toolId, lang);
 const category = categoryById(tool.category);
+const relatedTools = tool.related
+  .map((id) => getTool(id))
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 const path = toolPath(lang, tool);
 const alternates = Object.fromEntries(LANGS.map((l) => [l, toolPath(l, tool)])) as Record<Lang, string>;
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -56,6 +59,7 @@ const jsonLd = [
   <div class="workspace-grid">
     <ToolCatalog
       client:load
+      transition:persist={`catalog-${lang}`}
       items={catalogItems}
       activeId={tool.id}
       lang={lang}
@@ -84,6 +88,16 @@ const jsonLd = [
         <p class="tool-summary">{content.intro}</p>
       </header>
       <ToolRunner client:load toolId={tool.id} lang={lang} strings={t} />
+      {relatedTools.length > 0 && (
+        <nav class="related-tools" aria-label={t.related}>
+          <span class="related-label">{t.related}:</span>
+          <ul>
+            {relatedTools.map((entry) => (
+              <li><a href={toolPath(lang, entry)}>{entry.meta[lang].name}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </section>
   </div>
   <HelpPanel

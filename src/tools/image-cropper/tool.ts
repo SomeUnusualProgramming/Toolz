@@ -1,7 +1,5 @@
 import { defineTool } from '../../core/types';
 
-const formats = { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP' };
-
 export default defineTool({
   id: 'image-cropper',
   category: 'image',
@@ -17,11 +15,5 @@ export default defineTool({
     pl: ['przytnij', 'wytnij', 'kadruj', 'obraz', 'zdjęcie', 'png', 'jpg', 'webp'],
   },
   related: ['image-resizer', 'image-compressor'],
-  input: {
-    accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],
-    multiple: true,
-    maxSizeMB: 25,
-    label: formats,
-  },
   ui: () => import('./ui'),
 });

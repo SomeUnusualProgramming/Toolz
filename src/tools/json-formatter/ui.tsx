@@ -6,6 +6,7 @@ import { downloadText } from '../../core/download';
 const T = {
   en: {
     input: 'JSON',
+    output: 'Output',
     indent: 'Indent',
     format: 'Beautify',
     minify: 'Minify',
@@ -17,6 +18,7 @@ const T = {
   },
   pl: {
     input: 'JSON',
+    output: 'Wynik',
     indent: 'Wcięcie',
     format: 'Upiększ',
     minify: 'Minifikuj',
@@ -110,7 +112,7 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
             <input
               id="json-indent"
               type="range"
-              min={0}
+              min={1}
               max={8}
               step={1}
               value={indent}
@@ -125,7 +127,7 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
       </WorkflowStage>
       <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
-          <label for="json-output">{t.input}</label>
+          <label for="json-output">{t.output}</label>
           <textarea id="json-output" spellcheck={false} readOnly value={output} placeholder={strings.workflowOutputEmpty} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}

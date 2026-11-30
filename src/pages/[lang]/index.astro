@@ -28,6 +28,7 @@ const jsonLd = [
   <div class="workspace-grid">
     <ToolCatalog
       client:load
+      transition:persist={`catalog-${lang}`}
       items={tools}
       lang={lang}
       strings={{

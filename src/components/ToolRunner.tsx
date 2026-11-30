@@ -43,6 +43,12 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
 
   useEffect(() => {
     const load = loaders[`../tools/${toolId}/tool.ts`];
+    setDef(null);
+    setCustom(null);
+    setFiles([]);
+    setStatus('idle');
+    setError(null);
+    releaseResults();
     if (!load) {
       setError(strings.err_unknown);
       setErrorStage('input');
@@ -67,6 +73,7 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
       cancelled = true;
       abort.current?.abort();
       urls.current.forEach((u) => URL.revokeObjectURL(u));
+      urls.current = [];
     };
   }, [toolId]);
 
@@ -133,7 +140,8 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
     }
   };
 
-  const setOption = (key: string, value: string | number) => setOptions({ ...options, [key]: value });
+  const setOption = (key: string, value: string | number) =>
+    setOptions((prev) => ({ ...prev, [key]: value }));
   const running = status === 'running';
 
   return (

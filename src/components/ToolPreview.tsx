@@ -119,22 +119,11 @@ const previews: Record<string, PreviewFactory> = {
   ),
 };
 
-const categoryPreviews: Record<string, PreviewFactory> = {
-  image: () => <span class="category-art category-art-image"><i /><b>JPG</b><b>PNG</b></span>,
-  document: () => <span class="category-art category-art-document"><i /><i /><i /></span>,
-  developer: () => <span class="category-art category-art-developer"><i>{'{ }'}</i><b>01</b><b>02</b></span>,
-  business: () => <span class="category-art category-art-business"><i /><b>32%</b><span /></span>,
-  text: () => <span class="category-art category-art-text"><b>Aa</b><i>abc</i><i>ABC</i></span>,
-};
-
 export default function ToolPreview({ id, category, compact = false }: { id: string; category?: CategoryId; compact?: boolean }) {
-  const content = id.startsWith('category-')
-    ? categoryPreviews[id.slice('category-'.length)]?.()
-    : previews[id]?.();
-  const previewCategory = category ?? (id.startsWith('category-') ? id.slice('category-'.length) as CategoryId : undefined);
+  const content = previews[id]?.();
 
   return (
-    <span class={`tool-preview ${previewCategory ? `preview-category-${previewCategory}` : ''} ${compact ? 'tool-preview-compact' : ''} preview-${id}`} aria-hidden="true">
+    <span class={`tool-preview ${category ? `preview-category-${category}` : ''} ${compact ? 'tool-preview-compact' : ''} preview-${id}`} aria-hidden="true">
       {content ?? <span class="preview-fallback">{id.slice(0, 3).toUpperCase()}</span>}
     </span>
   );
