@@ -160,7 +160,7 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
           {def.options && (
             <div class="opts">
               {def.options.map((o) => (
-                <div class="field" key={o.key}>
+                <div class={`field option-field option-field-${o.type}${o.key.toLowerCase().includes('format') ? ' option-field-format' : ''}`} key={o.key}>
                   <label for={`opt-${o.key}`}>
                     {o.label[lang]}
                     {o.type === 'range' && <>: <output>{String(options[o.key])}</output></>}

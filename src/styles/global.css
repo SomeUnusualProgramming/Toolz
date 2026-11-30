@@ -725,6 +725,236 @@ progress { flex: 1; height: 0.65rem; accent-color: var(--accent); }
 .compress-bar { width: 76%; height: 0.22rem; overflow: hidden; background: #38443b; border-radius: 2px; }
 .compress-bar i { display: block; width: 60%; height: 100%; background: var(--visual-accent); border-radius: inherit; }
 .preview-compress strong { color: var(--visual-accent); font: 700 0.56rem/1 var(--font); }
+.preview-crop { display: grid; place-items: center; gap: 0.1rem; }
+.crop-frame {
+  position: relative;
+  width: 1.85rem;
+  height: 1.25rem;
+  border: 1px solid #91b9a3;
+  background:
+    linear-gradient(135deg, transparent 48%, rgb(115 186 255 / 55%) 49%, rgb(115 186 255 / 55%) 51%, transparent 52%);
+}
+.crop-frame::before,
+.crop-frame::after {
+  position: absolute;
+  content: '';
+  inset: 0.22rem;
+  border: 1px dashed var(--visual-accent);
+}
+.crop-frame i,
+.crop-frame b {
+  position: absolute;
+  z-index: 2;
+  width: 0.32rem;
+  height: 0.32rem;
+  background: var(--visual-accent);
+  border: 1px solid #20322a;
+  border-radius: 50%;
+}
+.crop-frame i { left: 0.12rem; top: 0.12rem; }
+.crop-frame b { right: 0.12rem; bottom: 0.12rem; }
+.preview-crop strong { color: var(--visual-accent); font-size: 0.48rem; letter-spacing: 0.12em; }
+.preview-pdf-merger,
+.preview-pdf-splitter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  width: 100%;
+}
+.pdf-page {
+  width: 1.28rem;
+  height: 1.62rem;
+  display: grid;
+  place-items: center;
+  color: #fff3f3;
+  background: #7c3f3f;
+  border: 1px solid var(--visual-accent);
+  border-radius: 0.12rem;
+  font: 700 0.58rem/1 var(--font);
+}
+.pdf-page-back { transform: rotate(-7deg); opacity: 0.65; }
+.pdf-page-front { margin-left: -0.85rem; transform: rotate(4deg); }
+.preview-pdf-merger i { z-index: 2; margin-left: -0.2rem; color: var(--visual-accent); font-size: 0.8rem; font-style: normal; }
+.preview-pdf-splitter i { color: var(--visual-accent); font-style: normal; }
+.preview-pdf-splitter b {
+  display: grid;
+  min-width: 1.28rem;
+  height: 1.62rem;
+  place-items: center;
+  color: #fff3f3;
+  background: #7c3f3f;
+  border: 1px solid var(--visual-accent);
+  border-radius: 0.12rem;
+  font-size: 0.48rem;
+}
+.option-field-format { grid-column: 1 / -1; }
+.crop-preview-wrap {
+  width: 100%;
+  max-height: 19rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+  background: #0d1013;
+  border: 1px solid var(--border);
+  border-radius: 0.42rem;
+}
+.crop-preview {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  max-height: 19rem;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+.crop-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 19rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+.crop-selection {
+  position: absolute;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 58%);
+  cursor: move;
+  touch-action: none;
+}
+.crop-selection::before,
+.crop-selection::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+}
+.crop-selection::before {
+  left: 33.333%;
+  width: 33.333%;
+  height: 100%;
+  border-left: 1px solid rgb(255 255 255 / 55%);
+  border-right: 1px solid rgb(255 255 255 / 55%);
+}
+.crop-selection::after {
+  top: 33.333%;
+  width: 100%;
+  height: 33.333%;
+  border-top: 1px solid rgb(255 255 255 / 55%);
+  border-bottom: 1px solid rgb(255 255 255 / 55%);
+}
+.crop-resize-handle {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.4rem;
+  z-index: 3;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  background: var(--accent);
+  border: 2px solid #10201d;
+  border-radius: 50%;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.crop-format {
+  width: 100%;
+  max-width: none;
+}
+.crop-format .option-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+}
+.crop-format .option-buttons button {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+}
+.pdf-range-control {
+  margin-top: 0.4rem;
+}
+.pdf-range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.pdf-range-labels strong { color: var(--text); }
+.pdf-range-track {
+  position: relative;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+}
+.pdf-range-track::before {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.32rem;
+  content: '';
+  background: #39434b;
+  border-radius: 999px;
+}
+.pdf-range-selection {
+  position: absolute;
+  z-index: 1;
+  height: 0.32rem;
+  background: var(--accent);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.pdf-range-track input[type='range'] {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  width: 100%;
+  height: 2.2rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.pdf-range-track input[type='range']::-webkit-slider-runnable-track {
+  height: 0.32rem;
+  background: transparent;
+}
+.pdf-range-track input[type='range']::-webkit-slider-thumb {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: -0.42rem;
+  appearance: none;
+  background: var(--accent);
+  border: 2px solid #10201d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent);
+  pointer-events: auto;
+  cursor: grab;
+}
+.pdf-range-track input[type='range']::-moz-range-track {
+  height: 0.32rem;
+  background: transparent;
+}
+.pdf-range-track input[type='range']::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  background: var(--accent);
+  border: 2px solid #10201d;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+}
+.pdf-range-summary {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+}
+.pdf-range-summary strong { color: var(--text); }
 .preview-formats { gap: 0.32rem; }
 .format-chip { display: grid; place-items: center; width: 1.18rem; height: 1.28rem; color: #f1f3f5; font: 700 0.58rem/1 var(--font); border: 1px solid #73604a; border-radius: 0.18rem; background: #3b3024; }
 .format-png { color: #c6dcff; border-color: #506684; background: #283548; }

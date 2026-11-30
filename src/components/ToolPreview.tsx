@@ -24,6 +24,26 @@ const previews: Record<string, PreviewFactory> = {
       <strong>−64%</strong>
     </span>
   ),
+  'image-cropper': () => (
+    <span class="preview-crop">
+      <span class="crop-frame"><i /><b /></span>
+      <strong>CROP</strong>
+    </span>
+  ),
+  'pdf-merger': () => (
+    <span class="preview-pdf-merger">
+      <span class="pdf-page pdf-page-back">1</span>
+      <span class="pdf-page pdf-page-front">2</span>
+      <i aria-hidden="true">+</i>
+    </span>
+  ),
+  'pdf-splitter': () => (
+    <span class="preview-pdf-splitter">
+      <span class="pdf-page">3</span>
+      <i aria-hidden="true">→</i>
+      <b>PDF</b>
+    </span>
+  ),
   'json-formatter': () => (
     <span class="preview-code">
       <span>&#123;</span>
