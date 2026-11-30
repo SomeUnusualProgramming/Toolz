@@ -6,6 +6,7 @@ import { categoryById } from '../core/categories';
 import type { CategoryId, Lang } from '../core/types';
 import type { ComponentChildren } from 'preact';
 import ToolPreview from './ToolPreview';
+import { FAVORITES_STORAGE_KEY, matchesFavoriteFilter, readFavoriteIds } from '../core/favorites';
 
 interface Props {
   items: SearchItem[];
@@ -18,6 +19,8 @@ interface Props {
     noResults: string;
     categoryFilterLabel: string;
     noCategoryResults: string;
+    favoritesFilterLabel: string;
+    noFavoritesResults: string;
   };
 }
 
@@ -44,6 +47,23 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
   const [query, setQuery] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<Set<CategoryId>>(new Set());
   const [currentPath, setCurrentPath] = useState('');
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    const sync = () => setFavoriteIds(readFavoriteIds(window.localStorage));
+    sync();
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === FAVORITES_STORAGE_KEY) sync();
+    };
+    const onFavoritesChange = () => sync();
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('toolz:favorites-change', onFavoritesChange);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('toolz:favorites-change', onFavoritesChange);
+    };
+  }, []);
 
   useEffect(() => {
     const updatePath = () => setCurrentPath(window.location.pathname);
@@ -60,10 +80,11 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
     return items.filter((item) => {
       if (selectedCategories.size > 0 && !selectedCategories.has(item.category)) return false;
+      if (!matchesFavoriteFilter(item.id, favoriteIds, favoritesOnly)) return false;
       const haystack = normalize(`${item.name} ${item.summary} ${item.keywords.join(' ')}`);
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [items, query, selectedCategories]);
+  }, [items, query, selectedCategories, favoritesOnly, favoriteIds]);
 
   const toggleCategory = (id: CategoryId) => {
     setSelectedCategories((current) => {
@@ -111,13 +132,29 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
                 </button>
               );
             })}
+            <button
+              type="button"
+              class={`category-filter-button favorite-filter-button${favoritesOnly ? ' is-selected' : ''}`}
+              aria-label={strings.favoritesFilterLabel}
+              title={strings.favoritesFilterLabel}
+              aria-pressed={favoritesOnly}
+              onClick={() => setFavoritesOnly((current) => !current)}
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill={favoritesOnly ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </button>
           </div>
         )}
       </div>
       <nav class="catalog-list" aria-label={strings.searchLabel}>
         {shown.length === 0 ? (
           <p class="catalog-empty" role="status">
-            {query ? strings.noResults.replace('{q}', query) : strings.noCategoryResults}
+            {favoritesOnly && favoriteIds.size === 0
+              ? strings.noFavoritesResults
+              : query
+                ? strings.noResults.replace('{q}', query)
+                : strings.noCategoryResults}
           </p>
         ) : (
           <ul>
