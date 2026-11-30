@@ -21,6 +21,10 @@ const T = {
     markupOut: 'Markup',
     empty: 'Enter a cost and a value to see the result.',
     invalid: 'Check the numbers: cost cannot be negative, the price must be above zero and the margin below 100%.',
+    invalidNumber: 'Enter a valid decimal number.',
+    invalidCost: 'Cost cannot be negative.',
+    invalidValue: 'Check the value for this calculation.',
+    invalidVat: 'VAT must be zero or greater.',
   },
   pl: {
     mode: 'Co już wiesz?',
@@ -39,6 +43,10 @@ const T = {
     markupOut: 'Narzut',
     empty: 'Wpisz koszt i wartość, aby zobaczyć wynik.',
     invalid: 'Sprawdź liczby: koszt nie może być ujemny, cena musi być większa od zera, a marża mniejsza niż 100%.',
+    invalidNumber: 'Wpisz poprawną liczbę dziesiętną.',
+    invalidCost: 'Koszt nie może być ujemny.',
+    invalidValue: 'Sprawdź wartość dla tego obliczenia.',
+    invalidVat: 'VAT musi być równy zero lub większy.',
   },
 } as const;
 
@@ -53,6 +61,17 @@ export default function MarginCalculator({ lang, strings }: { lang: Lang; string
   const percent = (n: number | null) => (n === null ? '—' : `${number.format(n)}${lang === 'pl' ? ' %' : '%'}`);
 
   const touched = cost.trim() !== '' && value.trim() !== '';
+  const costNum = parseNum(cost);
+  const valueNum = parseNum(value);
+  const vatNum = parseNum(vat);
+  const costInvalid = cost.trim() !== '' && (!Number.isFinite(costNum) || costNum < 0);
+  const valueInvalid = value.trim() !== '' && (
+    !Number.isFinite(valueNum)
+    || (mode === 'price' && valueNum <= 0)
+    || (mode === 'margin' && valueNum >= 100)
+    || (mode === 'markup' && valueNum <= -100)
+  );
+  const vatInvalid = vat.trim() !== '' && (!Number.isFinite(vatNum) || vatNum < 0);
   const result = touched ? calculate(mode, parseNum(cost), parseNum(value)) : null;
   const gross = result ? withVat(result.price, parseNum(vat)) : null;
   const valueLabel = mode === 'price' ? t.valPrice : mode === 'margin' ? t.valMargin : t.valMarkup;
@@ -63,11 +82,19 @@ export default function MarginCalculator({ lang, strings }: { lang: Lang; string
         <div class="opts">
           <div class="field">
             <label for="mc-cost">{t.cost}</label>
-            <input id="mc-cost" type="text" inputMode="decimal" autoComplete="off" value={cost} onInput={(e) => setCost((e.currentTarget as HTMLInputElement).value)} />
+            <input id="mc-cost" type="text" inputMode="decimal" autoComplete="off" value={cost}
+              aria-invalid={costInvalid ? 'true' : 'false'}
+              aria-describedby={costInvalid ? 'mc-cost-error' : undefined}
+              onInput={(e) => setCost((e.currentTarget as HTMLInputElement).value)} />
+            {costInvalid && <p id="mc-cost-error" class="field-error" role="alert">{t.invalidCost}</p>}
           </div>
           <div class="field">
             <label for="mc-value">{valueLabel}</label>
-            <input id="mc-value" type="text" inputMode="decimal" autoComplete="off" value={value} onInput={(e) => setValue((e.currentTarget as HTMLInputElement).value)} />
+            <input id="mc-value" type="text" inputMode="decimal" autoComplete="off" value={value}
+              aria-invalid={valueInvalid ? 'true' : 'false'}
+              aria-describedby={valueInvalid ? 'mc-value-error' : undefined}
+              onInput={(e) => setValue((e.currentTarget as HTMLInputElement).value)} />
+            {valueInvalid && <p id="mc-value-error" class="field-error" role="alert">{t.invalidValue}</p>}
           </div>
         </div>
         <div class="opts">
@@ -85,7 +112,11 @@ export default function MarginCalculator({ lang, strings }: { lang: Lang; string
           </div>
           <div class="field">
             <label for="mc-vat">{t.vat}</label>
-            <input id="mc-vat" type="text" inputMode="decimal" autoComplete="off" value={vat} onInput={(e) => setVat((e.currentTarget as HTMLInputElement).value)} />
+            <input id="mc-vat" type="text" inputMode="decimal" autoComplete="off" value={vat}
+              aria-invalid={vatInvalid ? 'true' : 'false'}
+              aria-describedby={vatInvalid ? 'mc-vat-error' : undefined}
+              onInput={(e) => setVat((e.currentTarget as HTMLInputElement).value)} />
+            {vatInvalid && <p id="mc-vat-error" class="field-error" role="alert">{t.invalidVat}</p>}
           </div>
         </div>
       </WorkflowStage>

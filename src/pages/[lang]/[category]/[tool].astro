@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ToolRunner from '../../../components/ToolRunner';
 import ToolCatalog from '../../../components/ToolCatalog';
 import HelpPanel from '../../../components/HelpPanel.astro';
+import FavoriteToggle from '../../../components/FavoriteToggle';
 import { LANGS, type Lang } from '../../../core/types';
 import { TOOLS, getTool, getContent, toSearchItem } from '../../../core/registry';
 import { categoryById } from '../../../core/categories';
@@ -55,7 +56,6 @@ const jsonLd = [
   <div class="workspace-grid">
     <ToolCatalog
       client:load
-      transition:persist="tool-catalog"
       items={catalogItems}
       activeId={tool.id}
       lang={lang}
@@ -66,11 +66,21 @@ const jsonLd = [
         noResults: t.noResults,
         categoryFilterLabel: t.categoryFilterLabel,
         noCategoryResults: t.noCategoryResults,
+        favoritesFilterLabel: t.favoritesFilterLabel,
+        noFavoritesResults: t.noFavoritesResults,
       }}
     />
     <section class="active-pane" aria-labelledby="tool-heading">
-      <header class="tool-head">
-        <h1 id="tool-heading">{content.h1}</h1>
+      <header class="tool-head tool-page-head">
+        <div class="tool-title-row">
+          <h1 id="tool-heading">{content.h1}</h1>
+          <FavoriteToggle
+            client:load
+            toolId={tool.id}
+            addLabel={t.favoriteAdd}
+            removeLabel={t.favoriteRemove}
+          />
+        </div>
         <p class="tool-summary">{content.intro}</p>
       </header>
       <ToolRunner client:load toolId={tool.id} lang={lang} strings={t} />

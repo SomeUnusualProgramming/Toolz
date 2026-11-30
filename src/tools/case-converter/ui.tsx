@@ -68,7 +68,7 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
         </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
-        <div class="seg" role="group" aria-label={t.transform}>
+        <div class="seg case-mode-options" role="group" aria-label={t.transform}>
           {([
             ['lower', t.lower],
             ['upper', t.upper],

@@ -97,7 +97,7 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
         </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
-        <fieldset class="password-options">
+        <fieldset class="password-options base64-options">
           <label><input type="checkbox" checked={urlSafe} onChange={(e) => setUrlSafe((e.currentTarget as HTMLInputElement).checked)} /> {t.urlSafe}</label>
           <label><input type="checkbox" checked={noPadding} onChange={(e) => setNoPadding((e.currentTarget as HTMLInputElement).checked)} /> {t.noPadding}</label>
         </fieldset>

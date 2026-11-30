@@ -28,7 +28,6 @@ const jsonLd = [
   <div class="workspace-grid">
     <ToolCatalog
       client:load
-      transition:persist="tool-catalog"
       items={tools}
       lang={lang}
       strings={{
@@ -38,6 +37,8 @@ const jsonLd = [
         noResults: t.noResults,
         categoryFilterLabel: t.categoryFilterLabel,
         noCategoryResults: t.noCategoryResults,
+        favoritesFilterLabel: t.favoritesFilterLabel,
+        noFavoritesResults: t.noFavoritesResults,
       }}
     />
     <section class="active-pane home-empty" aria-labelledby="choose-heading">

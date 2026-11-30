@@ -12,6 +12,7 @@ const T = {
     copy: 'Copy',
     copied: 'Copied',
     clear: 'Clear',
+    placeholder: 'Paste or type text…',
     bad: 'Could not decode this string.',
   },
   pl: {
@@ -22,6 +23,7 @@ const T = {
     copy: 'Kopiuj',
     copied: 'Skopiowano',
     clear: 'Wyczyść',
+    placeholder: 'Wklej lub wpisz tekst…',
     bad: 'Nie udało się zdekodować tego ciągu.',
   },
 } as const;
@@ -64,7 +66,7 @@ export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Rec
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
           <label for="url-in">{t.input}</label>
-          <textarea id="url-in" spellcheck={false} value={input} onInput={(e) => setInput((e.currentTarget as HTMLTextAreaElement).value)} />
+          <textarea id="url-in" spellcheck={false} value={input} placeholder={t.placeholder} onInput={(e) => setInput((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
         <div class="actions">
           <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setOutput(''); setError(null); }}>{t.clear}</button>

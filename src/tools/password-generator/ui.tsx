@@ -83,28 +83,30 @@ export default function PasswordGenerator({ lang, strings }: { lang: Lang; strin
               onInput={(e) => setCount(Math.max(1, Math.min(50, Number((e.currentTarget as HTMLInputElement).value) || 1)))} />
           </div>
         </div>
-        <fieldset class="password-options">
-          <label><input type="checkbox" checked={options.uppercase} onChange={(e) => setOption('uppercase', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.uppercase} <code class="password-symbols">A-Z</code></span></label>
-          <label><input type="checkbox" checked={options.lowercase} onChange={(e) => setOption('lowercase', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.lowercase} <code class="password-symbols">a-z</code></span></label>
-          <label><input type="checkbox" checked={options.numbers} onChange={(e) => setOption('numbers', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.numbers} <code class="password-symbols">0-9</code></span></label>
-          <label><input type="checkbox" checked={options.symbols} onChange={(e) => setOption('symbols', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.symbols} <code class="password-symbols">{'!@#$%^&*()-_=+[]{};:,.?'}</code></span></label>
-          <label><input type="checkbox" checked={options.excludeAmbiguous} onChange={(e) => setOption('excludeAmbiguous', (e.currentTarget as HTMLInputElement).checked)} /> {t.ambiguous}</label>
-        </fieldset>
-        <div class="opts">
-          <div class="field">
-            <label for="password-allowed">{t.allowed}</label>
-            <input id="password-allowed" type="text" value={options.allowedCharacters}
-              onInput={(e) => setTextOption('allowedCharacters', (e.currentTarget as HTMLInputElement).value)} />
-          </div>
-          <div class="field">
-            <label for="password-required">{t.required}</label>
-            <input id="password-required" type="text" value={options.requiredCharacters}
-              onInput={(e) => setTextOption('requiredCharacters', (e.currentTarget as HTMLInputElement).value)} />
-          </div>
-          <div class="field">
-            <label for="password-forbidden">{t.forbidden}</label>
-            <input id="password-forbidden" type="text" value={options.forbiddenCharacters}
-              onInput={(e) => setTextOption('forbiddenCharacters', (e.currentTarget as HTMLInputElement).value)} />
+        <div class="password-options-grid">
+          <fieldset class="password-options password-character-options">
+            <label><input type="checkbox" checked={options.uppercase} onChange={(e) => setOption('uppercase', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.uppercase} <code class="password-symbols">A-Z</code></span></label>
+            <label><input type="checkbox" checked={options.lowercase} onChange={(e) => setOption('lowercase', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.lowercase} <code class="password-symbols">a-z</code></span></label>
+            <label><input type="checkbox" checked={options.numbers} onChange={(e) => setOption('numbers', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.numbers} <code class="password-symbols">0-9</code></span></label>
+            <label><input type="checkbox" checked={options.symbols} onChange={(e) => setOption('symbols', (e.currentTarget as HTMLInputElement).checked)} /> <span>{t.symbols} <code class="password-symbols">{'!@#$%^&*()-_=+[]{};:,.?'}</code></span></label>
+            <label><input type="checkbox" checked={options.excludeAmbiguous} onChange={(e) => setOption('excludeAmbiguous', (e.currentTarget as HTMLInputElement).checked)} /> {t.ambiguous}</label>
+          </fieldset>
+          <div class="password-custom-options">
+            <div class="field">
+              <label for="password-allowed">{t.allowed}</label>
+              <input id="password-allowed" type="text" value={options.allowedCharacters}
+                onInput={(e) => setTextOption('allowedCharacters', (e.currentTarget as HTMLInputElement).value)} />
+            </div>
+            <div class="field">
+              <label for="password-required">{t.required}</label>
+              <input id="password-required" type="text" value={options.requiredCharacters}
+                onInput={(e) => setTextOption('requiredCharacters', (e.currentTarget as HTMLInputElement).value)} />
+            </div>
+            <div class="field">
+              <label for="password-forbidden">{t.forbidden}</label>
+              <input id="password-forbidden" type="text" value={options.forbiddenCharacters}
+                onInput={(e) => setTextOption('forbiddenCharacters', (e.currentTarget as HTMLInputElement).value)} />
+            </div>
           </div>
         </div>
         {error && <p class="err" role="alert">{error}</p>}

@@ -56,7 +56,16 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
           <label for="uc-value">{t.value}</label>
-          <input id="uc-value" type="text" inputMode="decimal" autoComplete="off" value={value} onInput={(e) => setValue((e.currentTarget as HTMLInputElement).value)} />
+          <input
+            id="uc-value"
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            value={value}
+            aria-invalid={result === null ? 'true' : 'false'}
+            aria-describedby={result === null ? 'uc-value-error' : undefined}
+            onInput={(e) => setValue((e.currentTarget as HTMLInputElement).value)}
+          />
         </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
@@ -120,7 +129,7 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
       <WorkflowStage step={3} title={strings.workflowOutput}>
         <div aria-live="polite">
           {result === null ? (
-            <p class="err" role="alert">{t.invalid}</p>
+            <p id="uc-value-error" class="err" role="alert">{t.invalid}</p>
           ) : (
             <dl class="out">
               <dt>{t.result}</dt>
