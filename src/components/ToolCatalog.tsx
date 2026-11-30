@@ -6,7 +6,12 @@ import { categoryById } from '../core/categories';
 import type { CategoryId, Lang } from '../core/types';
 import type { ComponentChildren } from 'preact';
 import ToolPreview from './ToolPreview';
-import { FAVORITES_STORAGE_KEY, matchesFavoriteFilter, readFavoriteIds } from '../core/favorites';
+import { FAVORITES_STORAGE_KEY, readFavoriteIds } from '../core/favorites';
+import {
+  matchesCatalogFilters,
+  readCatalogFilters,
+  writeCatalogFilters,
+} from '../core/catalog-filters';
 
 interface Props {
   items: SearchItem[];
@@ -24,21 +29,21 @@ interface Props {
   };
 }
 
-const categoryPaths: Record<CategoryId, ComponentChildren> = {
-  pdf: <><path class="cat-primary" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path class="cat-detail" d="M14 3v5h5"/><path class="cat-detail" d="M9 12h1.5a1.5 1.5 0 0 1 0 3H9v2M13 12v5"/></>,
-  image: <><rect class="cat-frame" x="3" y="5" width="18" height="14" rx="2"/><circle class="cat-sun" cx="8.5" cy="10" r="1.5"/><path class="cat-primary cat-landscape" d="M3 17l5-4 4 3 4-5 5 6"/><path class="cat-accent" d="M3 17h18"/></>,
-  video: <><rect class="cat-primary" x="3" y="6" width="13" height="12" rx="2"/><path class="cat-accent" d="m16 10 5-3v10l-5-3z"/></>,
-  audio: <><path class="cat-primary" d="M4 14v-4M8 18V6M16 19V5"/><path class="cat-accent" d="M12 16V8M20 14v-4"/></>,
-  document: <><path class="cat-primary" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path class="cat-detail" d="M14 3v5h5"/><path class="cat-accent" d="M9 13h6M9 17h6"/></>,
-  developer: <><path class="cat-primary" d="m8 9-3 3 3 3M16 9l3 3-3 3"/><path class="cat-accent" d="M13 6l-2 12"/></>,
-  business: <><path class="cat-neutral" d="M4 19h16"/><path class="cat-primary" d="M6 16V9M10 16V5"/><path class="cat-accent" d="M14 16v-4M18 16v-7"/></>,
-  text: <><path class="cat-primary" d="M4 7h16M4 12h10"/><path class="cat-accent" d="M4 17h14"/></>,
+const categoryPaths: Record<CategoryId, () => ComponentChildren> = {
+  pdf: () => <><path class="cat-primary" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path class="cat-detail" d="M14 3v5h5"/><path class="cat-detail" d="M9 12h1.5a1.5 1.5 0 0 1 0 3H9v2M13 12v5"/></>,
+  image: () => <><rect class="cat-frame" x="3" y="5" width="18" height="14" rx="2"/><circle class="cat-sun" cx="8.5" cy="10" r="1.5"/><path class="cat-primary cat-landscape" d="M3 17l5-4 4 3 4-5 5 6"/><path class="cat-accent" d="M3 17h18"/></>,
+  video: () => <><rect class="cat-primary" x="3" y="6" width="13" height="12" rx="2"/><path class="cat-accent" d="m16 10 5-3v10l-5-3z"/></>,
+  audio: () => <><path class="cat-primary" d="M4 14v-4M8 18V6M16 19V5"/><path class="cat-accent" d="M12 16V8M20 14v-4"/></>,
+  document: () => <><path class="cat-primary" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path class="cat-detail" d="M14 3v5h5"/><path class="cat-accent" d="M9 13h6M9 17h6"/></>,
+  developer: () => <><path class="cat-primary" d="m8 9-3 3 3 3M16 9l3 3-3 3"/><path class="cat-accent" d="M13 6l-2 12"/></>,
+  business: () => <><path class="cat-neutral" d="M4 19h16"/><path class="cat-primary" d="M6 16V9M10 16V5"/><path class="cat-accent" d="M14 16v-4M18 16v-7"/></>,
+  text: () => <><path class="cat-primary" d="M4 7h16M4 12h10"/><path class="cat-accent" d="M4 17h14"/></>,
 };
 
 function CategoryIcon({ category, className = '' }: { category: CategoryId; className?: string }) {
   return (
     <svg class={`category-icon category-${category} ${className}`} viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      {categoryPaths[category]}
+      {categoryPaths[category]()}
     </svg>
   );
 }
@@ -49,6 +54,24 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
   const [currentPath, setCurrentPath] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
+  const [filtersLoadedFor, setFiltersLoadedFor] = useState<Lang | null>(null);
+
+  useEffect(() => {
+    const filters = readCatalogFilters(window.sessionStorage, lang);
+    setQuery(filters.query);
+    setSelectedCategories(new Set(filters.categories));
+    setFavoritesOnly(filters.favoritesOnly);
+    setFiltersLoadedFor(lang);
+  }, [lang]);
+
+  useEffect(() => {
+    if (filtersLoadedFor !== lang) return;
+    writeCatalogFilters(
+      { query, categories: [...selectedCategories], favoritesOnly },
+      window.sessionStorage,
+      lang,
+    );
+  }, [query, selectedCategories, favoritesOnly, filtersLoadedFor, lang]);
 
   useEffect(() => {
     const sync = () => setFavoriteIds(readFavoriteIds(window.localStorage));
@@ -79,8 +102,7 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
   const shown = useMemo(() => {
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
     return items.filter((item) => {
-      if (selectedCategories.size > 0 && !selectedCategories.has(item.category)) return false;
-      if (!matchesFavoriteFilter(item.id, favoriteIds, favoritesOnly)) return false;
+      if (!matchesCatalogFilters(item.id, item.category, selectedCategories, favoriteIds, favoritesOnly)) return false;
       const haystack = normalize(`${item.name} ${item.summary} ${item.keywords.join(' ')}`);
       return tokens.every((token) => haystack.includes(token));
     });

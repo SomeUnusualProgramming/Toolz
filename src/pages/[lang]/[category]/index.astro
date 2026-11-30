@@ -33,7 +33,6 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, categoryPath(l, categ
   <div class="workspace-grid">
     <ToolCatalog
       client:load
-      transition:persist="tool-catalog"
       items={catalogItems}
       lang={lang}
       strings={{
