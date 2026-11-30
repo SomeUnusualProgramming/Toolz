@@ -396,6 +396,28 @@ body.help-open .help-launcher { display: none; }
 .files { margin: 0.75rem 0; padding: 0; list-style: none; }
 .files li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.85rem 1rem; margin: 1rem 0; }
+.password-options-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(12rem, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+.password-options.password-character-options,
+.password-options.base64-options {
+  grid-template-columns: minmax(0, 1fr);
+}
+.password-character-options label,
+.base64-options label,
+.line-options label {
+  white-space: nowrap;
+}
+.password-custom-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.seg.case-mode-options { justify-content: center; }
 .line-options, .password-options {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
@@ -405,6 +427,13 @@ body.help-open .help-launcher { display: none; }
   border: 0;
   background: transparent;
 }
+fieldset.line-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+}
+.line-options label { flex: 0 0 auto; }
 .line-options label, .password-options label {
   display: flex;
   align-items: center;
@@ -426,9 +455,9 @@ body.help-open .help-launcher { display: none; }
   border-radius: 0.35rem;
 }
 .field select, .field input:not([type='range']) { height: 2.55rem; padding: 0 0.65rem; }
-.field textarea { min-height: 13.2rem; resize: vertical; padding: 0.65rem; font: 0.88rem/1.5 var(--mono); }
+.field textarea { min-height: 19.8rem; resize: vertical; padding: 0.65rem; font: 0.88rem/1.5 var(--mono); }
 @media (min-width: 56rem) {
-  .field textarea { height: 3rem; min-height: 3rem; }
+  .field textarea { height: 4.5rem; min-height: 4.5rem; }
   .workflow-stage-body [style*="margin-top"] { margin-top: 0.35rem !important; }
   .workflow-stage-body .seg { margin-bottom: 0.35rem; }
   .workflow-stage-body .field { margin-bottom: 0.15rem; }
@@ -470,6 +499,12 @@ body.help-open .help-launcher { display: none; }
 .option-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
 .option-buttons button { min-width: 0; padding: 0.4rem 0.55rem; }
 .field-label { display: block; margin-bottom: 0.35rem; color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px rgb(255 142 142 / 12%);
+}
+.field-error { margin: 0.35rem 0 0; color: #ffd0d0; font-size: 0.78rem; }
 .category-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
 .category-options button { min-width: 0; min-height: 3.25rem; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.45rem; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 0.35rem; }
 .category-options button.is-active { color: #09221e; background: var(--accent); border-color: var(--accent); }
@@ -586,7 +621,7 @@ progress { flex: 1; height: 0.65rem; accent-color: var(--accent); }
   .catalog-list { min-height: 0; }
   .tool-head { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
   .tool-summary { max-width: none; }
-  .field textarea { min-height: 9.6rem; }
+  .field textarea { min-height: 14.4rem; }
   .help-panel { right: 0.65rem; bottom: max(0.65rem, env(safe-area-inset-bottom)); }
   .help-launcher { min-height: 2rem; padding-inline: 0.65rem; }
   .help-dialog { position: fixed; right: 0.65rem; bottom: calc(3.25rem + env(safe-area-inset-bottom)); width: min(18rem, calc(100vw - 1.3rem)); }
@@ -599,6 +634,7 @@ progress { flex: 1; height: 0.65rem; accent-color: var(--accent); }
   .catalog-filter { padding: 0.55rem; }
   .clear-filter { right: 0.9rem; top: 1.05rem; }
   .opts { grid-template-columns: minmax(0, 1fr); }
+  .password-options-grid { grid-template-columns: minmax(0, 1fr); }
   .category-options { grid-template-columns: minmax(0, 1fr); }
   .files li { align-items: flex-start; }
   .btn { min-height: 2.75rem; }
