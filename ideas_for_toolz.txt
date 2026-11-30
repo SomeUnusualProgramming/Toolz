@@ -1,0 +1,157 @@
+1. Base64 & Kodowanie (Encoding) — 30 pozycji
+Base64 (występowało wcześniej)
+
+Base64 Encoder (występowało wcześniej)
+
+Base64 Decoder (występowało wcześniej)
+
+Base64url (występowało wcześniej)
+
+Base64 To PDF (występowało wcześniej)
+
+Base64 Audio Player (występowało wcześniej)
+
+Base64 to Image Converter (występowało wcześniej)
+
+Base64 to PNG Converter (występowało wcześniej)
+
+Base64 to JPG Decoder (występowało wcześniej)
+
+Base64 to WebP Converter (występowało wcześniej)
+
+Image to Base64 Converter (występowało wcześniej)
+
+PNG to Base64 Converter (występowało wcześniej)
+
+JPG to Base64 Converter (występowało wcześniej)
+
+WebP to Base64 Converter (występowało wcześniej)
+
+SVG To Base64 (występowało wcześniej)
+
+File To Base64 (występowało wcześniej)
+
+File to Hex & Hex to File Converter (występowało wcześniej)
+
+File to Base32 & Base32 to File Converter (występowało wcześniej)
+
+File to Base58 & Base58 to File Converter (występowało wcześniej)
+
+Base16 (nowe)
+
+Base32 Decoder & Encoder (nowe)
+
+Crockford Base32 (nowe)
+
+Base36 (nowe)
+
+Base45 (nowe)
+
+Base58 (nowe)
+
+Base62 Decoder & Encoder (nowe)
+
+Base85 (nowe)
+
+ASCII85 (nowe)
+
+Z85 (nowe)
+
+Base91 (nowe)
+
+Base122 (nowe)
+
+Base2048 (nowe)
+
+Bech32 (nowe)
+
+2. Konwertery i formaty danych / tekstowe — 19 pozycji
+Data URI Parser (występowało wcześniej)
+
+Unit Converter (nowe)
+
+URL Encoder (nowe)
+
+Percent Encoding (nowe)
+
+Text to Hex Converter (nowe)
+
+Binary (nowe)
+
+Octal (nowe)
+
+Intel HEX (nowe)
+
+UUencoding (nowe)
+
+XXencoding (nowe)
+
+BinHex (nowe)
+
+Quoted Printable (nowe)
+
+Punycode (nowe)
+
+ROT13/ROT47 (nowe)
+
+yEnc (nowe)
+
+HTML Entity (nowe)
+
+Morse Code Translator (nowe)
+
+JS Unicode (nowe)
+
+Bubble Babble (nowe)
+
+3. Obrazy, wideo i napisy (Images & Media) — 15 pozycji
+PNG to JPG Converter (występowało wcześniej)
+
+WebP to JPG Converter (występowało wcześniej)
+
+JPG to PNG Converter (występowało wcześniej)
+
+PNG to WebP Converter (występowało wcześniej)
+
+JPG to WebP Converter (występowało wcześniej)
+
+GIF Viewer Online (występowało wcześniej)
+
+MP4 to MP3 Converter (występowało wcześniej)
+
+WebM to MP4 Converter (występowało wcześniej)
+
+Subtitle Converter: SRT, VTT & ASS (występowało wcześniej)
+
+Subtitle Time Shifter (występowało wcześniej)
+
+Image Resizer (występowało wcześniej)
+
+Image Compressor (występowało wcześniej)
+
+Image Cropper (występowało wcześniej)
+
+Rotate & Flip Images (występowało wcześniej)
+
+Image EXIF & Metadata Tool (występowało wcześniej)
+
+4. Narzędzia deweloperskie, tekstowe i kryptograficzne (Latest Tools) — 10 pozycji
+Text Line Tools (nowe)
+
+Word & Character Counter (nowe)
+
+Slug Generator (nowe)
+
+Totp Generator (nowe)
+
+jq Playground & JSON Stream Processor (nowe)
+
+JSONata Tester & Transformer (nowe)
+
+ECDSA Key Generator, Sign & Verify (nowe)
+
+RSA Key Generator, Sign, Verify & Encrypt (nowe)
+
+ASCII Armor (nowe)
+
+Chmod Calculator (nowe)

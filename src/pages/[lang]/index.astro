@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolCatalog from '../../components/ToolCatalog';
+import { LANGS, type Lang } from '../../core/types';
+import { TOOLS, toSearchItem } from '../../core/registry';
+import { homePath } from '../../core/urls';
+import { SITE_NAME, strings } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = strings[lang];
+const tools = TOOLS.map((tool) => toSearchItem(lang, tool));
+const alternates = Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: new URL(homePath(lang), Astro.site).href,
+    inLanguage: lang,
+  },
+];
+---
+<BaseLayout lang={lang} title={t.homeTitle} description={t.homeDescription} path={homePath(lang)} alternates={alternates} jsonLd={jsonLd}>
+  <div class="workspace-grid">
+    <ToolCatalog
+      client:load
+      transition:persist="tool-catalog"
+      items={tools}
+      lang={lang}
+      strings={{
+        searchLabel: t.searchLabel,
+        searchPlaceholder: t.searchPlaceholder,
+        clear: t.clear,
+        noResults: t.noResults,
+        categoryFilterLabel: t.categoryFilterLabel,
+        noCategoryResults: t.noCategoryResults,
+      }}
+    />
+    <section class="active-pane home-empty" aria-labelledby="choose-heading">
+      <div>
+        <span class="pane-kicker">{SITE_NAME}</span>
+        <h1 id="choose-heading">{t.chooseTool}</h1>
+        <p>{t.chooseToolLead}</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

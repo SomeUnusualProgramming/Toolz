@@ -1,0 +1,118 @@
+import { useState } from 'preact/hooks';
+import type { Lang } from '../../core/types';
+import { calculate, parseNum, withVat, type Mode } from './calc';
+import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
+
+const T = {
+  en: {
+    mode: 'What do you know?',
+    price: 'Cost and selling price',
+    margin: 'Cost and target margin',
+    markup: 'Cost and target markup',
+    cost: 'Cost (net)',
+    valPrice: 'Selling price (net)',
+    valMargin: 'Target margin (%)',
+    valMarkup: 'Target markup (%)',
+    vat: 'VAT rate (%), optional',
+    priceOut: 'Selling price (net)',
+    gross: 'Selling price with VAT',
+    profit: 'Profit',
+    marginOut: 'Margin',
+    markupOut: 'Markup',
+    empty: 'Enter a cost and a value to see the result.',
+    invalid: 'Check the numbers: cost cannot be negative, the price must be above zero and the margin below 100%.',
+  },
+  pl: {
+    mode: 'Co już wiesz?',
+    price: 'Koszt i cenę sprzedaży',
+    margin: 'Koszt i docelową marżę',
+    markup: 'Koszt i docelowy narzut',
+    cost: 'Koszt (netto)',
+    valPrice: 'Cena sprzedaży (netto)',
+    valMargin: 'Docelowa marża (%)',
+    valMarkup: 'Docelowy narzut (%)',
+    vat: 'Stawka VAT (%), opcjonalnie',
+    priceOut: 'Cena sprzedaży (netto)',
+    gross: 'Cena sprzedaży z VAT',
+    profit: 'Zysk',
+    marginOut: 'Marża',
+    markupOut: 'Narzut',
+    empty: 'Wpisz koszt i wartość, aby zobaczyć wynik.',
+    invalid: 'Sprawdź liczby: koszt nie może być ujemny, cena musi być większa od zera, a marża mniejsza niż 100%.',
+  },
+} as const;
+
+export default function MarginCalculator({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
+  const t = T[lang];
+  const [mode, setMode] = useState<Mode>('price');
+  const [cost, setCost] = useState('');
+  const [value, setValue] = useState('');
+  const [vat, setVat] = useState(lang === 'pl' ? '23' : '');
+
+  const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const percent = (n: number | null) => (n === null ? '—' : `${number.format(n)}${lang === 'pl' ? ' %' : '%'}`);
+
+  const touched = cost.trim() !== '' && value.trim() !== '';
+  const result = touched ? calculate(mode, parseNum(cost), parseNum(value)) : null;
+  const gross = result ? withVat(result.price, parseNum(vat)) : null;
+  const valueLabel = mode === 'price' ? t.valPrice : mode === 'margin' ? t.valMargin : t.valMarkup;
+
+  return (
+    <WorkflowStages count={2}>
+      <WorkflowStage step={1} title={strings.workflowConfiguration}>
+        <div class="opts">
+          <div class="field">
+            <label for="mc-cost">{t.cost}</label>
+            <input id="mc-cost" type="text" inputMode="decimal" autoComplete="off" value={cost} onInput={(e) => setCost((e.currentTarget as HTMLInputElement).value)} />
+          </div>
+          <div class="field">
+            <label for="mc-value">{valueLabel}</label>
+            <input id="mc-value" type="text" inputMode="decimal" autoComplete="off" value={value} onInput={(e) => setValue((e.currentTarget as HTMLInputElement).value)} />
+          </div>
+        </div>
+        <div class="opts">
+          <div class="field">
+            <span class="field-label" id="mc-mode-label">{t.mode}</span>
+            <div class="seg option-buttons" role="group" aria-labelledby="mc-mode-label">
+              {([
+                ['price', t.price],
+                ['margin', t.margin],
+                ['markup', t.markup],
+              ] as const).map(([id, label]) => (
+                <button type="button" key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>
+              ))}
+            </div>
+          </div>
+          <div class="field">
+            <label for="mc-vat">{t.vat}</label>
+            <input id="mc-vat" type="text" inputMode="decimal" autoComplete="off" value={vat} onInput={(e) => setVat((e.currentTarget as HTMLInputElement).value)} />
+          </div>
+        </div>
+      </WorkflowStage>
+      <WorkflowStage step={2} title={strings.workflowOutput}>
+        <div aria-live="polite">
+          {!touched && <p class="muted">{t.empty}</p>}
+          {touched && !result && <p class="err" role="alert">{t.invalid}</p>}
+          {result && (
+            <dl class="out">
+              <dt>{t.priceOut}</dt>
+              <dd>{number.format(result.price)}</dd>
+              {gross !== null && parseNum(vat) > 0 && (
+                <>
+                  <dt>{t.gross}</dt>
+                  <dd>{number.format(gross)}</dd>
+                </>
+              )}
+              <dt>{t.profit}</dt>
+              <dd>{number.format(result.profit)}</dd>
+              <dt>{t.marginOut}</dt>
+              <dd>{percent(result.margin)}</dd>
+              <dt>{t.markupOut}</dt>
+              <dd>{percent(result.markup)}</dd>
+            </dl>
+          )}
+        </div>
+      </WorkflowStage>
+    </WorkflowStages>
+  );
+}

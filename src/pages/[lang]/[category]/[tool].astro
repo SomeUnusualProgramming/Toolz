@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolRunner from '../../../components/ToolRunner';
+import ToolCatalog from '../../../components/ToolCatalog';
+import HelpPanel from '../../../components/HelpPanel.astro';
+import { LANGS, type Lang } from '../../../core/types';
+import { TOOLS, getTool, getContent, toSearchItem } from '../../../core/registry';
+import { categoryById } from '../../../core/categories';
+import { toolPath, categoryPath, homePath } from '../../../core/urls';
+import { strings } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    TOOLS.map((tool) => ({
+      params: { lang, category: categoryById(tool.category).slug[lang], tool: tool.slug[lang] },
+      props: { toolId: tool.id },
+    })),
+  );
+}
+
+const { toolId } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = strings[lang];
+const tool = getTool(toolId)!;
+const content = getContent(toolId, lang);
+const category = categoryById(tool.category);
+const path = toolPath(lang, tool);
+const alternates = Object.fromEntries(LANGS.map((l) => [l, toolPath(l, tool)])) as Record<Lang, string>;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const catalogItems = TOOLS.map((entry) => toSearchItem(lang, entry));
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: tool.meta[lang].name,
+    description: content.description,
+    url: abs(path),
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    inLanguage: lang,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: t.home, item: abs(homePath(lang)) },
+      { name: category.name[lang], item: abs(categoryPath(lang, category)) },
+      { name: tool.meta[lang].name, item: abs(path) },
+    ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
+  },
+];
+---
+<BaseLayout lang={lang} title={content.title} description={content.description} path={path} alternates={alternates} jsonLd={jsonLd}>
+  <div class="workspace-grid">
+    <ToolCatalog
+      client:load
+      transition:persist="tool-catalog"
+      items={catalogItems}
+      activeId={tool.id}
+      lang={lang}
+      strings={{
+        searchLabel: t.searchLabel,
+        searchPlaceholder: t.searchPlaceholder,
+        clear: t.clear,
+        noResults: t.noResults,
+        categoryFilterLabel: t.categoryFilterLabel,
+        noCategoryResults: t.noCategoryResults,
+      }}
+    />
+    <section class="active-pane" aria-labelledby="tool-heading">
+      <header class="tool-head">
+        <h1 id="tool-heading">{content.h1}</h1>
+        <p class="tool-summary">{content.intro}</p>
+      </header>
+      <ToolRunner client:load toolId={tool.id} lang={lang} strings={t} />
+    </section>
+  </div>
+  <HelpPanel
+    label={t.helpFaq}
+    closeLabel={t.closeHelp}
+    howTo={t.howTo}
+    faq={t.faq}
+    steps={content.steps}
+    faqItems={content.faq}
+  />
+</BaseLayout>

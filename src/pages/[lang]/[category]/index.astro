@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolPreview from '../../../components/ToolPreview';
+import { LANGS, type Lang } from '../../../core/types';
+import { toolsInCategory, categoriesWithTools } from '../../../core/registry';
+import { categoryById } from '../../../core/categories';
+import { categoryPath, toolPath } from '../../../core/urls';
+import { SITE_NAME, strings } from '../../../i18n';
+import ToolCatalog from '../../../components/ToolCatalog';
+import { TOOLS, toSearchItem } from '../../../core/registry';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    categoriesWithTools().map((c) => ({ params: { lang, category: c.slug[lang] }, props: { categoryId: c.id } })),
+  );
+}
+
+const { categoryId } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = strings[lang];
+const category = categoryById(categoryId);
+const tools = toolsInCategory(categoryId);
+const catalogItems = TOOLS.map((tool) => toSearchItem(lang, tool));
+const alternates = Object.fromEntries(LANGS.map((l) => [l, categoryPath(l, category)])) as Record<Lang, string>;
+---
+<BaseLayout
+  lang={lang}
+  title={`${category.name[lang]} | ${SITE_NAME}`}
+  description={category.description[lang]}
+  path={categoryPath(lang, category)}
+  alternates={alternates}
+>
+  <div class="workspace-grid">
+    <ToolCatalog
+      client:load
+      transition:persist="tool-catalog"
+      items={catalogItems}
+      lang={lang}
+      strings={{
+        searchLabel: t.searchLabel,
+        searchPlaceholder: t.searchPlaceholder,
+        clear: t.clear,
+        noResults: t.noResults,
+        categoryFilterLabel: t.categoryFilterLabel,
+        noCategoryResults: t.noCategoryResults,
+      }}
+    />
+    <section class="active-pane category-pane" aria-labelledby="category-heading">
+      <header class="tool-head">
+        <h1 id="category-heading">{category.name[lang]}</h1>
+        <p class="tool-summary">{category.description[lang]}</p>
+      </header>
+      <ul class="category-tool-links">
+        {tools.map((tool) => (
+          <li>
+            <a href={toolPath(lang, tool)} title={tool.meta[lang].summary}>
+              <ToolPreview id={tool.id} compact />
+              <span>
+                <strong>{tool.meta[lang].name}</strong>
+                <small>{tool.meta[lang].summary}</small>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,231 @@
+# Projekt: Universal Online Tools – portal darmowych narzędzi internetowych
+
+## 1. Cel projektu
+
+Zaprojektuj i zbuduj nowoczesny, wielojęzyczny portal internetowy oferujący dużą liczbę darmowych narzędzi online.
+
+Głównym założeniem jest stworzenie biznesu typu One-Person Software Company: jedna osoba rozwija i utrzymuje portal, wykorzystując AI do tworzenia kolejnych narzędzi, a użytkownicy pozyskiwani są przede wszystkim z wyszukiwarek internetowych.
+
+Portal ma oferować proste, użyteczne narzędzia, które rozwiązują konkretne problemy użytkowników. Nie ma być kolejnym chatbotem AI.
+
+## 2. Model biznesowy
+
+Podstawowy dostęp do narzędzi jest bezpłatny.
+
+Planowane źródła przychodów:
+
+1. Reklamy kontekstowe, np. Google AdSense.
+2. Wersja Premium oferująca funkcje zaawansowane:
+   - przetwarzanie wielu plików jednocześnie;
+   - większe limity;
+   - brak reklam;
+   - dodatkowe funkcje i automatyzacje.
+3. Dostęp API dla programistów i firm.
+4. Ewentualnie jednorazowe płatności za wybrane funkcje.
+
+Najważniejszym źródłem pozyskiwania użytkowników jest organiczny ruch z Google.
+
+Każde narzędzie powinno mieć własny adres URL, własną stronę SEO i możliwość samodzielnego znalezienia go w wyszukiwarce.
+
+## 3. Kategorie narzędzi
+
+Portal powinien mieć strukturę kategorii:
+
+- PDF Tools – konwersja, kompresja, łączenie, dzielenie, OCR.
+- Image Tools – konwersja formatów, kompresja, zmiana rozmiaru, kadrowanie.
+- Video Tools – konwersja, kompresja, przycinanie, GIF.
+- Audio Tools – konwersja, przycinanie, zmiana parametrów.
+- Document Tools – konwersja dokumentów, CSV, Excel, JSON.
+- Developer Tools – formatowanie JSON, XML, YAML, Base64, regex.
+- Business Tools – kalkulatory marży, VAT, prowizji, rentowności.
+- Text Tools – liczniki znaków, porównywanie tekstów, usuwanie formatowania.
+
+Kategorie powinny być rozszerzalne. Dodawanie kolejnych narzędzi nie może wymagać przebudowy całej aplikacji.
+
+## 4. Zasady działania narzędzi
+
+Najważniejsza zasada techniczna: jeśli operację można wykonać bezpośrednio w przeglądarce użytkownika, należy ją wykonywać lokalnie, bez przesyłania plików na serwer.
+
+Przykłady:
+- konwersja WebP/JPG/PNG;
+- zmiana rozmiaru obrazów;
+- kompresja obrazów;
+- formatowanie JSON;
+- konwersja CSV;
+- podstawowe operacje na tekstach.
+
+Dzięki temu ograniczamy koszty infrastruktury, transferu i przechowywania danych oraz zwiększamy prywatność użytkowników.
+
+Operacje wymagające dużej mocy obliczeniowej mogą korzystać z backendu, np.:
+- zaawansowana konwersja wideo przez FFmpeg;
+- OCR;
+- niektóre operacje PDF;
+- wymagające konwersje dokumentów.
+
+W przypadku backendowego przetwarzania pliki muszą być automatycznie usuwane po zakończeniu operacji lub po krótkim, jasno określonym czasie.
+
+Nie należy obiecywać pełnej prywatności, jeśli plik jest wysyłany na serwer.
+
+## 5. Architektura produktu
+
+Zaprojektuj system modułowy.
+
+Każde narzędzie powinno być osobnym modułem implementującym wspólny interfejs.
+
+Każdy moduł powinien definiować:
+- unikalny identyfikator;
+- nazwę;
+- kategorię;
+- opis;
+- obsługiwane formaty wejściowe;
+- obsługiwane formaty wyjściowe;
+- sposób przetwarzania;
+- wymagane biblioteki;
+- informacje SEO;
+- ograniczenia i limity.
+
+Wspólny system powinien obsługiwać:
+- upload plików;
+- drag and drop;
+- walidację danych;
+- pasek postępu;
+- pobieranie wyniku;
+- obsługę błędów;
+- responsywność;
+- tłumaczenia;
+- analitykę użycia.
+
+## 6. SEO i pozyskiwanie użytkowników
+
+To jeden z najważniejszych elementów całego przedsięwzięcia.
+
+Każde narzędzie musi posiadać:
+- unikalny adres URL;
+- unikalny title i meta description;
+- nagłówek H1;
+- opis wyjaśniający zastosowanie;
+- instrukcję krok po kroku;
+- FAQ odpowiadające na rzeczywiste pytania użytkowników;
+- dane strukturalne, jeśli mają zastosowanie;
+- linki do powiązanych narzędzi.
+
+Nie generuj dziesiątek niemal identycznych stron SEO tylko po to, aby zwiększyć liczbę podstron.
+
+Treści powinny być rzeczywiście użyteczne i odpowiadać intencji wyszukiwania.
+
+Zadbaj o:
+- sitemap.xml;
+- robots.txt;
+- canonical URLs;
+- prawidłowe przekierowania;
+- indeksowanie stron;
+- Core Web Vitals;
+- Google Search Console.
+
+Portal powinien być od początku przygotowany do obsługi wielu języków. Pierwszym językiem jest angielski, następnie polski.
+
+## 7. Interfejs użytkownika
+
+Design powinien być nowoczesny, minimalistyczny i szybki.
+
+Strona główna:
+- logo;
+- wyszukiwarka narzędzi;
+- popularne narzędzia;
+- kategorie;
+- ostatnio dodane narzędzia;
+- polecane narzędzia.
+
+Strona pojedynczego narzędzia:
+- nazwa i krótki opis;
+- duży obszar przeciągania plików;
+- wybór parametrów;
+- przycisk wykonania operacji;
+- wynik i możliwość pobrania;
+- instrukcja obsługi;
+- FAQ;
+- powiązane narzędzia.
+
+Unikaj nadmiaru animacji i elementów dekoracyjnych. Priorytetem jest szybkość wykonania zadania.
+
+## 8. Analityka i rozwój biznesu
+
+System powinien umożliwiać analizę:
+- liczby odwiedzin poszczególnych narzędzi;
+- liczby wykonanych operacji;
+- najpopularniejszych kategorii;
+- błędów przetwarzania;
+- współczynnika powrotów;
+- konwersji na Premium;
+- źródeł ruchu.
+
+Na podstawie tych danych właściciel powinien wiedzieć, które narzędzia rozwijać, a które usunąć lub poprawić.
+
+## 9. Bezpieczeństwo i jakość
+
+- Waliduj wszystkie pliki wejściowe.
+- Ustal limity rozmiarów.
+- Zabezpiecz backend przed przeciążeniem.
+- Nie wykonuj niezaufanych plików.
+- Nie przechowuj danych użytkowników bez potrzeby.
+- Obsługuj błędne i uszkodzone pliki.
+- Nie udawaj wykonania operacji, jeśli się nie powiodła.
+- Dodaj testy dla każdego narzędzia.
+
+## 10. Sposób realizacji
+
+Nie twórz od razu wszystkich kategorii i narzędzi.
+
+Pracuj etapami:
+
+**Etap 1 – fundament**
+- architektura;
+- strona główna;
+- system kategorii;
+- wyszukiwarka;
+- wspólny interfejs narzędzi;
+- SEO;
+- responsywny design.
+
+**Etap 2 – pierwsze 10 narzędzi**
+
+Wybierz narzędzia o dużym popycie, ale unikaj bezpośredniego kopiowania największych konkurentów. Priorytetem są operacje możliwe do wykonania lokalnie w przeglądarce.
+
+**Etap 3 – analityka**
+- mierzenie wykorzystania;
+- identyfikacja najpopularniejszych funkcji;
+- analiza ruchu organicznego;
+- przygotowanie raportu.
+
+**Etap 4 – monetyzacja**
+- integracja reklam;
+- płatności;
+- Premium;
+- limity funkcji.
+
+**Etap 5 – skalowanie**
+Dodawaj kolejne narzędzia na podstawie rzeczywistych danych o popycie, a nie przypadkowych pomysłów.
+
+## 11. Najważniejsze zasady projektowe
+
+1. Nie komplikuj architektury bez potrzeby.
+2. Nie buduj funkcji, których nie potrzebuje użytkownik.
+3. Nie używaj płatnych usług zewnętrznych, jeśli istnieje dobra darmowa alternatywa.
+4. Preferuj przetwarzanie lokalne.
+5. Każde narzędzie musi rzeczywiście działać, a nie być tylko atrapą interfejsu.
+6. Kod powinien być czytelny i łatwy do rozszerzania przez AI.
+7. Priorytetem jest niski koszt utrzymania.
+8. Projekt ma być możliwy do samodzielnego rozwijania przez jedną osobę.
+
+## 12. Pierwsze zadanie dla AI
+
+Zanim zaczniesz pisać kod:
+
+1. Zaproponuj optymalny stack technologiczny.
+2. Zaprojektuj architekturę modułową.
+3. Wskaż potencjalne problemy techniczne.
+4. Zaproponuj 10 pierwszych narzędzi.
+5. Dla każdego opisz sposób implementacji i wymagane biblioteki.
+6. Dopiero po zatwierdzeniu architektury rozpocznij implementację fundamentu.
+
+Celem jest stworzenie prawdziwego, skalowalnego portalu narzędziowego, który można rozwijać małym nakładem pracy i monetyzować dzięki ruchowi organicznemu.

@@ -1,0 +1,21 @@
+---
+import '../styles/global.css';
+import { SITE_NAME, strings } from '../i18n';
+const t = strings.en;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{t.notFoundTitle} | {SITE_NAME}</title>
+  </head>
+  <body>
+    <main class="wrap hero">
+      <h1>{t.notFoundTitle}</h1>
+      <p class="lead">{t.notFoundText}</p>
+      <p><a href="/en/">English</a> · <a href="/pl/">Polski</a></p>
+    </main>
+  </body>
+</html>

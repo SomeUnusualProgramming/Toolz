@@ -1,0 +1,75 @@
+---
+interface Props {
+  label: string;
+  closeLabel: string;
+  howTo: string;
+  faq: string;
+  steps: string[];
+  faqItems: { q: string; a: string }[];
+}
+
+const { label, closeLabel, howTo, faq, steps, faqItems } = Astro.props;
+---
+<aside class="help-panel" data-help-panel>
+  <button class="help-launcher" type="button" aria-expanded="false" aria-controls="tool-help-panel">
+    <span>{label}</span>
+  </button>
+  <section
+    class="help-dialog"
+    id="tool-help-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-label={label}
+    hidden
+  >
+    <header class="help-dialog-head">
+      <strong>{label}</strong>
+      <button class="help-close" type="button" aria-label={closeLabel}>{closeLabel}</button>
+    </header>
+    <div class="help-content prose">
+      <h2>{howTo}</h2>
+      <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+      <h2>{faq}</h2>
+      {faqItems.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</aside>
+<script>
+  const setupHelpPanels = () => {
+    document.body.classList.remove('help-open');
+    document.querySelectorAll('[data-help-panel]').forEach((panel) => {
+      if ((panel as HTMLElement).dataset.helpReady === 'true') return;
+      (panel as HTMLElement).dataset.helpReady = 'true';
+      const launcher = panel.querySelector<HTMLButtonElement>('.help-launcher');
+      const dialog = panel.querySelector<HTMLElement>('.help-dialog');
+      const close = panel.querySelector<HTMLButtonElement>('.help-close');
+      if (!launcher || !dialog || !close) return;
+
+      const setOpen = (open: boolean) => {
+        dialog.hidden = !open;
+        launcher.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('help-open', open);
+        if (open) close.focus();
+      };
+      launcher.addEventListener('click', () => setOpen(dialog.hidden));
+      close.addEventListener('click', () => {
+        setOpen(false);
+        launcher.focus();
+      });
+      panel.addEventListener('keydown', ((event: KeyboardEvent) => {
+        if (event.key === 'Escape' && !dialog.hidden) {
+          event.preventDefault();
+          setOpen(false);
+          launcher.focus();
+        }
+      }) as EventListener);
+    });
+  };
+  setupHelpPanels();
+  document.addEventListener('astro:page-load', setupHelpPanels);
+</script>
