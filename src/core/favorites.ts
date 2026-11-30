@@ -21,7 +21,7 @@ export function writeFavoriteIds(ids: Set<string>, storage?: Pick<Storage, 'setI
 
 export function matchesFavoriteFilter(
   toolId: string,
-  favoriteIds: Set<string>,
+  favoriteIds: ReadonlySet<string>,
   favoritesOnly: boolean,
 ): boolean {
   return !favoritesOnly || favoriteIds.has(toolId);
