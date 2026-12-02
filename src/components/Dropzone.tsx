@@ -8,19 +8,23 @@ interface Props {
   strings: Record<string, string>;
   disabled: boolean;
   onFiles: (files: File[]) => void;
+  hint?: string;
 }
 
-export default function Dropzone({ input, lang, strings, disabled, onFiles }: Props) {
+export default function Dropzone({ input, lang, strings, disabled, onFiles, hint }: Props) {
   const [over, setOver] = useState(false);
 
   return (
     <label
-      class={`drop${over ? ' is-over' : ''}`}
+      class={`converter-drop legacy-drop${over ? ' is-dragging' : ''}${disabled ? ' is-disabled' : ''}`}
+      aria-disabled={disabled}
       onDragOver={(e: DragEvent) => {
         e.preventDefault();
         if (!disabled) setOver(true);
       }}
-      onDragLeave={() => setOver(false)}
+      onDragLeave={(e: DragEvent) => {
+        if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node | null)) setOver(false);
+      }}
       onDrop={(e: DragEvent) => {
         e.preventDefault();
         setOver(false);
@@ -42,9 +46,10 @@ export default function Dropzone({ input, lang, strings, disabled, onFiles }: Pr
           if (picked.length) onFiles(picked);
         }}
       />
-      <span class="drop-title">{strings.dropTitle}</span>
-      <span>{strings.dropOr} <u>{strings.chooseFiles}</u></span>
-      <span class="drop-hint">{format(strings.accepts, { formats: input.label[lang], size: input.maxSizeMB })}</span>
+      <span class="converter-drop-icon" aria-hidden="true">↥</span>
+      <strong>{strings.dropTitle}</strong>
+      <span>{strings.dropOr} <span class="converter-browse">{strings.chooseFiles}</span></span>
+      <small>{hint ?? format(strings.accepts, { formats: input.label[lang], size: input.maxSizeMB })}</small>
     </label>
   );
 }

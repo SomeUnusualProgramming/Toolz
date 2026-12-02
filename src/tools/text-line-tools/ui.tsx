@@ -76,7 +76,7 @@ export default function TextLineTools({ lang, strings }: { lang: Lang; strings: 
           <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {text.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <fieldset class="line-options">
           <legend class="sr-only">{strings.workflowConfiguration}</legend>
           {optionsList.map(([key, label]) => (
@@ -86,18 +86,18 @@ export default function TextLineTools({ lang, strings }: { lang: Lang; strings: 
             </label>
           ))}
         </fieldset>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {(text.length > 0 || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="lines-output">{t.output}</label>
-          <textarea id="lines-output" readOnly value={output} placeholder={strings.workflowOutputEmpty} />
+          <textarea id="lines-output" readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
           <button class="btn" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'processed-lines.txt')}>{strings.download}</button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

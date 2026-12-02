@@ -10,6 +10,7 @@ describe('validateFiles', () => {
     expect(matchesAccept({ name: 'a.png', size: 1, type: 'image/png' }, input.accept)).toBe(true);
     expect(matchesAccept({ name: 'IMG_1.HEIC', size: 1, type: '' }, input.accept)).toBe(true);
     expect(matchesAccept({ name: 'a.exe', size: 1, type: 'application/x-msdownload' }, input.accept)).toBe(false);
+    expect(matchesAccept({ name: 'a.bin', size: 1, type: 'application/octet-stream' }, ['*/*'])).toBe(true);
   });
 
   it('reports empty, wrong type, too big and extra files', () => {

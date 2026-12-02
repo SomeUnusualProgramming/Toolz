@@ -4,11 +4,32 @@ import type { CategoryId } from '../core/types';
 type PreviewFactory = () => ComponentChildren;
 
 const previews: Record<string, PreviewFactory> = {
+  'pdf-tools': () => (
+    <span class="preview-pdf-merger">
+      <span class="pdf-page pdf-page-back">1</span>
+      <span class="pdf-page pdf-page-front">2</span>
+      <i aria-hidden="true">↔</i>
+    </span>
+  ),
+  'document-data': () => (
+    <span class="preview-table">
+      <span><b>CSV</b><b>JSON</b></span>
+      <span><i>PDF</i><i>EPUB</i></span>
+    </span>
+  ),
   'image-converter': () => (
     <span class="preview-formats">
       <span class="format-chip format-jpg">JPG</span>
       <span class="format-arrow" aria-hidden="true">→</span>
       <span class="format-chip format-png">PNG</span>
+    </span>
+  ),
+  'file-converter': () => (
+    <span class="preview-file-converter">
+      <span class="file-converter-source">ZIP</span>
+      <i aria-hidden="true">→</i>
+      <span class="file-converter-target">TAR</span>
+      <b aria-hidden="true">✓</b>
     </span>
   ),
   'image-resizer': () => (
@@ -22,6 +43,26 @@ const previews: Record<string, PreviewFactory> = {
       <span class="compress-file">PHOTO.JPG</span>
       <span class="compress-bar"><i /></span>
       <strong>−64%</strong>
+    </span>
+  ),
+  'image-cropper': () => (
+    <span class="preview-crop">
+      <span class="crop-frame"><i /><b /></span>
+      <strong>EDIT</strong>
+    </span>
+  ),
+  'pdf-merger': () => (
+    <span class="preview-pdf-merger">
+      <span class="pdf-page pdf-page-back">1</span>
+      <span class="pdf-page pdf-page-front">2</span>
+      <i aria-hidden="true">+</i>
+    </span>
+  ),
+  'pdf-splitter': () => (
+    <span class="preview-pdf-splitter">
+      <span class="pdf-page">3</span>
+      <i aria-hidden="true">→</i>
+      <b>PDF</b>
     </span>
   ),
   'json-formatter': () => (
@@ -99,22 +140,11 @@ const previews: Record<string, PreviewFactory> = {
   ),
 };
 
-const categoryPreviews: Record<string, PreviewFactory> = {
-  image: () => <span class="category-art category-art-image"><i /><b>JPG</b><b>PNG</b></span>,
-  document: () => <span class="category-art category-art-document"><i /><i /><i /></span>,
-  developer: () => <span class="category-art category-art-developer"><i>{'{ }'}</i><b>01</b><b>02</b></span>,
-  business: () => <span class="category-art category-art-business"><i /><b>32%</b><span /></span>,
-  text: () => <span class="category-art category-art-text"><b>Aa</b><i>abc</i><i>ABC</i></span>,
-};
-
 export default function ToolPreview({ id, category, compact = false }: { id: string; category?: CategoryId; compact?: boolean }) {
-  const content = id.startsWith('category-')
-    ? categoryPreviews[id.slice('category-'.length)]?.()
-    : previews[id]?.();
-  const previewCategory = category ?? (id.startsWith('category-') ? id.slice('category-'.length) as CategoryId : undefined);
+  const content = previews[id]?.();
 
   return (
-    <span class={`tool-preview ${previewCategory ? `preview-category-${previewCategory}` : ''} ${compact ? 'tool-preview-compact' : ''} preview-${id}`} aria-hidden="true">
+    <span class={`tool-preview ${category ? `preview-category-${category}` : ''} ${compact ? 'tool-preview-compact' : ''} preview-${id}`} aria-hidden="true">
       {content ?? <span class="preview-fallback">{id.slice(0, 3).toUpperCase()}</span>}
     </span>
   );

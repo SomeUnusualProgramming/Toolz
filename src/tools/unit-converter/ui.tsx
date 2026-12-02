@@ -32,8 +32,8 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
   const [to, setTo] = useState('km');
   const units = UNIT_CATEGORIES[category].units;
   const parseValue = (raw: string) => {
-    const normalized = lang === 'pl' && !raw.includes('.') ? raw.replace(',', '.') : raw;
-    return normalized.trim() === '' ? Number.NaN : Number(normalized);
+    const normalized = raw.trim().replace(/\s/g, '').replace(',', '.');
+    return normalized === '' ? Number.NaN : Number(normalized);
   };
   const result = convertUnit(parseValue(value), category, from, to);
   const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 8 });
@@ -66,6 +66,7 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
             aria-describedby={result === null ? 'uc-value-error' : undefined}
             onInput={(e) => setValue((e.currentTarget as HTMLInputElement).value)}
           />
+          {result === null && <p id="uc-value-error" class="field-error" role="alert">{t.invalid}</p>}
         </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
@@ -126,18 +127,14 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
           <button class="btn btn-quiet" type="button" onClick={() => { setFrom(to); setTo(from); }}>{t.swap}</button>
         </div>
       </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      {result !== null && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div aria-live="polite">
-          {result === null ? (
-            <p id="uc-value-error" class="err" role="alert">{t.invalid}</p>
-          ) : (
-            <dl class="out">
-              <dt>{t.result}</dt>
-              <dd>{number.format(result)} {units.find((unit) => unit.id === to)?.label[lang]}</dd>
-            </dl>
-          )}
+          <dl class="out">
+            <dt>{t.result}</dt>
+            <dd>{number.format(result)} {units.find((unit) => unit.id === to)?.label[lang]}</dd>
+          </dl>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

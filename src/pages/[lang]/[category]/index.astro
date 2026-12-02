@@ -7,7 +7,7 @@ import { categoryById } from '../../../core/categories';
 import { categoryPath, toolPath } from '../../../core/urls';
 import { SITE_NAME, strings } from '../../../i18n';
 import ToolCatalog from '../../../components/ToolCatalog';
-import { TOOLS, toSearchItem } from '../../../core/registry';
+import { listedTools, toSearchItem } from '../../../core/registry';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) =>
@@ -20,7 +20,7 @@ const lang = Astro.params.lang as Lang;
 const t = strings[lang];
 const category = categoryById(categoryId);
 const tools = toolsInCategory(categoryId);
-const catalogItems = TOOLS.map((tool) => toSearchItem(lang, tool));
+const catalogItems = listedTools().map((tool) => toSearchItem(lang, tool));
 const alternates = Object.fromEntries(LANGS.map((l) => [l, categoryPath(l, category)])) as Record<Lang, string>;
 ---
 <BaseLayout
@@ -29,10 +29,12 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, categoryPath(l, categ
   description={category.description[lang]}
   path={categoryPath(lang, category)}
   alternates={alternates}
+  hasCatalog
 >
   <div class="workspace-grid">
     <ToolCatalog
       client:load
+      transition:persist={`catalog-${lang}`}
       items={catalogItems}
       lang={lang}
       strings={{
@@ -40,10 +42,10 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, categoryPath(l, categ
         searchPlaceholder: t.searchPlaceholder,
         clear: t.clear,
         noResults: t.noResults,
-        categoryFilterLabel: t.categoryFilterLabel,
-        noCategoryResults: t.noCategoryResults,
         favoritesFilterLabel: t.favoritesFilterLabel,
         noFavoritesResults: t.noFavoritesResults,
+        collapseSidebar: t.collapseSidebar,
+        expandSidebar: t.expandSidebar,
       }}
     />
     <section class="active-pane category-pane" aria-labelledby="category-heading">

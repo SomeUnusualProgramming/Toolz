@@ -14,6 +14,7 @@ export default defineTool({
     en: ['json', 'format', 'beautify', 'minify', 'pretty', 'validate', 'lint'],
     pl: ['json', 'formatuj', 'upiększ', 'minifikuj', 'waliduj', 'pretty'],
   },
-  related: ['base64', 'csv-to-json'],
+  listed: false,
+  related: [],
   ui: () => import('./ui'),
 });

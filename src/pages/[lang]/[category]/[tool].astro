@@ -5,10 +5,11 @@ import ToolCatalog from '../../../components/ToolCatalog';
 import HelpPanel from '../../../components/HelpPanel.astro';
 import FavoriteToggle from '../../../components/FavoriteToggle';
 import { LANGS, type Lang } from '../../../core/types';
-import { TOOLS, getTool, getContent, toSearchItem } from '../../../core/registry';
+import { TOOLS, listedTools, getTool, getContent, toSearchItem } from '../../../core/registry';
 import { categoryById } from '../../../core/categories';
 import { toolPath, categoryPath, homePath } from '../../../core/urls';
 import { strings } from '../../../i18n';
+import AdSlot from '../../../components/AdSlot';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) =>
@@ -28,7 +29,7 @@ const category = categoryById(tool.category);
 const path = toolPath(lang, tool);
 const alternates = Object.fromEntries(LANGS.map((l) => [l, toolPath(l, tool)])) as Record<Lang, string>;
 const abs = (p: string) => new URL(p, Astro.site).href;
-const catalogItems = TOOLS.map((entry) => toSearchItem(lang, entry));
+const catalogItems = listedTools().map((entry) => toSearchItem(lang, entry));
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -51,11 +52,19 @@ const jsonLd = [
     ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
   },
 ];
+const adsEnabled = import.meta.env.PUBLIC_ADS_ENABLED === 'true';
+const publisherId = import.meta.env.PUBLIC_ADSENSE_PUBLISHER_ID ?? '';
+const leaderboardSlot = import.meta.env.PUBLIC_ADSENSE_LEADERBOARD_SLOT ?? '';
+const rectangleSlot = import.meta.env.PUBLIC_ADSENSE_RECTANGLE_SLOT ?? '';
+const showLeaderboard = adsEnabled && publisherId.startsWith('ca-pub-') && Boolean(leaderboardSlot);
+const showRectangle = adsEnabled && publisherId.startsWith('ca-pub-') && Boolean(rectangleSlot);
+const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
 ---
-<BaseLayout lang={lang} title={content.title} description={content.description} path={path} alternates={alternates} jsonLd={jsonLd}>
+<BaseLayout lang={lang} title={content.title} description={content.description} path={path} alternates={alternates} hasCatalog jsonLd={jsonLd}>
   <div class="workspace-grid">
     <ToolCatalog
       client:load
+      transition:persist={`catalog-${lang}`}
       items={catalogItems}
       activeId={tool.id}
       lang={lang}
@@ -64,10 +73,10 @@ const jsonLd = [
         searchPlaceholder: t.searchPlaceholder,
         clear: t.clear,
         noResults: t.noResults,
-        categoryFilterLabel: t.categoryFilterLabel,
-        noCategoryResults: t.noCategoryResults,
         favoritesFilterLabel: t.favoritesFilterLabel,
         noFavoritesResults: t.noFavoritesResults,
+        collapseSidebar: t.collapseSidebar,
+        expandSidebar: t.expandSidebar,
       }}
     />
     <section class="active-pane" aria-labelledby="tool-heading">
@@ -83,7 +92,26 @@ const jsonLd = [
         </div>
         <p class="tool-summary">{content.intro}</p>
       </header>
+      {(showLeaderboard || previewAds) && (
+        <AdSlot
+          client:load
+          publisherId={publisherId || 'ca-pub-preview'}
+          slot={leaderboardSlot || 'preview'}
+          format="leaderboard"
+          label={lang === 'pl' ? 'Reklama' : 'Advertisement'}
+          preview={previewAds}
+        />
+      )}
       <ToolRunner client:load toolId={tool.id} lang={lang} strings={t} />
+      {showRectangle && (
+        <AdSlot
+          client:load
+          publisherId={publisherId}
+          slot={rectangleSlot}
+          format="rectangle"
+          label={lang === 'pl' ? 'Reklama' : 'Advertisement'}
+        />
+      )}
     </section>
   </div>
   <HelpPanel

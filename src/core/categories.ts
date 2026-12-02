@@ -13,13 +13,13 @@ export const CATEGORIES: Category[] = [
     id: 'pdf',
     slug: { en: 'pdf-tools', pl: 'narzedzia-pdf' },
     name: { en: 'PDF tools', pl: 'Narzędzia PDF' },
-    description: { en: 'Merge, split, compress and convert PDF files.', pl: 'Łącz, dziel, kompresuj i konwertuj pliki PDF.' },
+    description: { en: 'Merge PDFs, reorder or extract pages, and create PDFs from images.', pl: 'Łącz PDF-y, zmieniaj kolejność lub wyodrębniaj strony i twórz PDF-y z obrazów.' },
   },
   {
     id: 'image',
     slug: { en: 'image-tools', pl: 'narzedzia-do-obrazow' },
     name: { en: 'Image tools', pl: 'Obrazy' },
-    description: { en: 'Convert, compress and resize images.', pl: 'Konwertuj, kompresuj i zmieniaj rozmiar obrazów.' },
+    description: { en: 'Crop, resize, convert and compress images.', pl: 'Przycinaj, zmieniaj rozmiar, konwertuj i kompresuj obrazy.' },
   },
   {
     id: 'video',
@@ -37,7 +37,7 @@ export const CATEGORIES: Category[] = [
     id: 'document',
     slug: { en: 'document-tools', pl: 'narzedzia-dokumentow' },
     name: { en: 'Document tools', pl: 'Dokumenty' },
-    description: { en: 'Convert CSV, Excel, JSON and other documents.', pl: 'Konwertuj CSV, Excel, JSON i inne dokumenty.' },
+    description: { en: 'Convert CSV and JSON, format data, and export documents to PDF or EPUB.', pl: 'Konwertuj CSV i JSON, formatuj dane i eksportuj dokumenty do PDF lub EPUB.' },
   },
   {
     id: 'developer',

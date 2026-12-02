@@ -43,6 +43,12 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
 
   useEffect(() => {
     const load = loaders[`../tools/${toolId}/tool.ts`];
+    setDef(null);
+    setCustom(null);
+    setFiles([]);
+    setStatus('idle');
+    setError(null);
+    releaseResults();
     if (!load) {
       setError(strings.err_unknown);
       setErrorStage('input');
@@ -67,6 +73,7 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
       cancelled = true;
       abort.current?.abort();
       urls.current.forEach((u) => URL.revokeObjectURL(u));
+      urls.current = [];
     };
   }, [toolId]);
 
@@ -133,7 +140,8 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
     }
   };
 
-  const setOption = (key: string, value: string | number) => setOptions({ ...options, [key]: value });
+  const setOption = (key: string, value: string | number) =>
+    setOptions((prev) => ({ ...prev, [key]: value }));
   const running = status === 'running';
 
   return (
@@ -156,11 +164,12 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
           {error && errorStage === 'input' && <p class="err" role="alert">{error}</p>}
         </WorkflowStage>
 
+        {files.length > 0 && (
         <WorkflowStage step={2} title={strings.workflowConfiguration}>
           {def.options && (
             <div class="opts">
               {def.options.map((o) => (
-                <div class="field" key={o.key}>
+                <div class={`field option-field option-field-${o.type}${o.key.toLowerCase().includes('format') ? ' option-field-format' : ''}`} key={o.key}>
                   <label for={`opt-${o.key}`}>
                     {o.label[lang]}
                     {o.type === 'range' && <>: <output>{String(options[o.key])}</output></>}
@@ -209,8 +218,9 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
             )}
           </div>
         </WorkflowStage>
+        )}
 
-        <WorkflowStage step={3} title={strings.workflowOutput}>
+        {(status !== 'idle' || (error && errorStage === 'output')) && <WorkflowStage step={3} title={strings.workflowOutput}>
           {error && errorStage === 'output' && <p class="err" role="alert">{error}</p>}
           {running && (
             <p class="status">
@@ -230,10 +240,8 @@ export default function ToolRunner({ toolId, lang, strings }: { toolId: string; 
                 ))}
               </ul>
             </div>
-          ) : !running && !error ? (
-            <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>
           ) : null}
-        </WorkflowStage>
+        </WorkflowStage>}
       </WorkflowStages>
     </div>
   );

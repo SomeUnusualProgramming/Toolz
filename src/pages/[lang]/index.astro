@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCatalog from '../../components/ToolCatalog';
 import { LANGS, type Lang } from '../../core/types';
-import { TOOLS, toSearchItem } from '../../core/registry';
+import { listedTools, toSearchItem } from '../../core/registry';
 import { homePath } from '../../core/urls';
 import { SITE_NAME, strings } from '../../i18n';
 
@@ -12,7 +12,7 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = strings[lang];
-const tools = TOOLS.map((tool) => toSearchItem(lang, tool));
+const tools = listedTools().map((tool) => toSearchItem(lang, tool));
 const alternates = Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>;
 const jsonLd = [
   {
@@ -24,10 +24,11 @@ const jsonLd = [
   },
 ];
 ---
-<BaseLayout lang={lang} title={t.homeTitle} description={t.homeDescription} path={homePath(lang)} alternates={alternates} jsonLd={jsonLd}>
+<BaseLayout lang={lang} title={t.homeTitle} description={t.homeDescription} path={homePath(lang)} alternates={alternates} hasCatalog jsonLd={jsonLd}>
   <div class="workspace-grid">
     <ToolCatalog
       client:load
+      transition:persist={`catalog-${lang}`}
       items={tools}
       lang={lang}
       strings={{
@@ -35,17 +36,19 @@ const jsonLd = [
         searchPlaceholder: t.searchPlaceholder,
         clear: t.clear,
         noResults: t.noResults,
-        categoryFilterLabel: t.categoryFilterLabel,
-        noCategoryResults: t.noCategoryResults,
         favoritesFilterLabel: t.favoritesFilterLabel,
         noFavoritesResults: t.noFavoritesResults,
+        collapseSidebar: t.collapseSidebar,
+        expandSidebar: t.expandSidebar,
       }}
     />
     <section class="active-pane home-empty" aria-labelledby="choose-heading">
       <div>
         <span class="pane-kicker">{SITE_NAME}</span>
-        <h1 id="choose-heading">{t.chooseTool}</h1>
-        <p>{t.chooseToolLead}</p>
+        <div class="inline-title-description">
+          <h1 id="choose-heading">{t.chooseTool}</h1>
+          <p>{t.chooseToolLead}</p>
+        </div>
       </div>
     </section>
   </div>

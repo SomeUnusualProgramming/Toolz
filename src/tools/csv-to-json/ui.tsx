@@ -42,6 +42,7 @@ const T = {
     skipEmptyFields: 'Skip empty fields',
     nullAsNull: 'Convert empty fields to null',
     transpose: 'Transpose rows and columns',
+    minifyJson: 'Minify JSON',
     readError: 'Could not read this file.',
     convertError: 'Could not convert the input. Check the format and options.',
     copyError: 'Could not copy. Check clipboard permissions.',
@@ -72,6 +73,7 @@ const T = {
     skipEmptyFields: 'Pomiń puste pola',
     nullAsNull: 'Zamień puste pola na null',
     transpose: 'Zamień wiersze z kolumnami',
+    minifyJson: 'Minifikuj JSON',
     readError: 'Nie udało się odczytać tego pliku.',
     convertError: 'Nie udało się przekonwertować danych. Sprawdź format i ustawienia.',
     copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
@@ -106,8 +108,8 @@ function tableFromObjects(value: unknown): { headers: string[]; rows: string[][]
   };
 }
 
-function TablePreview({ headers, rows, empty }: { headers: string[]; rows: string[][]; empty: string }) {
-  if (headers.length === 0) return <p class="muted">{empty}</p>;
+function TablePreview({ headers, rows }: { headers: string[]; rows: string[][] }) {
+  if (headers.length === 0) return null;
   return (
     <div class="table-scroll">
       <table class="data-table">
@@ -174,6 +176,7 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
 
   const convert = () => {
     try {
+      if (!input.trim()) throw new Error('Empty input');
       let result: string;
       if (direction === 'csv-json') {
         const rows = getRows(input, separator);
@@ -184,7 +187,6 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
         const delimiter = separator === 'auto' ? ',' : getDelimiter(separator, input);
         result = objectsToCsv(value, delimiter);
       }
-      if (!input.trim()) throw new Error('Empty input');
       setOutput(result);
       setError('');
       setCopied(false);
@@ -231,8 +233,8 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
         >
           <div class="csv-controls">
             <div class="seg" role="group" aria-label={t.convert}>
-              <button type="button" aria-pressed={direction === 'csv-json'} onClick={() => { setDirection('csv-json'); setOutput(''); }}>{t.csvJson}</button>
-              <button type="button" aria-pressed={direction === 'json-csv'} onClick={() => { setDirection('json-csv'); setOutput(''); }}>{t.jsonCsv}</button>
+              <button type="button" aria-pressed={direction === 'csv-json'} onClick={() => { setDirection('csv-json'); setOutput(''); setError(''); }}>{t.csvJson}</button>
+              <button type="button" aria-pressed={direction === 'json-csv'} onClick={() => { setDirection('json-csv'); setOutput(''); setError(''); }}>{t.jsonCsv}</button>
             </div>
             <div class="field">
               <label class="sr-only" for="csv-file">{t.chooseFile}</label>
@@ -252,11 +254,11 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
                 onInput={(event) => updateInput((event.currentTarget as HTMLTextAreaElement).value)} />
             </div>
           ) : (
-            <TablePreview headers={inputTable.headers} rows={inputTable.rows} empty={t.noRows} />
+            <TablePreview headers={inputTable.headers} rows={inputTable.rows} />
           )}
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {input.trim() && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="opts">
           <div class="field">
             <span class="field-label" id="csv-separator-label">{t.separator}</span>
@@ -279,7 +281,7 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
             <label><input type="checkbox" checked={options.skipEmptyFields} onChange={(event) => setOption('skipEmptyFields', (event.currentTarget as HTMLInputElement).checked)} /> {t.skipEmptyFields}</label>
             <label><input type="checkbox" checked={options.nullAsNull} onChange={(event) => setOption('nullAsNull', (event.currentTarget as HTMLInputElement).checked)} /> {t.nullAsNull}</label>
             <label><input type="checkbox" checked={options.transpose} onChange={(event) => setOption('transpose', (event.currentTarget as HTMLInputElement).checked)} /> {t.transpose}</label>
-            <label><input type="checkbox" checked={minify} onChange={(event) => setMinify((event.currentTarget as HTMLInputElement).checked)} /> {lang === 'pl' ? 'Minifikuj JSON' : 'Minify JSON'}</label>
+            <label><input type="checkbox" checked={minify} onChange={(event) => setMinify((event.currentTarget as HTMLInputElement).checked)} /> {t.minifyJson}</label>
           </fieldset>
         )}
         {error && <p class="err" role="alert">{error}</p>}
@@ -287,18 +289,18 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
           <button class="btn" type="button" onClick={convert}>{t.convert}</button>
           <button class="btn btn-quiet" type="button" onClick={() => { updateInput(''); setOutput(''); setFileName(''); setError(''); }}>{t.clear}</button>
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {(output || error === t.copyError) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label class="sr-only" for="csv-output">{t.output}</label>
-          <textarea id="csv-output" spellcheck={false} readOnly value={output} placeholder={strings.workflowOutputEmpty} />
+          <textarea id="csv-output" spellcheck={false} readOnly value={output} />
         </div>
-        {outputTable.headers.length > 0 && <TablePreview headers={outputTable.headers} rows={outputTable.rows} empty={t.noRows} />}
+        {outputTable.headers.length > 0 && <TablePreview headers={outputTable.headers} rows={outputTable.rows} />}
         <div class="actions">
           <button class="btn btn-mark" type="button" disabled={!output} onClick={() => void copy()}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={download}>{t.download}</button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

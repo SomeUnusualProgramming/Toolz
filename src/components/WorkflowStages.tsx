@@ -14,8 +14,7 @@ export function WorkflowStage({
   children: ComponentChildren;
 }) {
   return (
-    <section class="workflow-stage" data-stage={step} aria-labelledby={`workflow-stage-${step}`}>
-      <h2 class="sr-only" id={`workflow-stage-${step}`}>{title}</h2>
+    <section class="workflow-stage" data-stage={step} aria-label={title}>
       <div class="workflow-stage-body">{children}</div>
     </section>
   );

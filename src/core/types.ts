@@ -82,6 +82,8 @@ export interface ToolDefinition {
   meta: Localized<ToolMeta>;
   keywords: Localized<string[]>;
   related: string[];
+  /** Set false when a tool is available through a combined tool instead. */
+  listed?: boolean;
   /** File tools: describe the input and provide `load`. */
   input?: ToolInput;
   options?: OptionField[];

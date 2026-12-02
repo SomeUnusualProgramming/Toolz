@@ -120,9 +120,8 @@ export default function MarginCalculator({ lang, strings }: { lang: Lang; string
           </div>
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowOutput}>
+      {(result || (touched && !result)) && <WorkflowStage step={2} title={strings.workflowOutput}>
         <div aria-live="polite">
-          {!touched && <p class="muted">{t.empty}</p>}
           {touched && !result && <p class="err" role="alert">{t.invalid}</p>}
           {result && (
             <dl class="out">
@@ -143,7 +142,7 @@ export default function MarginCalculator({ lang, strings }: { lang: Lang; string
             </dl>
           )}
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

@@ -14,6 +14,7 @@ export default defineTool({
     en: ['csv', 'json', 'convert', 'spreadsheet', 'comma', 'delimiter', 'tsv', 'markdown'],
     pl: ['csv', 'json', 'konwertuj', 'arkusz', 'średnik', 'separator', 'tsv', 'markdown'],
   },
-  related: ['json-formatter'],
+  listed: false,
+  related: [],
   ui: () => import('./ui'),
 });

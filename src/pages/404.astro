@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
 import { SITE_NAME, strings } from '../i18n';
-const t = strings.en;
+import { homePath } from '../core/urls';
+const en = strings.en;
+const pl = strings.pl;
 ---
 <!doctype html>
 <html lang="en">
@@ -9,13 +11,30 @@ const t = strings.en;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{t.notFoundTitle} | {SITE_NAME}</title>
+    <title>{en.notFoundTitle} | {SITE_NAME}</title>
   </head>
   <body>
-    <main class="wrap hero">
-      <h1>{t.notFoundTitle}</h1>
-      <p class="lead">{t.notFoundText}</p>
-      <p><a href="/en/">English</a> · <a href="/pl/">Polski</a></p>
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href={homePath('en')}>
+          <span class="brand-mark" aria-hidden="true"></span>
+          {SITE_NAME}
+        </a>
+      </div>
+    </header>
+    <main class="workspace not-found-page">
+      <section class="home-empty not-found-card" aria-labelledby="not-found-heading">
+        <div>
+          <span class="pane-kicker">404</span>
+          <h1 id="not-found-heading">{en.notFoundTitle}</h1>
+          <p>{en.notFoundText}</p>
+          <p class="muted" lang="pl">{pl.notFoundText}</p>
+          <div class="actions">
+            <a class="btn" href={homePath('en')}>{en.langName}</a>
+            <a class="btn btn-quiet" href={homePath('pl')} lang="pl">{pl.langName}</a>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
