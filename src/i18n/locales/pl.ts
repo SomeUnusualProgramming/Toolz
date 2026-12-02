@@ -52,6 +52,12 @@ const pl: UIStrings = {
   err_unknown: 'Coś poszło nie tak. Odśwież stronę i spróbuj ponownie.',
   notFoundTitle: 'Nie znaleziono strony',
   notFoundText: 'Ta strona nie istnieje. Wybierz język, aby wrócić na stronę główną:',
+  privacyTitle: 'Polityka prywatności',
+  privacyDescription: 'Jak Toolz przetwarza dane, używa lokalnego magazynu i opcjonalnych reklamowych plików cookie.',
+  privacyLink: 'Prywatność',
+  consentText: 'Toolz używa opcjonalnych reklamowych plików cookie do wyświetlania i pomiaru reklam. Możesz kontynuować bez reklam.',
+  consentAccept: 'Akceptuję reklamy',
+  consentDecline: 'Odrzuć',
 };
 
 export default pl;

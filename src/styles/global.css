@@ -118,6 +118,74 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
 }
+.legal-link {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.legal-link:hover { color: var(--text); }
+
+.ad-slot {
+  width: 100%;
+  min-width: 0;
+  margin: 0.55rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.42rem;
+  background: var(--panel);
+  text-align: center;
+}
+.ad-slot-leaderboard {
+  max-width: 970px;
+  min-height: 92px;
+  margin-inline: auto;
+}
+.ad-slot-rectangle {
+  max-width: 300px;
+  min-height: 252px;
+  margin-inline: auto;
+}
+.consent-banner {
+  position: fixed;
+  z-index: 200;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(38rem, calc(100vw - 2rem));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--raised);
+  box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 35%);
+}
+.consent-banner p { margin: 0; }
+.consent-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.consent-link {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-right: 0.15rem;
+}
+.privacy-page {
+  width: min(68ch, calc(100% - 2rem));
+  margin: 2rem auto 5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--panel);
+  overflow-y: auto;
+}
+.privacy-page h1 { margin-bottom: 1rem; }
+.privacy-page h2 { margin: 1.25rem 0 0.45rem; }
 
 .workspace {
   height: calc(100vh - 3.25rem);
@@ -1032,6 +1100,17 @@ progress { flex: 1; height: 0.65rem; accent-color: var(--accent); }
   .topbar { padding: 0 0.75rem; }
   .active-pane { padding: 0.85rem; }
   .active-pane { padding-bottom: 4.5rem; }
+  .legal-link { display: none; }
+  .consent-banner {
+    right: 0.65rem;
+    bottom: 0.65rem;
+    width: calc(100vw - 1.3rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .consent-actions {
+    flex-wrap: wrap;
+  }
+  .consent-link { flex: 1 1 100%; }
   .catalog-filter { padding: 0.55rem; }
   .clear-filter { right: 0.9rem; top: 1.05rem; }
   .opts { grid-template-columns: minmax(0, 1fr); }
