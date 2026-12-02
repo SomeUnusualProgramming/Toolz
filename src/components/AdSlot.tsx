@@ -5,6 +5,7 @@ interface Props {
   slot: string;
   format?: 'leaderboard' | 'rectangle';
   label: string;
+  preview?: boolean;
 }
 
 const CONSENT_KEY = 'toolz_ad_consent';
@@ -23,7 +24,7 @@ function hasAdConsent() {
   }
 }
 
-export default function AdSlot({ publisherId, slot, format = 'rectangle', label }: Props) {
+export default function AdSlot({ publisherId, slot, format = 'rectangle', label, preview = false }: Props) {
   const [visible, setVisible] = useState(hasAdConsent());
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function AdSlot({ publisherId, slot, format = 'rectangle', label 
   }, []);
 
   useEffect(() => {
+    if (preview) return;
     if (!visible) return;
 
     const existing = document.querySelector<HTMLScriptElement>(
@@ -65,7 +67,15 @@ export default function AdSlot({ publisherId, slot, format = 'rectangle', label 
       initialise();
     });
     document.head.appendChild(script);
-  }, [publisherId, slot, visible]);
+  }, [publisherId, slot, visible, preview]);
+
+  if (preview) {
+    return (
+      <aside class={`ad-slot ad-slot-${format} ad-slot-preview`} aria-label={label}>
+        <span>{label}</span>
+      </aside>
+    );
+  }
 
   if (!visible) return null;
 

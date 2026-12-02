@@ -146,6 +146,19 @@ a { color: inherit; }
   min-height: 252px;
   margin-inline: auto;
 }
+.ad-slot-preview {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  border-style: dashed;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ad-slot-preview.ad-slot-rectangle {
+  min-height: 250px;
+}
 .consent-banner {
   position: fixed;
   z-index: 200;

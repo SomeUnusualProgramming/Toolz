@@ -61,6 +61,7 @@ const leaderboardSlot = import.meta.env.PUBLIC_ADSENSE_LEADERBOARD_SLOT ?? '';
 const rectangleSlot = import.meta.env.PUBLIC_ADSENSE_RECTANGLE_SLOT ?? '';
 const showLeaderboard = adsEnabled && publisherId.startsWith('ca-pub-') && Boolean(leaderboardSlot);
 const showRectangle = adsEnabled && publisherId.startsWith('ca-pub-') && Boolean(rectangleSlot);
+const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
 ---
 <BaseLayout lang={lang} title={content.title} description={content.description} path={path} alternates={alternates} jsonLd={jsonLd}>
   <div class="workspace-grid">
@@ -94,13 +95,14 @@ const showRectangle = adsEnabled && publisherId.startsWith('ca-pub-') && Boolean
         </div>
         <p class="tool-summary">{content.intro}</p>
       </header>
-      {showLeaderboard && (
+      {(showLeaderboard || previewAds) && (
         <AdSlot
           client:load
-          publisherId={publisherId}
-          slot={leaderboardSlot}
+          publisherId={publisherId || 'ca-pub-preview'}
+          slot={leaderboardSlot || 'preview'}
           format="leaderboard"
           label={lang === 'pl' ? 'Reklama' : 'Advertisement'}
+          preview={previewAds}
         />
       )}
       <ToolRunner client:load toolId={tool.id} lang={lang} strings={t} />
