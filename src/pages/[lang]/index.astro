@@ -24,7 +24,7 @@ const jsonLd = [
   },
 ];
 ---
-<BaseLayout lang={lang} title={t.homeTitle} description={t.homeDescription} path={homePath(lang)} alternates={alternates} jsonLd={jsonLd}>
+<BaseLayout lang={lang} title={t.homeTitle} description={t.homeDescription} path={homePath(lang)} alternates={alternates} hasCatalog jsonLd={jsonLd}>
   <div class="workspace-grid">
     <ToolCatalog
       client:load
@@ -36,10 +36,10 @@ const jsonLd = [
         searchPlaceholder: t.searchPlaceholder,
         clear: t.clear,
         noResults: t.noResults,
-        categoryFilterLabel: t.categoryFilterLabel,
-        noCategoryResults: t.noCategoryResults,
         favoritesFilterLabel: t.favoritesFilterLabel,
         noFavoritesResults: t.noFavoritesResults,
+        collapseSidebar: t.collapseSidebar,
+        expandSidebar: t.expandSidebar,
       }}
     />
     <section class="active-pane home-empty" aria-labelledby="choose-heading">

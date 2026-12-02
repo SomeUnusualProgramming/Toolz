@@ -63,7 +63,7 @@ const showLeaderboard = adsEnabled && publisherId.startsWith('ca-pub-') && Boole
 const showRectangle = adsEnabled && publisherId.startsWith('ca-pub-') && Boolean(rectangleSlot);
 const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
 ---
-<BaseLayout lang={lang} title={content.title} description={content.description} path={path} alternates={alternates} jsonLd={jsonLd}>
+<BaseLayout lang={lang} title={content.title} description={content.description} path={path} alternates={alternates} hasCatalog jsonLd={jsonLd}>
   <div class="workspace-grid">
     <ToolCatalog
       client:load
@@ -76,10 +76,10 @@ const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
         searchPlaceholder: t.searchPlaceholder,
         clear: t.clear,
         noResults: t.noResults,
-        categoryFilterLabel: t.categoryFilterLabel,
-        noCategoryResults: t.noCategoryResults,
         favoritesFilterLabel: t.favoritesFilterLabel,
         noFavoritesResults: t.noFavoritesResults,
+        collapseSidebar: t.collapseSidebar,
+        expandSidebar: t.expandSidebar,
       }}
     />
     <section class="active-pane" aria-labelledby="tool-heading">
