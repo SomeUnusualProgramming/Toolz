@@ -133,7 +133,7 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
         {file && <p class="muted" style={{ marginTop: '0.5rem' }}>{file.name} ({formatSize(file.size)})</p>}
         {error && <p class="err" role="alert">{error}</p>}
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {pageCount > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         {pageCount > 1 ? (
           <>
             <p class="muted">{t.pages}: <strong>{pageCount}</strong></p>
@@ -186,16 +186,14 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
           </>
         ) : pageCount === 1 ? (
           <p class="muted">{t.singlePage}</p>
-        ) : (
-          <p class="muted">{t.choose}</p>
-        )}
+        ) : null}
         <div class="actions">
           <button class="btn" type="button" disabled={!file || pageCount < 1 || running} onClick={extract}>
             {running ? strings.working.replace('{done}', '1').replace('{total}', '1') : t.extract}
           </button>
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {result && <WorkflowStage step={3} title={strings.workflowOutput}>
         {result ? (
           <div role="status">
             <p><strong>{t.done}</strong></p>
@@ -206,10 +204,8 @@ export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Re
               </li>
             </ul>
           </div>
-        ) : (
-          <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>
-        )}
-      </WorkflowStage>
+        ) : null}
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

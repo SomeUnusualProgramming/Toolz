@@ -190,7 +190,7 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
           onFiles={(picked) => void loadFile(picked[0])}
         />
       </WorkflowStage>
-      <WorkflowStage step={2} title={t.operation}>
+      {(input.trim() || error) && <WorkflowStage step={2} title={t.operation}>
         {operation === 'json-format' && (
           <>
             <div class="field">
@@ -210,8 +210,8 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
           }}>{t.remove}</button>
         </div>
         {error && <p class="err" role="alert">{error}</p>}
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {result && <WorkflowStage step={3} title={strings.workflowOutput}>
         {result ? (
           <div role="status">
             <p><strong>{t.ready}</strong></p>
@@ -220,8 +220,8 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
               <li><span>{result.name} <span class="muted">({formatSize(result.size)})</span></span><a class="btn" href={result.url} download={result.name}>{t.download}</a></li>
             </ul>
           </div>
-        ) : <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>}
-      </WorkflowStage>
+        ) : null}
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

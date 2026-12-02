@@ -108,8 +108,8 @@ function tableFromObjects(value: unknown): { headers: string[]; rows: string[][]
   };
 }
 
-function TablePreview({ headers, rows, empty }: { headers: string[]; rows: string[][]; empty: string }) {
-  if (headers.length === 0) return <p class="muted">{empty}</p>;
+function TablePreview({ headers, rows }: { headers: string[]; rows: string[][] }) {
+  if (headers.length === 0) return null;
   return (
     <div class="table-scroll">
       <table class="data-table">
@@ -254,11 +254,11 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
                 onInput={(event) => updateInput((event.currentTarget as HTMLTextAreaElement).value)} />
             </div>
           ) : (
-            <TablePreview headers={inputTable.headers} rows={inputTable.rows} empty={t.noRows} />
+            <TablePreview headers={inputTable.headers} rows={inputTable.rows} />
           )}
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {input.trim() && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="opts">
           <div class="field">
             <span class="field-label" id="csv-separator-label">{t.separator}</span>
@@ -289,18 +289,18 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
           <button class="btn" type="button" onClick={convert}>{t.convert}</button>
           <button class="btn btn-quiet" type="button" onClick={() => { updateInput(''); setOutput(''); setFileName(''); setError(''); }}>{t.clear}</button>
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {(output || error === t.copyError) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label class="sr-only" for="csv-output">{t.output}</label>
-          <textarea id="csv-output" spellcheck={false} readOnly value={output} placeholder={strings.workflowOutputEmpty} />
+          <textarea id="csv-output" spellcheck={false} readOnly value={output} />
         </div>
-        {outputTable.headers.length > 0 && <TablePreview headers={outputTable.headers} rows={outputTable.rows} empty={t.noRows} />}
+        {outputTable.headers.length > 0 && <TablePreview headers={outputTable.headers} rows={outputTable.rows} />}
         <div class="actions">
           <button class="btn btn-mark" type="button" disabled={!output} onClick={() => void copy()}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={download}>{t.download}</button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

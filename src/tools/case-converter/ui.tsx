@@ -67,7 +67,7 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
           <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {text.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="seg case-mode-options" role="group" aria-label={t.transform}>
           {([
             ['lower', t.lower],
@@ -80,18 +80,18 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
             <button type="button" key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>
           ))}
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {output.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="case-out">{t.result}</label>
-          <textarea id="case-out" readOnly value={output} placeholder={strings.workflowOutputEmpty} />
+          <textarea id="case-out" readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
           <button class="btn" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'converted-text.txt')}>{strings.download}</button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

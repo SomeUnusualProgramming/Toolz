@@ -120,7 +120,7 @@ export default function PasswordGenerator({ lang, strings }: { lang: Lang; strin
             <ul class="files">
               {passwords.map((password, index) => (
                 <li key={`${index}-${password}`}>
-                  <code>{password}</code>
+                  <code class="password-result">{password}</code>
                   <button class="btn btn-quiet" type="button" onClick={() => copy(password)}>{t.copyOne}</button>
                 </li>
               ))}
@@ -128,7 +128,6 @@ export default function PasswordGenerator({ lang, strings }: { lang: Lang; strin
             <p class="password-strength" aria-live="polite"><strong>{t.strength}:</strong> {entropy} {t.bits}</p>
           </>
         )}
-        {passwords.length === 0 && <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>}
         <div class="actions">
           <button class="btn btn-mark" type="button" disabled={!passwords.length} onClick={() => copy(passwords.join('\n'))}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!passwords.length} onClick={() => downloadText(passwords.join('\n'), 'passwords.txt')}>{strings.download}</button>

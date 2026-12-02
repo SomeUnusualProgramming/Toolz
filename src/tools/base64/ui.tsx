@@ -136,7 +136,7 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
           />
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {(input.length > 0 || rawFileBase64 !== null) && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <fieldset class="password-options base64-options">
           <label><input type="checkbox" checked={urlSafe} onChange={(e) => toggleUrlSafe((e.currentTarget as HTMLInputElement).checked)} /> {t.urlSafe}</label>
           <label><input type="checkbox" checked={noPadding} onChange={(e) => toggleNoPadding((e.currentTarget as HTMLInputElement).checked)} /> {t.noPadding}</label>
@@ -146,18 +146,18 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
           <button class="btn btn-quiet" type="button" onClick={decode}>{t.decode}</button>
           <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setRawFileBase64(null); setOutput(''); setError(null); setCopied(false); }}>{t.clear}</button>
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {(output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="b64-out">{t.output}</label>
-          <textarea id="b64-out" spellcheck={false} readOnly value={output} placeholder={strings.workflowOutputEmpty} />
+          <textarea id="b64-out" spellcheck={false} readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
           <button class="btn btn-mark" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'base64-output.txt')}>{strings.download}</button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }
