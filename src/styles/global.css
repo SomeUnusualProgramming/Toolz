@@ -207,7 +207,7 @@ a { color: inherit; }
 .workspace-grid {
   height: 100%;
   display: grid;
-  grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
+  grid-template-columns: minmax(30rem, 34rem) minmax(0, 1fr);
   gap: 0;
   min-height: 0;
 }
@@ -318,33 +318,61 @@ a { color: inherit; }
 }
 .catalog-list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .catalog-list ul, .category-tool-links { margin: 0; padding: 0.35rem 0.75rem 0.75rem; list-style: none; }
-.catalog-list li { margin: 0; }
+.catalog-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.catalog-list li { min-width: 0; margin: 0; }
 .catalog-row {
   display: grid;
-  grid-template-columns: 4.25rem minmax(0, 1fr) 1.35rem;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
   align-items: center;
   gap: 0.65rem;
-  min-height: 3.45rem;
-  padding: 0.42rem 0.5rem;
+  min-height: 6rem;
+  height: 100%;
+  padding: 0.55rem;
   color: var(--text);
   text-decoration: none;
-  border: 1px solid transparent;
-  border-bottom-color: rgb(48 56 65 / 70%);
-  border-radius: 0.35rem;
+  background: rgb(28 34 40 / 45%);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
-.catalog-row:hover { background: var(--raised); border-color: var(--border); }
+.catalog-row:hover { background: var(--raised); border-color: #52616d; transform: translateY(-1px); }
+.catalog-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .catalog-row.is-active { background: #19312e; border-color: var(--accent); }
 .catalog-row.is-active .catalog-row-name { color: var(--accent); }
-.catalog-row-copy { min-width: 0; display: grid; gap: 0.08rem; }
-.catalog-row-name { overflow-wrap: anywhere; font-size: 0.88rem; font-weight: 700; line-height: 1.25; }
-.catalog-row-category {
-  display: grid;
-  width: 1.35rem;
-  height: 1.35rem;
-  place-items: center;
-  color: var(--muted);
+.catalog-row .tool-preview-compact {
+  width: 4.75rem;
+  height: 4.75rem;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
-.catalog-row-category .category-icon { width: 1.15rem; height: 1.15rem; }
+.catalog-row .tool-preview-compact > * {
+  transform: scale(1.12);
+  transform-origin: center;
+}
+.catalog-row-copy { min-width: 0; display: grid; align-content: center; gap: 0.18rem; }
+.catalog-row-name { overflow-wrap: anywhere; font-size: 0.86rem; font-weight: 750; line-height: 1.18; }
+.catalog-row-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.catalog-row-category {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+.catalog-row-category > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-row-category .category-icon { width: 0.9rem; height: 0.9rem; }
 .catalog-row-category .category-icon.category-pdf { --cat-primary:#ff7b78; --cat-accent:#fff3f3; }
 .catalog-row-category .category-icon.category-image { --cat-primary:#65c990; --cat-accent:#73baff; --cat-sun:#f1c45f; }
 .catalog-row-category .category-icon.category-video { --cat-primary:#ff8074; --cat-accent:#73b9ff; }
@@ -1097,6 +1125,8 @@ progress { flex: 1; height: 0.65rem; accent-color: var(--accent); }
   .workspace { height: auto; min-height: calc(100vh - 3.25rem); }
   .workspace-grid { height: auto; grid-template-columns: minmax(0, 1fr); }
   .active-pane { grid-column: 1; grid-row: 1; height: auto; min-height: 0; overflow: visible; padding-bottom: 4.5rem; }
+  .catalog-row { grid-template-columns: 4.25rem minmax(0, 1fr); }
+  .catalog-row .tool-preview-compact { width: 4.25rem; height: 4.25rem; }
   .home-empty { min-height: clamp(12rem, 34vh, 18rem); padding-bottom: 0.85rem; }
   .tool-catalog { grid-column: 1; grid-row: 2; height: auto; max-height: 22rem; min-height: 0; padding-bottom: 4rem; }
   .catalog-list { min-height: 0; }
@@ -1113,6 +1143,9 @@ progress { flex: 1; height: 0.65rem; accent-color: var(--accent); }
   .topbar { padding: 0 0.75rem; }
   .active-pane { padding: 0.85rem; }
   .active-pane { padding-bottom: 4.5rem; }
+  .catalog-list ul { grid-template-columns: minmax(0, 1fr); }
+  .catalog-row { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .catalog-row .tool-preview-compact { width: 4.5rem; height: 4.5rem; }
   .legal-link { display: none; }
   .consent-banner {
     right: 0.65rem;

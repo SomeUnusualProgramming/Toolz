@@ -206,9 +206,11 @@ export default function ToolCatalog({ items, activeId, lang, strings }: Props) {
                   <ToolPreview id={item.id} category={item.category} compact />
                   <span class="catalog-row-copy">
                     <span class="catalog-row-name">{item.name}</span>
-                  </span>
-                  <span class="catalog-row-category" title={categoryById(item.category).name[lang]}>
-                    <CategoryIcon category={item.category} />
+                    <span class="catalog-row-summary">{item.summary}</span>
+                    <span class="catalog-row-category" title={categoryById(item.category).name[lang]}>
+                      <CategoryIcon category={item.category} />
+                      <span>{categoryById(item.category).name[lang]}</span>
+                    </span>
                   </span>
                 </a>
               </li>
