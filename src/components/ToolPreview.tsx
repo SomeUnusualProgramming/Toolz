@@ -11,6 +11,14 @@ const previews: Record<string, PreviewFactory> = {
       <span class="format-chip format-png">PNG</span>
     </span>
   ),
+  'file-converter': () => (
+    <span class="preview-file-converter">
+      <span class="file-converter-source">ZIP</span>
+      <i aria-hidden="true">→</i>
+      <span class="file-converter-target">TAR</span>
+      <b aria-hidden="true">✓</b>
+    </span>
+  ),
   'image-resizer': () => (
     <span class="preview-resize">
       <span class="resize-frames"><i /><b /></span>
