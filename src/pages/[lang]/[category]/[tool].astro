@@ -26,9 +26,6 @@ const t = strings[lang];
 const tool = getTool(toolId)!;
 const content = getContent(toolId, lang);
 const category = categoryById(tool.category);
-const relatedTools = tool.related
-  .map((id) => getTool(id))
-  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 const path = toolPath(lang, tool);
 const alternates = Object.fromEntries(LANGS.map((l) => [l, toolPath(l, tool)])) as Record<Lang, string>;
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -114,16 +111,6 @@ const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
           format="rectangle"
           label={lang === 'pl' ? 'Reklama' : 'Advertisement'}
         />
-      )}
-      {relatedTools.length > 0 && (
-        <nav class="related-tools" aria-label={t.related}>
-          <span class="related-label">{t.related}:</span>
-          <ul>
-            {relatedTools.map((entry) => (
-              <li><a href={toolPath(lang, entry)}>{entry.meta[lang].name}</a></li>
-            ))}
-          </ul>
-        </nav>
       )}
     </section>
   </div>

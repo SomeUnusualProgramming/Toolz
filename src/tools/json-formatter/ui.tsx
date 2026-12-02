@@ -105,7 +105,7 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
           <button class="btn btn-quiet" type="button" onClick={() => { setText(''); setOutput(''); setError(null); setStatus(null); }}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {text.trim() && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="opts">
           <div class="field">
             <label for="json-indent">{t.indent}: {indent}</label>
@@ -124,11 +124,11 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
           <button class="btn" type="button" onClick={beautify}>{t.format}</button>
           <button class="btn btn-quiet" type="button" onClick={minify}>{t.minify}</button>
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {(output || error || status) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="json-output">{t.output}</label>
-          <textarea id="json-output" spellcheck={false} readOnly value={output} placeholder={strings.workflowOutputEmpty} />
+          <textarea id="json-output" spellcheck={false} readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         {status && !error && <p class="privacy-note" role="status">{status}</p>}
@@ -136,7 +136,7 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
           <button class="btn btn-quiet" type="button" onClick={copy} disabled={!output}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" onClick={() => downloadText(output, 'formatted.json', 'application/json')} disabled={!output}>{strings.download}</button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

@@ -189,7 +189,7 @@ export default function PdfTools({ lang, strings }: { lang: Lang; strings: Recor
         )}
         {error && <p class="err" role="alert">{error}</p>}
       </WorkflowStage>
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {files.length > 0 && (mode !== 'pages' || pageCount > 0) && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         {mode === 'pages' && pageCount > 0 && (
           <>
             <p class="muted">{t.pageCount}: <strong>{pageCount}</strong></p>
@@ -220,8 +220,8 @@ export default function PdfTools({ lang, strings }: { lang: Lang; strings: Recor
             {running ? strings.working.replace('{done}', '1').replace('{total}', '1') : actionLabel}
           </button>
         </div>
-      </WorkflowStage>
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>}
+      {result && <WorkflowStage step={3} title={strings.workflowOutput}>
         {result ? (
           <div role="status">
             <p><strong>{t.ready}</strong></p>
@@ -229,8 +229,8 @@ export default function PdfTools({ lang, strings }: { lang: Lang; strings: Recor
               <li><span>{result.name} <span class="muted">({formatSize(result.size)})</span></span><a class="btn" href={result.url} download={result.name}>{t.download}</a></li>
             </ul>
           </div>
-        ) : <p class="workflow-output-placeholder">{t.empty}</p>}
-      </WorkflowStage>
+        ) : null}
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }

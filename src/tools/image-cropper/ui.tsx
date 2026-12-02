@@ -245,7 +245,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
         {error && errorStage === 'input' && <p class="err" role="alert">{error}</p>}
       </WorkflowStage>
 
-      <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      {previewUrl && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         {previewUrl ? (
           <div class="crop-preview-wrap">
             <div
@@ -281,9 +281,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
             </div>
             {cropEnabled && <p class="muted">{t.cropHint}</p>}
           </div>
-        ) : (
-          <p class="muted">{t.empty}</p>
-        )}
+        ) : null}
         <div class="image-operation-toggles">
           <label>
             <input
@@ -413,9 +411,9 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
             {running ? strings.working.replace('{done}', '1').replace('{total}', String(files.length)) : t.process}
           </button>
         </div>
-      </WorkflowStage>
+      </WorkflowStage>}
 
-      <WorkflowStage step={3} title={strings.workflowOutput}>
+      {results.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
         {results.length ? (
           <div role="status">
             <p><strong>{t.ready}</strong></p>
@@ -428,10 +426,8 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
               ))}
             </ul>
           </div>
-        ) : (
-          <p class="workflow-output-placeholder">{strings.workflowOutputEmpty}</p>
-        )}
-      </WorkflowStage>
+        ) : null}
+      </WorkflowStage>}
     </WorkflowStages>
   );
 }
