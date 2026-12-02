@@ -5,7 +5,7 @@ import ToolCatalog from '../../../components/ToolCatalog';
 import HelpPanel from '../../../components/HelpPanel.astro';
 import FavoriteToggle from '../../../components/FavoriteToggle';
 import { LANGS, type Lang } from '../../../core/types';
-import { TOOLS, getTool, getContent, toSearchItem } from '../../../core/registry';
+import { TOOLS, listedTools, getTool, getContent, toSearchItem } from '../../../core/registry';
 import { categoryById } from '../../../core/categories';
 import { toolPath, categoryPath, homePath } from '../../../core/urls';
 import { strings } from '../../../i18n';
@@ -32,7 +32,7 @@ const relatedTools = tool.related
 const path = toolPath(lang, tool);
 const alternates = Object.fromEntries(LANGS.map((l) => [l, toolPath(l, tool)])) as Record<Lang, string>;
 const abs = (p: string) => new URL(p, Astro.site).href;
-const catalogItems = TOOLS.map((entry) => toSearchItem(lang, entry));
+const catalogItems = listedTools().map((entry) => toSearchItem(lang, entry));
 const jsonLd = [
   {
     '@context': 'https://schema.org',

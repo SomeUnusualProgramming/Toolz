@@ -16,6 +16,7 @@ import {
   type FormatId,
 } from './formats';
 import { convertFile } from './convert';
+import ArchivePanel from './ArchivePanel';
 
 const T = {
   en: {
@@ -72,6 +73,8 @@ const T = {
     chooseFile: 'Choose a file',
     sourceLabel: 'Input format options',
     targetLabel: 'Output format options',
+    conversionMode: 'Convert formats',
+    archiveMode: 'Unpack or create archive',
   },
   pl: {
     dropTitle: 'Upuść plik, aby rozpocząć',
@@ -127,15 +130,18 @@ const T = {
     chooseFile: 'Wybierz plik',
     sourceLabel: 'Dostępne formaty wejściowe',
     targetLabel: 'Dostępne formaty wyjściowe',
+    conversionMode: 'Konwertuj formaty',
+    archiveMode: 'Rozpakuj lub spakuj archiwum',
   },
 } as const;
 
 type Props = { lang: Lang; strings: Record<string, string> };
 
-export default function FileConverter({ lang }: Props) {
+export default function FileConverter({ lang, strings }: Props) {
   const t = T[lang];
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [task, setTask] = useState<'convert' | 'archive'>('convert');
   const [inputFormat, setInputFormat] = useState<FormatId | null>(null);
   const [outputFormat, setOutputFormat] = useState<FormatId | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -266,7 +272,17 @@ export default function FileConverter({ lang }: Props) {
   };
 
   return (
-    <div class="file-converter">
+    <div class="file-converter-shell">
+      <div class="file-converter-modes" role="group" aria-label={lang === 'pl' ? 'Tryb narzędzia' : 'Tool mode'}>
+        <button type="button" class={task === 'convert' ? 'is-selected' : ''} aria-pressed={task === 'convert'} onClick={() => setTask('convert')}>
+          {t.conversionMode}
+        </button>
+        <button type="button" class={task === 'archive' ? 'is-selected' : ''} aria-pressed={task === 'archive'} onClick={() => setTask('archive')}>
+          {t.archiveMode}
+        </button>
+      </div>
+      {task === 'archive' ? <ArchivePanel lang={lang} strings={strings} /> : (
+      <div class="file-converter">
       <section
         class={`converter-drop${dragging ? ' is-dragging' : ''}${file ? ' has-file' : ''}`}
         aria-label={t.chooseFile}
@@ -364,6 +380,8 @@ export default function FileConverter({ lang }: Props) {
           <span><strong>{download.name}</strong><small>{t.done}</small></span>
           <a class="btn btn-mark" href={download.url} download={download.name}>{t.download}</a>
         </div>
+      )}
+      </div>
       )}
     </div>
   );

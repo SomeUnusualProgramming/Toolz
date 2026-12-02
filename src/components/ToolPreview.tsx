@@ -4,6 +4,19 @@ import type { CategoryId } from '../core/types';
 type PreviewFactory = () => ComponentChildren;
 
 const previews: Record<string, PreviewFactory> = {
+  'pdf-tools': () => (
+    <span class="preview-pdf-merger">
+      <span class="pdf-page pdf-page-back">1</span>
+      <span class="pdf-page pdf-page-front">2</span>
+      <i aria-hidden="true">↔</i>
+    </span>
+  ),
+  'document-data': () => (
+    <span class="preview-table">
+      <span><b>CSV</b><b>JSON</b></span>
+      <span><i>PDF</i><i>EPUB</i></span>
+    </span>
+  ),
   'image-converter': () => (
     <span class="preview-formats">
       <span class="format-chip format-jpg">JPG</span>
@@ -35,7 +48,7 @@ const previews: Record<string, PreviewFactory> = {
   'image-cropper': () => (
     <span class="preview-crop">
       <span class="crop-frame"><i /><b /></span>
-      <strong>CROP</strong>
+      <strong>EDIT</strong>
     </span>
   ),
   'pdf-merger': () => (

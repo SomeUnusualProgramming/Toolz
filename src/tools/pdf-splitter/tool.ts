@@ -14,6 +14,7 @@ export default defineTool({
     en: ['pdf', 'split', 'extract', 'pages', 'range', 'document'],
     pl: ['pdf', 'podziel', 'wyodrębnij', 'strony', 'zakres', 'dokument'],
   },
-  related: ['pdf-merger'],
+  listed: false,
+  related: [],
   ui: () => import('./ui'),
 });

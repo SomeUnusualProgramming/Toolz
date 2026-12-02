@@ -17,6 +17,7 @@ export function matchesAccept(file: FileLike, accept: string[]): boolean {
   const type = file.type.toLowerCase();
   return accept.some((entry) => {
     const a = entry.toLowerCase();
+    if (a === '*/*') return true;
     if (a.startsWith('.')) return name.endsWith(a);
     if (a.endsWith('/*')) return type.startsWith(a.slice(0, -1));
     return type === a;

@@ -25,7 +25,10 @@ export function getContent(id: string, lang: Lang): ToolContent {
   return entry[1].default[lang];
 }
 
-export const toolsInCategory = (id: CategoryId) => TOOLS.filter((t) => t.category === id);
+export const listedTools = () => TOOLS.filter((tool) => tool.listed !== false);
+
+export const toolsInCategory = (id: CategoryId) =>
+  TOOLS.filter((tool) => tool.category === id && tool.listed !== false);
 
 export const categoriesWithTools = (): Category[] => CATEGORIES.filter((c) => toolsInCategory(c.id).length > 0);
 

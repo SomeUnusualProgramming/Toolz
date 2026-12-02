@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { strToU8, unzipSync, zipSync } from 'fflate';
 import { ToolError } from '../../core/types';
-import { convertArchive, readTarEntries, readZipEntries } from './archives';
+import { convertArchive, readTarEntries, readZipEntries, writeZipEntries } from './archives';
 
 describe('local archive conversion', () => {
   it('converts ZIP entries to TAR and back without changing file contents', () => {
@@ -22,5 +22,10 @@ describe('local archive conversion', () => {
     const traversal = zipSync({ '../outside.txt': strToU8('no') });
     expect(() => readZipEntries(traversal)).toThrowError(ToolError);
     expect(() => readTarEntries(new Uint8Array(512))).toThrowError(ToolError);
+  });
+
+  it('creates a ZIP archive from files', () => {
+    const zip = writeZipEntries([{ name: 'hello.txt', data: strToU8('hello') }]);
+    expect(new TextDecoder().decode(readZipEntries(zip)[0]?.data)).toBe('hello');
   });
 });

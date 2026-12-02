@@ -16,6 +16,7 @@ export default defineTool({
     en: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'convert', 'format', 'picture', 'photo'],
     pl: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'konwertuj', 'format', 'zdjęcie', 'grafika'],
   },
+  listed: false,
   related: ['image-resizer', 'image-compressor'],
   input: {
     accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],

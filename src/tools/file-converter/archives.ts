@@ -177,7 +177,23 @@ export function writeTarEntries(entries: ArchiveEntry[]): Uint8Array {
 
 export function convertArchive(data: Uint8Array, source: 'zip' | 'tar'): Uint8Array {
   if (source === 'zip') return writeTarEntries(readZipEntries(data));
+  return writeZipEntries(readTarEntries(data));
+}
+
+export function writeZipEntries(entries: ArchiveEntry[]): Uint8Array {
+  if (entries.length === 0 || entries.length > MAX_ARCHIVE_ENTRIES) {
+    throw new ToolError('unsupported', 'Archive must contain between 1 and 1000 files');
+  }
   const files: Zippable = Object.create(null) as Zippable;
-  for (const entry of readTarEntries(data)) files[entry.name] = entry.data;
+  const names = new Set<string>();
+  let totalSize = 0;
+  for (const entry of entries) {
+    validateName(entry.name);
+    if (names.has(entry.name)) throw new ToolError('unsupported', 'Archive contains duplicate file names');
+    names.add(entry.name);
+    totalSize += entry.data.length;
+    if (totalSize > MAX_ARCHIVE_EXPANDED_BYTES) throw new ToolError('unsupported', 'Archive expands beyond 64 MB');
+    files[entry.name] = entry.data;
+  }
   return zipSync(files, { level: 6 });
 }

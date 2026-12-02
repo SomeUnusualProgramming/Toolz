@@ -28,12 +28,18 @@ const T = {
     png: 'PNG',
     jpg: 'JPG',
     webp: 'WebP',
-    crop: 'Crop',
-    ready: 'Cropped images are ready.',
+    crop: 'Crop image',
+    resize: 'Resize image',
+    maxWidth: 'Maximum width',
+    percent: 'Scale',
+    quality: 'Quality',
+    ready: 'Your images are ready.',
     download: 'Download',
     remove: 'Remove',
     empty: 'Choose one or more images.',
     resizeHandle: 'Resize crop area',
+    process: 'Process images',
+    cropHint: 'Drag the selection to position it. Drag the corner to resize it.',
   },
   pl: {
     format: 'Format wyniku',
@@ -41,12 +47,18 @@ const T = {
     png: 'PNG',
     jpg: 'JPG',
     webp: 'WebP',
-    crop: 'Przytnij',
-    ready: 'Przycięte obrazy są gotowe.',
+    crop: 'Przytnij obraz',
+    resize: 'Zmień rozmiar',
+    maxWidth: 'Maksymalna szerokość',
+    percent: 'Skala',
+    quality: 'Jakość',
+    ready: 'Gotowe obrazy są dostępne do pobrania.',
     download: 'Pobierz',
     remove: 'Usuń',
     empty: 'Wybierz jeden lub więcej obrazów.',
     resizeHandle: 'Zmień rozmiar obszaru przycinania',
+    process: 'Przetwórz obrazy',
+    cropHint: 'Przeciągnij kadr, aby go ustawić. Zmień jego rozmiar za pomocą narożnika.',
   },
 } as const;
 
@@ -58,7 +70,13 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
   const [files, setFiles] = useState<File[]>([]);
   const [previewUrl, setPreviewUrl] = useState('');
   const [selection, setSelection] = useState<Selection>({ x: 0.18, y: 0.18, w: 0.64, h: 0.64 });
+  const [cropEnabled, setCropEnabled] = useState(false);
+  const [resizeEnabled, setResizeEnabled] = useState(false);
+  const [resizeMode, setResizeMode] = useState<'maxWidth' | 'percent'>('maxWidth');
+  const [maxWidth, setMaxWidth] = useState(1200);
+  const [percent, setPercent] = useState(50);
   const [formatOpt, setFormatOpt] = useState('same');
+  const [quality, setQuality] = useState(85);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState('');
   const [errorStage, setErrorStage] = useState<'input' | 'configuration'>('input');
@@ -114,6 +132,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
   };
 
   const startDrag = (event: PointerEvent, mode: DragMode) => {
+    if (running) return;
     event.preventDefault();
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     const point = pointerPosition(event);
@@ -138,6 +157,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
         y: Math.max(0, Math.min(1 - active.start.h, active.start.y + dy)),
       });
     }
+    clearResults();
   };
 
   const stopDrag = () => { drag.current = null; };
@@ -148,7 +168,7 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
     return 'image/png';
   };
 
-  const crop = async () => {
+  const processImages = async () => {
     if (!files.length) return;
     clearResults();
     setRunning(true);
@@ -159,13 +179,22 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
     try {
       for (const file of files) {
         const bitmap = await decode(file);
-        const sx = Math.round(bitmap.width * selection.x);
-        const sy = Math.round(bitmap.height * selection.y);
-        const sw = Math.max(1, Math.round(bitmap.width * selection.w));
-        const sh = Math.max(1, Math.round(bitmap.height * selection.h));
+        const sx = cropEnabled ? Math.round(bitmap.width * selection.x) : 0;
+        const sy = cropEnabled ? Math.round(bitmap.height * selection.y) : 0;
+        const sw = cropEnabled ? Math.max(1, Math.round(bitmap.width * selection.w)) : bitmap.width;
+        const sh = cropEnabled ? Math.max(1, Math.round(bitmap.height * selection.h)) : bitmap.height;
+        let outputWidth = sw;
+        let outputHeight = sh;
+        if (resizeEnabled) {
+          const scale = resizeMode === 'percent'
+            ? percent / 100
+            : sw > maxWidth ? maxWidth / sw : 1;
+          outputWidth = Math.max(1, Math.round(sw * scale));
+          outputHeight = Math.max(1, Math.round(sh * scale));
+        }
         const canvas = document.createElement('canvas');
-        canvas.width = sw;
-        canvas.height = sh;
+        canvas.width = outputWidth;
+        canvas.height = outputHeight;
         const context = canvas.getContext('2d');
         if (!context) {
           bitmap.close();
@@ -174,14 +203,15 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
         const type = outputType(file);
         if (type === 'image/jpeg') {
           context.fillStyle = '#ffffff';
-          context.fillRect(0, 0, sw, sh);
+          context.fillRect(0, 0, outputWidth, outputHeight);
         }
-        context.drawImage(bitmap, sx, sy, sw, sh, 0, 0, sw, sh);
+        context.drawImage(bitmap, sx, sy, sw, sh, 0, 0, outputWidth, outputHeight);
         bitmap.close();
-        const blob = await encode(canvas, type, 0.92, file.name);
+        const blob = await encode(canvas, type, quality / 100, file.name);
         const extension = EXT[type] ?? 'png';
         const base = file.name.replace(/\.[^.]+$/, '');
-        const name = uniqueName(`${base}-cropped`, extension, used);
+        const suffix = cropEnabled && resizeEnabled ? '-edited' : cropEnabled ? '-cropped' : resizeEnabled ? '-resized' : '-converted';
+        const name = uniqueName(`${base}${suffix}`, extension, used);
         const url = URL.createObjectURL(blob);
         resultUrls.current.push(url);
         nextResults.push({ name, size: blob.size, url });
@@ -226,30 +256,113 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
               onPointerCancel={stopDrag}
             >
               <img src={previewUrl} alt="" draggable={false} />
-              <div
-                class="crop-selection"
-                style={{
-                  left: `${selection.x * 100}%`,
-                  top: `${selection.y * 100}%`,
-                  width: `${selection.w * 100}%`,
-                  height: `${selection.h * 100}%`,
-                }}
-                onPointerDown={(event) => startDrag(event as unknown as PointerEvent, 'move')}
-              >
-                <button
-                  type="button"
-                  class="crop-resize-handle"
-                  aria-label={t.resizeHandle}
-                  onPointerDown={(event) => {
-                    event.stopPropagation();
-                    startDrag(event as unknown as PointerEvent, 'resize');
+              {cropEnabled && (
+                <div
+                  class="crop-selection"
+                  style={{
+                    left: `${selection.x * 100}%`,
+                    top: `${selection.y * 100}%`,
+                    width: `${selection.w * 100}%`,
+                    height: `${selection.h * 100}%`,
                   }}
-                />
-              </div>
+                  onPointerDown={(event) => startDrag(event as unknown as PointerEvent, 'move')}
+                >
+                  <button
+                    type="button"
+                    class="crop-resize-handle"
+                    aria-label={t.resizeHandle}
+                    onPointerDown={(event) => {
+                      event.stopPropagation();
+                      startDrag(event as unknown as PointerEvent, 'resize');
+                    }}
+                  />
+                </div>
+              )}
             </div>
+            {cropEnabled && <p class="muted">{t.cropHint}</p>}
           </div>
         ) : (
           <p class="muted">{t.empty}</p>
+        )}
+        <div class="image-operation-toggles">
+          <label>
+            <input
+              type="checkbox"
+              checked={cropEnabled}
+              disabled={running}
+              onChange={(event) => {
+                setCropEnabled((event.currentTarget as HTMLInputElement).checked);
+                clearResults();
+              }}
+            />
+            {t.crop}
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={resizeEnabled}
+              disabled={running}
+              onChange={(event) => {
+                setResizeEnabled((event.currentTarget as HTMLInputElement).checked);
+                clearResults();
+              }}
+            />
+            {t.resize}
+          </label>
+        </div>
+        {resizeEnabled && (
+          <div class="image-resize-options">
+            <div class="field">
+              <label for="image-resize-mode">{t.resize}</label>
+              <select
+                id="image-resize-mode"
+                value={resizeMode}
+                disabled={running}
+                onChange={(event) => {
+                  setResizeMode((event.currentTarget as HTMLSelectElement).value as 'maxWidth' | 'percent');
+                  clearResults();
+                }}
+              >
+                <option value="maxWidth">{t.maxWidth}</option>
+                <option value="percent">{t.percent}</option>
+              </select>
+            </div>
+            {resizeMode === 'maxWidth' ? (
+              <div class="field">
+                <label for="image-max-width">{t.maxWidth}: <output>{maxWidth} px</output></label>
+                <input
+                  id="image-max-width"
+                  type="range"
+                  min="100"
+                  max="4000"
+                  step="50"
+                  value={maxWidth}
+                  disabled={running}
+                  onInput={(event) => {
+                    setMaxWidth(Number((event.currentTarget as HTMLInputElement).value));
+                    clearResults();
+                  }}
+                />
+              </div>
+            ) : (
+              <div class="field">
+                <label for="image-percent">{t.percent}: <output>{percent}%</output></label>
+                <input
+                  id="image-percent"
+                  type="range"
+                  min="10"
+                  max="200"
+                  step="5"
+                  value={percent}
+                  disabled={running}
+                  onInput={(event) => {
+                    setPercent(Number((event.currentTarget as HTMLInputElement).value));
+                    clearResults();
+                  }}
+                />
+              </div>
+            )}
+          </div>
         )}
         <div class="field crop-format">
           <span class="field-label">{t.format}</span>
@@ -260,16 +373,44 @@ export default function ImageCropper({ lang, strings }: { lang: Lang; strings: R
               ['image/jpeg', t.jpg],
               ['image/webp', t.webp],
             ] as const).map(([value, label]) => (
-              <button type="button" key={value} aria-pressed={formatOpt === value} onClick={() => setFormatOpt(value)}>
+              <button
+                type="button"
+                key={value}
+                aria-pressed={formatOpt === value}
+                disabled={running}
+                onClick={() => {
+                  setFormatOpt(value);
+                  clearResults();
+                }}
+              >
                 {label}
               </button>
             ))}
           </div>
         </div>
+        {(formatOpt === 'image/jpeg' || formatOpt === 'image/webp'
+          || (formatOpt === 'same' && files.some((file) => file.type === 'image/jpeg' || file.type === 'image/webp'))) && (
+          <div class="field image-quality">
+            <label for="image-quality">{t.quality}: <output>{quality}%</output></label>
+            <input
+              id="image-quality"
+              type="range"
+              min="40"
+              max="100"
+              step="5"
+              value={quality}
+              disabled={running}
+              onInput={(event) => {
+                setQuality(Number((event.currentTarget as HTMLInputElement).value));
+                clearResults();
+              }}
+            />
+          </div>
+        )}
         {error && errorStage === 'configuration' && <p class="err" role="alert">{error}</p>}
         <div class="actions">
-          <button type="button" class="btn" disabled={!previewUrl || running} onClick={crop}>
-            {running ? strings.working.replace('{done}', '1').replace('{total}', String(files.length)) : t.crop}
+          <button type="button" class="btn" disabled={!previewUrl || running} onClick={processImages}>
+            {running ? strings.working.replace('{done}', '1').replace('{total}', String(files.length)) : t.process}
           </button>
         </div>
       </WorkflowStage>

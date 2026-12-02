@@ -176,7 +176,7 @@ async function imageToPdf(file: File): Promise<Blob> {
   }
 }
 
-async function textToPdf(text: string): Promise<Blob> {
+export async function textToPdf(text: string): Promise<Blob> {
   const pdf = await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const pageSize: [number, number] = [612, 792];
@@ -264,9 +264,13 @@ export async function convertFile(
     }
   }
 
-  if (source === 'txt' && target === 'epub') {
+  if ((source === 'txt' || source === 'md' || source === 'html') && target === 'epub') {
     try {
-      const result = textToEpub(await file.text(), baseName(file.name), lang);
+      const sourceText = await file.text();
+      const plainText = source === 'md' ? markdownToPlain(sourceText)
+        : source === 'html' ? htmlToText(sourceText)
+          : sourceText;
+      const result = textToEpub(plainText, baseName(file.name), lang);
       return outputFile(file, target, new Blob([arrayBuffer(result)], { type: MIME_TYPES.epub }));
     } catch (error) {
       if (error instanceof ToolError) throw error;

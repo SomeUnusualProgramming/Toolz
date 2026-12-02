@@ -14,7 +14,8 @@ export default defineTool({
     en: ['pdf', 'merge', 'combine', 'join', 'document'],
     pl: ['pdf', 'połącz', 'łącz', 'złącz', 'dokument'],
   },
-  related: ['pdf-splitter'],
+  listed: false,
+  related: [],
   input: {
     accept: ['application/pdf', '.pdf'],
     multiple: true,

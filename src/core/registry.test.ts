@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TOOLS, getContent, getTool } from './registry';
+import { TOOLS, getContent, getTool, listedTools, toolsInCategory } from './registry';
 import { categoryById } from './categories';
 import { LANGS } from './types';
 
@@ -36,5 +36,13 @@ describe('tool registry contract', () => {
       const isCustomTool = Boolean(tool.ui);
       expect(isFileTool !== isCustomTool).toBe(true);
     }
+  });
+
+  it('lists combined image and PDF tools instead of their standalone duplicates', () => {
+    expect(toolsInCategory('image').map((tool) => tool.id)).toEqual(['image-cropper']);
+    expect(toolsInCategory('pdf').map((tool) => tool.id)).toContain('pdf-tools');
+    expect(toolsInCategory('pdf').some((tool) => ['pdf-merger', 'pdf-splitter'].includes(tool.id))).toBe(false);
+    expect(listedTools().some((tool) => tool.id === 'document-data')).toBe(true);
+    expect(listedTools().some((tool) => tool.id === 'file-converter')).toBe(true);
   });
 });

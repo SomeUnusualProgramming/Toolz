@@ -15,7 +15,10 @@ export function WorkflowStage({
 }) {
   return (
     <section class="workflow-stage" data-stage={step} aria-labelledby={`workflow-stage-${step}`}>
-      <h2 class="sr-only" id={`workflow-stage-${step}`}>{title}</h2>
+      <h2 class="workflow-stage-title" id={`workflow-stage-${step}`}>
+        <span aria-hidden="true">{String(step).padStart(2, '0')}</span>
+        {title}
+      </h2>
       <div class="workflow-stage-body">{children}</div>
     </section>
   );

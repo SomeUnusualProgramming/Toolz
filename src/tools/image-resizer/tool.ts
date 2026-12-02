@@ -16,6 +16,7 @@ export default defineTool({
     en: ['resize', 'scale', 'dimensions', 'width', 'height', 'thumbnail', 'png', 'jpg', 'webp'],
     pl: ['rozmiar', 'skaluj', 'wymiary', 'szerokość', 'wysokość', 'miniatura', 'png', 'jpg', 'webp'],
   },
+  listed: false,
   related: ['image-converter', 'image-compressor'],
   input: {
     accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],

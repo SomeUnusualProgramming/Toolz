@@ -22,18 +22,18 @@ src/pages/        [lang]/, [lang]/[category]/, [lang]/[category]/[tool]/, 404
 src/i18n/         teksty interfejsu EN/PL (index.ts, locales/en.ts, locales/pl.ts)
 ```
 
-## Narzędzia (17)
+## Narzędzia
+
+W katalogu prezentujemy jedną pozycję dla każdej grupy funkcji. Narzędzia jednostkowe
+wchłonięte przez grupę nadal mają swoje moduły i istniejące strony, ale nie są osobnymi
+pozycjami katalogu.
 
 | ID | Kategoria | Silnik |
 |---|---|---|
-| pdf-merger | pdf | pdf-lib |
-| pdf-splitter | pdf | UI (pdf-lib) |
-| image-converter | image | canvas |
-| image-resizer | image | canvas |
-| image-compressor | image | canvas |
-| image-cropper | image | UI (canvas) |
-| csv-to-json | document | UI (parser) |
-| json-formatter | developer | UI |
+| pdf-tools | pdf | UI (pdf-lib, canvas) |
+| image-cropper | image — Narzędzia obrazów | UI (canvas) |
+| document-data | document | UI (parser, pdf-lib, EPUB) |
+| file-converter | document — All in 1 | UI (lokalne konwersje i archiwa) |
 | base64 | developer | UI |
 | password-generator | developer | UI |
 | url-encoder | developer | UI |
@@ -44,12 +44,17 @@ src/i18n/         teksty interfejsu EN/PL (index.ts, locales/en.ts, locales/pl.t
 | margin-calculator | business | UI |
 | unit-converter | business | UI |
 
+`image-converter`, `image-resizer`, `image-compressor`, `pdf-merger`, `pdf-splitter`,
+`csv-to-json` i `json-formatter` są dostępne w połączonych narzędziach.
+Konwerter All in 1 obsługuje też rozpakowywanie ZIP/TAR i tworzenie archiwów.
+
 ## Dodanie narzędzia
 
 1. Skopiuj `src/tools/image-converter` (plikowe) albo `margin-calculator` / `json-formatter` (własny UI).
 2. Zmień `id` (= nazwa folderu), `slug`, `meta`, `keywords`, `content.ts` (EN + PL).
 3. Dodaj podgląd w `src/components/ToolPreview.tsx` (opcjonalnie; inaczej użyty zostanie skrót nazwy).
-4. Gotowe. Rejestr, strona, kategoria, wyszukiwarka i sitemap wykryją je same. `npm test` sprawdzi kontrakt.
+4. Jeśli funkcja jest dostępna w grupie, ustaw `listed: false`, by nie dublować jej w katalogu.
+5. Gotowe. Rejestr, strona, kategoria, wyszukiwarka i sitemap wykryją je same. `npm test` sprawdzi kontrakt.
 
 ## Przed pierwszym wdrożeniem
 
