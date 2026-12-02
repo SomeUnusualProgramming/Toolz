@@ -50,6 +50,12 @@ export const en = {
   err_unknown: 'Something went wrong. Reload the page and try again.',
   notFoundTitle: 'Page not found',
   notFoundText: 'This page does not exist. Pick a language to start from the home page:',
+  privacyTitle: 'Privacy Policy',
+  privacyDescription: 'How Toolz handles privacy, local storage and optional advertising cookies.',
+  privacyLink: 'Privacy',
+  consentText: 'Toolz uses optional advertising cookies to display and measure ads. You can continue with ads disabled.',
+  consentAccept: 'Accept ads',
+  consentDecline: 'Decline',
 };
 
 export type UIStrings = typeof en;

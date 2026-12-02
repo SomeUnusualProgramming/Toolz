@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LANGS, type Lang } from '../../core/types';
+import { strings } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = strings[lang];
+const isPolish = lang === 'pl';
+const alternates = Object.fromEntries(LANGS.map((l) => [l, `/${l}/privacy/`])) as Record<Lang, string>;
+---
+<BaseLayout
+  lang={lang}
+  title={t.privacyTitle}
+  description={t.privacyDescription}
+  path={`/${lang}/privacy/`}
+  alternates={alternates}
+>
+  <article class="privacy-page prose">
+    <h1>{t.privacyTitle}</h1>
+    {isPolish ? (
+      <>
+        <p>Toolz to zestaw narzędzi działających głównie lokalnie w przeglądarce. Wybrane pliki nie są przesyłane na serwer aplikacji.</p>
+        <h2>Pliki cookie i lokalny magazyn</h2>
+        <p>Strona może zapisywać preferencję dotyczącą reklam w lokalnym magazynie przeglądarki oraz ustawienia ulubionych narzędzi. Reklamowe pliki cookie Google są ustawiane dopiero po zaakceptowaniu reklam w banerze zgodowym.</p>
+        <h2>Reklamy</h2>
+        <p>Po uruchomieniu Google AdSense dostawca może używać identyfikatorów cookie i danych przeglądarki do wyświetlania, personalizacji i pomiaru reklam zgodnie z wymogami regionu użytkownika.</p>
+        <h2>Twoje wybory</h2>
+        <p>Możesz odmówić reklamy w banerze lub usunąć zapis preferencji w ustawieniach przeglądarki. Odmowa wyłącza pobieranie skryptu reklamowego.</p>
+        <h2>Kontakt</h2>
+        <p>Administrator danych i dane kontaktowe zostaną uzupełnione przed publikacją strony.</p>
+      </>
+    ) : (
+      <>
+        <p>Toolz is a collection of tools that process files primarily in your browser. Selected files are not uploaded to the application server.</p>
+        <h2>Cookies and local storage</h2>
+        <p>The site may store your ad preference in browser local storage and your favorite-tool settings. Google advertising cookies are set only after you accept ads in the consent banner.</p>
+        <h2>Advertising</h2>
+        <p>When Google AdSense is enabled, its provider may use cookie identifiers and browser data to display, personalize and measure ads according to the user's region and applicable requirements.</p>
+        <h2>Your choices</h2>
+        <p>You can decline ads in the banner or remove the saved preference in your browser settings. Declining prevents the advertising script from loading.</p>
+        <h2>Contact</h2>
+        <p>The site operator's identity and contact details must be added before public launch.</p>
+      </>
+    )}
+  </article>
+</BaseLayout>

@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import { LANGS, type Lang } from '../core/types';
 import { SITE_NAME, strings } from '../i18n';
 import { homePath } from '../core/urls';
+import AdConsent from '../components/AdConsent';
 
 interface Props {
   lang: Lang;
@@ -40,7 +41,7 @@ const ld = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
     <meta property="og:url" content={abs(path)} />
     <meta name="twitter:card" content="summary" />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={ld(data)} />)}
-    <!-- Consent (CMP) script for ads goes here once monetisation starts (stage 4). -->
+    <!-- AdSense loads only after the visitor accepts advertising cookies. -->
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
@@ -73,10 +74,20 @@ const ld = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
             </a>
           ))}
         </nav>
+        <a class="legal-link" href={`/${lang}/privacy/`}>{t.privacyLink}</a>
       </div>
     </header>
     <main id="main" class="workspace">
       <slot />
     </main>
+    <AdConsent
+      client:load
+      lang={lang}
+      accept={t.consentAccept}
+      decline={t.consentDecline}
+      text={t.consentText}
+      privacyLabel={t.privacyLink}
+      privacyPath={`/${lang}/privacy/`}
+    />
   </body>
 </html>

@@ -57,3 +57,6 @@ src/i18n/         teksty interfejsu EN/PL (index.ts, locales/en.ts, locales/pl.t
 - Cloudflare Pages: build `npm run build`, katalog `dist`.
 - `PUBLIC_ANALYTICS_URL` (opcjonalnie): adres anonimowych zdarzeń.
 - Google Search Console: dodaj domenę i wyślij `sitemap-index.xml`.
+- Skopiuj `.env.example` do `.env.local`, wpisz zweryfikowany identyfikator `ca-pub-...` i utworzone sloty AdSense.
+- `PUBLIC_ADS_ENABLED=true` uruchamia reklamy dopiero po zaakceptowaniu przez użytkownika.
+- Uzupełnij dane administratora i firmę/operatora w `/pl/privacy/` i `/en/privacy/` przed publikacją.
