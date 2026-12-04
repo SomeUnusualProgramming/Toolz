@@ -147,16 +147,16 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
         <div class="actions">
           <button class="btn" type="button" onClick={encode}>{t.encode}</button>
           <button class="btn btn-quiet" type="button" onClick={decode}>{t.decode}</button>
-          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setRawFileBase64(null); setOutput(''); setError(null); setCopied(false); }}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      {(output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {(input || rawFileBase64 || output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="b64-out">{t.output}</label>
           <textarea id="b64-out" spellcheck={false} readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setRawFileBase64(null); setOutput(''); setError(null); setCopied(false); }}>{t.clear}</button>
           <button class="btn btn-mark" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'base64-output.txt')}>{strings.download}</button>
         </div>

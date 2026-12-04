@@ -65,9 +65,6 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
           <label class="sr-only" for="case-in">{t.input}</label>
           <textarea id="case-in" value={text} placeholder={t.placeholder} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
-        </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="seg case-mode-options" role="group" aria-label={t.transform}>
@@ -90,6 +87,7 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
           <button class="btn" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'converted-text.txt')}>{strings.download}</button>
         </div>

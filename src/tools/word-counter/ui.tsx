@@ -50,9 +50,6 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
             placeholder={t.placeholder}
           />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
-        </div>
       </WorkflowStage>
       <WorkflowStage step={3} title={strings.workflowOutput}>
         <dl class="out">
@@ -71,6 +68,9 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
           <dt>{t.reading}</dt>
           <dd>{t.minutes.replace('{n}', number.format(stats.readingMinutes))}</dd>
         </dl>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
+        </div>
       </WorkflowStage>
     </WorkflowStages>
   );

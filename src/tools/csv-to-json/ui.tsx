@@ -287,16 +287,16 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
           <button class="btn" type="button" onClick={convert}>{t.convert}</button>
-          <button class="btn btn-quiet" type="button" onClick={() => { updateInput(''); setOutput(''); setFileName(''); setError(''); }}>{t.clear}</button>
         </div>
       </WorkflowStage>}
-      {(output || error === t.copyError) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {(input.trim() || output || error === t.copyError) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label class="sr-only" for="csv-output">{t.output}</label>
           <textarea id="csv-output" spellcheck={false} readOnly value={output} />
         </div>
         {outputTable.headers.length > 0 && <TablePreview headers={outputTable.headers} rows={outputTable.rows} />}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { updateInput(''); setOutput(''); setFileName(''); setError(''); }}>{t.clear}</button>
           <button class="btn btn-mark" type="button" disabled={!output} onClick={() => void copy()}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={download}>{t.download}</button>
         </div>

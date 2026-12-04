@@ -202,24 +202,25 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
         <p class="muted">{t.privacy}</p>
         <div class="actions">
           <button type="button" class="btn" disabled={!input.trim() || running} onClick={() => void run()}>{running ? t.running : t.convert}</button>
+        </div>
+        {error && <p class="err" role="alert">{error}</p>}
+      </WorkflowStage>}
+      {(input.trim() || error || result) && <WorkflowStage step={3} title={strings.workflowOutput}>
+        {result && (
+          <div role="status">
+            <p><strong>{t.ready}</strong></p>
+            {result.preview !== undefined && <pre class="document-result-preview">{result.preview}</pre>}
+            <p class="muted">{result.name} ({formatSize(result.size)})</p>
+          </div>
+        )}
+        <div class="actions">
           <button type="button" class="btn btn-quiet" disabled={!input && !result} onClick={() => {
             setInput('');
             setError('');
             clearResult();
           }}>{t.remove}</button>
+          {result && <a class="btn" href={result.url} download={result.name}>{t.download}</a>}
         </div>
-        {error && <p class="err" role="alert">{error}</p>}
-      </WorkflowStage>}
-      {result && <WorkflowStage step={3} title={strings.workflowOutput}>
-        {result ? (
-          <div role="status">
-            <p><strong>{t.ready}</strong></p>
-            {result.preview !== undefined && <pre class="document-result-preview">{result.preview}</pre>}
-            <ul class="files">
-              <li><span>{result.name} <span class="muted">({formatSize(result.size)})</span></span><a class="btn" href={result.url} download={result.name}>{t.download}</a></li>
-            </ul>
-          </div>
-        ) : null}
       </WorkflowStage>}
     </WorkflowStages>
   );

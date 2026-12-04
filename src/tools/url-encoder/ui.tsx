@@ -68,9 +68,6 @@ export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Rec
           <label class="sr-only" for="url-in">{t.input}</label>
           <textarea id="url-in" spellcheck={false} value={input} placeholder={t.placeholder} onInput={(e) => setInput((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setOutput(''); setError(null); }}>{t.clear}</button>
-        </div>
       </WorkflowStage>
       {input.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="actions">
@@ -78,13 +75,14 @@ export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Rec
           <button class="btn btn-quiet" type="button" onClick={decode}>{t.decode}</button>
         </div>
       </WorkflowStage>}
-      {(output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {(input.length > 0 || output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="url-out">{t.output}</label>
           <textarea id="url-out" spellcheck={false} readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setOutput(''); setError(null); }}>{t.clear}</button>
           <button class="btn btn-mark" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'url-output.txt')}>{strings.download}</button>
         </div>
