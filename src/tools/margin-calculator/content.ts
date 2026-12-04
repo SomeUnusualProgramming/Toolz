@@ -63,4 +63,38 @@ export default {
       },
     ],
   },
+  es: {
+    title: 'Calculadora de margen y recargo con IVA',
+    description: 'Calcula el margen, el recargo y el precio de venta a partir del coste. Alterna entre margen y recargo, y añade el IVA para ver el precio bruto.',
+    h1: 'Calculadora de margen y recargo',
+    intro: 'Introduce el coste y el precio de venta, un margen objetivo o un recargo objetivo. Obtendrás el beneficio, el margen, el recargo y el precio con IVA.',
+    steps: [
+      'Elige qué dato conoces: el precio de venta, el margen objetivo o el recargo objetivo.',
+      'Introduce el coste y ese valor.',
+      'Consulta el beneficio, el margen, el recargo y el precio. Añade el tipo de IVA para ver el precio bruto.',
+    ],
+    faq: [
+      { q: '¿Qué diferencia hay entre margen y recargo?', a: 'El margen es el beneficio como proporción del precio de venta. El recargo es el beneficio como proporción del coste. Un coste de 80 vendido por 100 da un margen del 20 % y un recargo del 25 %.' },
+      { q: '¿Cómo calculo el precio de venta a partir de un margen objetivo?', a: 'Divide el coste entre uno menos el margen. Con un coste de 80 y un margen del 20 %, el precio es 80 / 0,8 = 100.' },
+      { q: '¿Por qué no puedo fijar un margen del 100 %?', a: 'Un margen del 100 % requeriría un precio infinito, porque el beneficio sería igual al precio completo. Usa un margen inferior al 100 %.' },
+      { q: '¿Se incluye el IVA en el margen?', a: 'No. El margen y el recargo se calculan sobre importes netos, sin IVA. El tipo de IVA solo añade un precio bruto de referencia.' },
+    ],
+  },
+  fr: {
+    title: 'Calculateur de marge et de taux de marge avec TVA',
+    description: 'Calculez la marge et le prix de vente à partir du coût. Passez du taux de marge au taux de marque et ajoutez la TVA pour obtenir le prix TTC.',
+    h1: 'Calculateur de marge',
+    intro: 'Saisissez le coût et soit le prix de vente, soit un taux de marge ou de marque cible. Vous obtenez le bénéfice, les taux et le prix avec TVA.',
+    steps: [
+      'Choisissez la donnée connue : le prix de vente, le taux de marge ou le taux de marque cible.',
+      'Saisissez le coût et cette valeur.',
+      'Consultez le bénéfice, les taux et le prix. Ajoutez un taux de TVA pour obtenir le prix TTC.',
+    ],
+    faq: [
+      { q: 'Quelle est la différence entre marge et taux de marque ?', a: 'Le taux de marge rapporte le bénéfice au coût d’achat ; le taux de marque le rapporte au prix de vente. Un coût de 80 vendu 100 donne un taux de marque de 20 % et un taux de marge de 25 %.' },
+      { q: 'Comment calculer le prix de vente à partir d’un taux de marque ?', a: 'Divisez le coût par un moins le taux de marque. Pour un coût de 80 et un taux de marque de 20 %, le prix est 80 / 0,8 = 100.' },
+      { q: 'Pourquoi ne puis-je pas saisir un taux de marque de 100 % ?', a: 'Un taux de marque de 100 % nécessiterait un prix infini, car le bénéfice serait égal au prix total. Utilisez un taux inférieur à 100 %.' },
+      { q: 'La TVA est-elle incluse dans la marge ?', a: 'Non. La marge et le taux de marque sont calculés hors taxe. Le taux de TVA sert uniquement à afficher un prix TTC indicatif.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

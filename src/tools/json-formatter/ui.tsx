@@ -1,34 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/json-formatter';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
-
-const T = {
-  en: {
-    input: 'JSON',
-    output: 'Output',
-    indent: 'Indent',
-    format: 'Beautify',
-    minify: 'Minify',
-    clear: 'Clear',
-    copy: 'Copy',
-    copied: 'Copied',
-    ok: 'Valid JSON',
-    empty: 'Paste JSON to format or validate it.',
-  },
-  pl: {
-    input: 'JSON',
-    output: 'Wynik',
-    indent: 'Wcięcie',
-    format: 'Upiększ',
-    minify: 'Minifikuj',
-    clear: 'Wyczyść',
-    copy: 'Kopiuj',
-    copied: 'Skopiowano',
-    ok: 'Poprawny JSON',
-    empty: 'Wklej JSON, aby go sformatować lub sprawdzić.',
-  },
-} as const;
 
 export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
@@ -101,9 +75,6 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
             }}
           />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => { setText(''); setOutput(''); setError(null); setStatus(null); }}>{t.clear}</button>
-        </div>
       </WorkflowStage>
       {text.trim() && <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="opts">
@@ -125,7 +96,7 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
           <button class="btn btn-quiet" type="button" onClick={minify}>{t.minify}</button>
         </div>
       </WorkflowStage>}
-      {(output || error || status) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {(text.length > 0 || output || error || status) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="json-output">{t.output}</label>
           <textarea id="json-output" spellcheck={false} readOnly value={output} />
@@ -133,6 +104,7 @@ export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: 
         {error && <p class="err" role="alert">{error}</p>}
         {status && !error && <p class="privacy-note" role="status">{status}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { setText(''); setOutput(''); setError(null); setStatus(null); }}>{t.clear}</button>
           <button class="btn btn-quiet" type="button" onClick={copy} disabled={!output}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" onClick={() => downloadText(output, 'formatted.json', 'application/json')} disabled={!output}>{strings.download}</button>
         </div>

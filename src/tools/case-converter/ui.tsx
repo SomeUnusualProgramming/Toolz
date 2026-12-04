@@ -1,41 +1,9 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/case-converter';
 import { convert, type Mode } from './convert';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
-
-const T = {
-  en: {
-    input: 'Text',
-    transform: 'Case style',
-    lower: 'lower case',
-    upper: 'UPPER CASE',
-    title: 'Title Case',
-    sentence: 'Sentence case',
-    alternating: 'aLtErNaTiNg',
-    inverse: 'Invert case',
-    result: 'Result',
-    copy: 'Copy',
-    copied: 'Copied',
-    clear: 'Clear',
-    copyError: 'Could not copy. Check clipboard permissions.',
-  },
-  pl: {
-    input: 'Tekst',
-    transform: 'Sposób zapisu',
-    lower: 'małe litery',
-    upper: 'WIELKIE LITERY',
-    title: 'Każde Słowo',
-    sentence: 'Zdanie',
-    alternating: 'nApRzEmIeNnE',
-    inverse: 'Odwrócone',
-    result: 'Wynik',
-    copy: 'Kopiuj',
-    copied: 'Skopiowano',
-    clear: 'Wyczyść',
-    copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
-  },
-} as const;
 
 export default function CaseConverter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
@@ -60,14 +28,11 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="case-in">{t.input}</label>
-          <textarea id="case-in" value={text} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
-        </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
+          <label class="sr-only" for="case-in">{t.input}</label>
+          <textarea id="case-in" value={text} placeholder={t.placeholder} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
       </WorkflowStage>
-      {text.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="seg case-mode-options" role="group" aria-label={t.transform}>
           {([
             ['lower', t.lower],
@@ -80,7 +45,7 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
             <button type="button" key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>
           ))}
         </div>
-      </WorkflowStage>}
+      </WorkflowStage>
       {output.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="case-out">{t.result}</label>
@@ -88,6 +53,7 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
           <button class="btn" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'converted-text.txt')}>{strings.download}</button>
         </div>

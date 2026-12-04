@@ -2,10 +2,10 @@ import type { Localized, ToolContent } from '../../core/types';
 
 export default {
   en: {
-    title: 'All-in-one local file converter and archive tools',
-    description: 'Convert documents, images, archives, audio and video locally. Unpack ZIP/TAR archives or create new archives from files.',
-    h1: 'All-in-one file converter',
-    intro: 'Convert documents, images, archives, audio and video in one place. You can also unpack ZIP/TAR files or create a new archive from files.',
+    title: 'File converter and archive manager',
+    description: 'Convert common document, image, audio, video and ebook formats in your browser. Unpack or create ZIP/TAR archives locally.',
+    h1: 'File converter & archive manager',
+    intro: 'Convert supported document, image, audio, video and ebook formats right in your browser. You can also unpack ZIP/TAR files or create an archive from selected files.',
     steps: [
       'Choose whether to convert formats or manage an archive, then add your files.',
       'Choose an input format manually if needed, then select an enabled output format.',
@@ -25,10 +25,10 @@ export default {
     ],
   },
   pl: {
-    title: 'Konwerter plików All in 1 i narzędzia archiwów',
-    description: 'Konwertuj dokumenty, obrazy, archiwa, audio i wideo lokalnie. Rozpakowuj ZIP/TAR lub twórz archiwa z plików.',
-    h1: 'Konwerter plików All in 1',
-    intro: 'Konwertuj dokumenty, obrazy, archiwa, audio i wideo w jednym miejscu. Możesz też rozpakować ZIP/TAR lub utworzyć archiwum z plików.',
+    title: 'Konwerter plików i archiwów',
+    description: 'Konwertuj popularne formaty dokumentów, obrazów, audio, wideo i e-booków w przeglądarce. Rozpakowuj i twórz archiwa ZIP/TAR.',
+    h1: 'Konwerter plików i archiwów',
+    intro: 'Konwertuj obsługiwane formaty dokumentów, obrazów, audio, wideo i e-booków bezpośrednio w przeglądarce. Możesz też rozpakowywać ZIP/TAR lub tworzyć archiwa z wybranych plików.',
     steps: [
       'Wybierz konwersję formatów albo obsługę archiwum, a następnie dodaj pliki.',
       'W razie potrzeby wybierz ręcznie format wejściowy, a następnie jeden z dostępnych formatów wyjściowych.',
@@ -45,6 +45,52 @@ export default {
       { q: 'Czy animowane GIF-y zachowują animację?', a: 'Nie. Przeglądarka odczytuje pierwszą klatkę GIF-a, więc wynikiem jest nieruchomy obraz.' },
       { q: 'Czy każda przeglądarka odczyta każdy obraz?', a: 'Odczyt i zapis obrazów zależy od obsługi formatów w przeglądarce. Jeśli nie potrafi ona odczytać obrazu lub zapisać wybranego formatu, narzędzie zgłosi błąd zamiast zmienić samą nazwę pliku.' },
       { q: 'Czy PDF z tekstu obsługuje wszystkie znaki?', a: 'Pliki PDF z tekstu używają wbudowanej czcionki Helvetica z pdf-lib, która nie koduje wszystkich znaków Unicode. Konwersja zgłosi błąd dla nieobsługiwanych znaków zamiast po cichu je zastępować.' },
+    ],
+  },
+  es: {
+    title: 'Conversor de archivos y gestor de archivos comprimidos',
+    description: 'Convierte documentos, imágenes, audio, vídeo y libros electrónicos en tu navegador. Extrae o crea archivos ZIP/TAR localmente.',
+    h1: 'Conversor de archivos y gestor de archivos comprimidos',
+    intro: 'Convierte formatos compatibles de documentos, imágenes, audio, vídeo y libros electrónicos directamente en el navegador. También puedes extraer archivos ZIP/TAR o crear un archivo con los archivos seleccionados.',
+    steps: [
+      'Elige si quieres convertir formatos o gestionar un archivo comprimido y añade los archivos.',
+      'Si hace falta, elige manualmente el formato de entrada y selecciona un formato de salida disponible.',
+      'Pulsa Convertir archivo y descarga el resultado.',
+    ],
+    faq: [
+      { q: '¿Se suben mis archivos?', a: 'No. La conversión se realiza en tu navegador y dispositivo. Esta herramienta no envía archivos a un servidor.' },
+      { q: '¿Qué conversiones están disponibles?', a: 'ZIP↔TAR; audio compatible con el navegador→WAV; DXF↔SVG 2D básico; EPUB→TXT y TXT/Markdown/HTML→EPUB; CSV↔TSV, CSV/TSV→JSON y JSON→CSV/TSV; TXT/Markdown→HTML o PDF; HTML→TXT; PNG/JPG/WebP/GIF/BMP→PNG/JPG/WebP o PDF; y MP4/MOV/OGV compatibles→WebM.' },
+      { q: '¿Puedo extraer o crear archivos comprimidos?', a: 'Sí. Puedes extraer ZIP y TAR localmente, y comprimir archivos seleccionados en ZIP o TAR. Se validan las rutas; hay un límite de 1.000 entradas y 64 MB de datos expandidos. No se conservan directorios, fechas ni otros metadatos.' },
+      { q: '¿Cómo funciona la conversión de audio?', a: 'El audio MP3, OGG, M4A, AAC o FLAC que el navegador pueda decodificar se convierte a WAV PCM de 16 bits. WAV ya es un formato de salida. El límite es de 20 MB y cinco minutos; la compatibilidad con códecs depende del navegador.' },
+      { q: '¿Qué entidades CAD se admiten?', a: 'El conversor DXF↔SVG admite entidades 2D LINE, CIRCLE y LWPOLYLINE, además de elementos SVG line, circle, polyline y polygon. No convierte geometría 3D, arcos, bloques, rutas SVG, transformaciones, cotas, estilos ni unidades.' },
+      { q: '¿Qué conserva el conversor de libros electrónicos?', a: 'Se puede extraer el texto de los capítulos de un EPUB y empaquetar TXT, Markdown o HTML como un EPUB sencillo. No se conservan estilos, imágenes, navegación ni otros metadatos del libro.' },
+      { q: '¿Puedo convertir vídeos?', a: 'Los archivos MP4, MOV u OGV compatibles con el navegador se pueden grabar localmente como WebM si están disponibles MediaRecorder y la captura de vídeo. El límite es de 100 MB y tres minutos; el vídeo se vuelve a codificar y la compatibilidad del navegador o los códecs puede impedir la conversión.' },
+      { q: '¿Se conserva la animación de los GIF?', a: 'No. Al convertir un GIF, el navegador procesa el primer fotograma y el resultado es una imagen fija.' },
+      { q: '¿Todos los navegadores pueden decodificar cualquier imagen?', a: 'La decodificación y codificación de imágenes depende del navegador. Si no puede leer una imagen o codificar el formato elegido, la herramienta muestra un error en vez de cambiarle el nombre.' },
+      { q: '¿La conversión de texto a PDF admite todos los caracteres?', a: 'Los PDF de texto usan la fuente Helvetica integrada en pdf-lib, que no puede codificar todos los caracteres Unicode. Los caracteres no compatibles producen un error en lugar de sustituirse silenciosamente.' },
+    ],
+  },
+  fr: {
+    title: 'Convertisseur de fichiers et gestionnaire d’archives',
+    description: 'Convertissez des documents, images, fichiers audio, vidéos et livres numériques dans votre navigateur. Extrayez ou créez des archives ZIP/TAR localement.',
+    h1: 'Convertisseur de fichiers et gestionnaire d’archives',
+    intro: 'Convertissez directement dans votre navigateur les formats pris en charge de documents, images, audio, vidéo et livres numériques. Vous pouvez aussi extraire des archives ZIP/TAR ou en créer à partir de fichiers sélectionnés.',
+    steps: [
+      'Choisissez de convertir des formats ou de gérer une archive, puis ajoutez vos fichiers.',
+      'Si nécessaire, choisissez manuellement le format source, puis sélectionnez un format de sortie disponible.',
+      'Cliquez sur Convertir le fichier et téléchargez le résultat.',
+    ],
+    faq: [
+      { q: 'Mes fichiers sont-ils envoyés ?', a: 'Non. La conversion s’effectue dans votre navigateur, sur votre appareil. Cet outil n’envoie aucun fichier à un serveur.' },
+      { q: 'Quelles conversions sont disponibles ?', a: 'ZIP↔TAR ; audio décodable par le navigateur→WAV ; DXF↔SVG 2D simple ; EPUB→TXT et TXT/Markdown/HTML→EPUB ; CSV↔TSV, CSV/TSV→JSON et JSON→CSV/TSV ; TXT/Markdown→HTML ou PDF ; HTML→TXT ; PNG/JPG/WebP/GIF/BMP→PNG/JPG/WebP ou PDF ; et MP4/MOV/OGV pris en charge→WebM.' },
+      { q: 'Puis-je extraire ou créer des archives ?', a: 'Oui. Les archives ZIP et TAR peuvent être extraites localement et les fichiers sélectionnés regroupés en ZIP ou TAR. Les chemins sont vérifiés ; la limite est de 1 000 entrées et de 64 Mo de données décompressées. Les dossiers, dates et autres métadonnées ne sont pas conservés.' },
+      { q: 'Comment fonctionne la conversion audio ?', a: 'Les fichiers MP3, OGG, M4A, AAC ou FLAC décodables par le navigateur peuvent être convertis en WAV PCM 16 bits. WAV est déjà un format de sortie. La limite est de 20 Mo et cinq minutes ; la prise en charge des codecs dépend du navigateur.' },
+      { q: 'Quelles entités CAO sont prises en charge ?', a: 'Le convertisseur DXF↔SVG traite les entités 2D LINE, CIRCLE et LWPOLYLINE ainsi que les éléments SVG line, circle, polyline et polygon. Il ne convertit pas la géométrie 3D, les arcs, blocs, chemins SVG, transformations, cotations, styles ou unités.' },
+      { q: 'Que conserve le convertisseur de livres numériques ?', a: 'Un EPUB peut être extrait en texte de chapitres ; un fichier TXT, Markdown ou HTML peut être empaqueté dans un EPUB simple. La mise en forme, les images, la navigation et les autres métadonnées du livre ne sont pas conservées.' },
+      { q: 'Puis-je convertir des vidéos ?', a: 'Les fichiers MP4, MOV ou OGV pris en charge par le navigateur peuvent être enregistrés localement en WebM si MediaRecorder et la capture vidéo sont disponibles. La limite est de 100 Mo et trois minutes ; la vidéo est réencodée et la lecture ou les codecs du navigateur peuvent empêcher la conversion.' },
+      { q: 'Les GIF animés restent-ils animés ?', a: 'Non. Lors de la conversion d’un GIF, le navigateur décode sa première image ; le résultat est donc une image fixe.' },
+      { q: 'Tous les navigateurs peuvent-ils décoder toutes les images ?', a: 'Le décodage et l’encodage dépendent du navigateur. S’il ne peut pas lire une image ou encoder le format choisi, l’outil signale une erreur au lieu de simplement renommer le fichier.' },
+      { q: 'La conversion de texte en PDF prend-elle en charge tous les caractères ?', a: 'Les PDF texte utilisent la police Helvetica intégrée à pdf-lib, qui ne peut pas encoder tous les caractères Unicode. Les caractères non pris en charge provoquent une erreur au lieu d’être remplacés silencieusement.' },
     ],
   },
 } satisfies Localized<ToolContent>;

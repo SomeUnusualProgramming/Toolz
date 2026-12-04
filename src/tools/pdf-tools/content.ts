@@ -31,4 +31,34 @@ export default {
       { q: 'Jak zmienić kolejność lub wyodrębnić strony?', a: 'Wpisz numery stron oddzielone przecinkami. Możesz używać zakresów, np. 1-3. Zmiana kolejności wymaga podania każdej strony dokładnie raz.' },
     ],
   },
+  es: {
+    title: 'Herramientas PDF: unir, ordenar y extraer páginas',
+    description: 'Une archivos PDF, reordena o extrae páginas y convierte imágenes a PDF localmente en tu navegador.',
+    h1: 'Herramientas PDF',
+    intro: 'Resuelve tareas habituales con PDF desde una sola herramienta: une documentos, elige el orden de las páginas, extrae páginas o crea PDF a partir de imágenes.',
+    steps: [
+      'Elige la tarea de PDF y añade los archivos correspondientes.',
+      'Indica las páginas si vas a reordenarlas o extraerlas.',
+      'Ejecuta la tarea y descarga el PDF resultante.',
+    ],
+    faq: [
+      { q: '¿Se suben mis archivos?', a: 'No. El procesamiento de PDF se realiza localmente en tu navegador.' },
+      { q: '¿Cómo reordeno o extraigo páginas?', a: 'Introduce números de página separados por comas. Usa rangos como 1-3. Para reordenar, cada página debe aparecer exactamente una vez.' },
+    ],
+  },
+  fr: {
+    title: 'Outils PDF : fusion, ordre et extraction des pages',
+    description: 'Fusionnez des fichiers PDF, réorganisez ou extrayez des pages et convertissez des images en PDF localement dans votre navigateur.',
+    h1: 'Outils PDF',
+    intro: 'Effectuez les opérations PDF courantes au même endroit : fusionnez des documents, choisissez l’ordre des pages, extrayez des pages ou créez des PDF à partir d’images.',
+    steps: [
+      'Choisissez l’opération PDF et ajoutez les fichiers correspondants.',
+      'Indiquez les pages à réorganiser ou à extraire.',
+      'Lancez l’opération et téléchargez le PDF obtenu.',
+    ],
+    faq: [
+      { q: 'Mes fichiers sont-ils envoyés ?', a: 'Non. Le traitement PDF s’effectue localement dans votre navigateur.' },
+      { q: 'Comment réorganiser ou extraire des pages ?', a: 'Saisissez les numéros de page séparés par des virgules. Utilisez des plages comme 1-3. Pour réorganiser, chaque page doit apparaître une seule fois.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

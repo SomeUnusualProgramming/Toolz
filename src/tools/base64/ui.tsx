@@ -1,42 +1,12 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/base64';
 import { format } from '../../core/format';
 import { applyEncodingOptions, base64ToText, bytesToBase64, textToBase64 } from './codec';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
 
 const MAX_FILE_MB = 25;
-
-const T = {
-  en: {
-    input: 'Input',
-    output: 'Output',
-    encode: 'Encode to Base64',
-    decode: 'Decode from Base64',
-    copy: 'Copy output',
-    copied: 'Copied',
-    clear: 'Clear',
-    file: 'Encode a file',
-    urlSafe: 'URL-safe alphabet (- and _)',
-    noPadding: 'Omit trailing padding (=)',
-    bad: 'Could not decode. Check that the input is valid Base64 text.',
-    fileError: 'Could not read the selected file.',
-  },
-  pl: {
-    input: 'Wejście',
-    output: 'Wyjście',
-    encode: 'Koduj do Base64',
-    decode: 'Dekoduj z Base64',
-    copy: 'Kopiuj wynik',
-    copied: 'Skopiowano',
-    clear: 'Wyczyść',
-    file: 'Zakoduj plik',
-    urlSafe: 'Wariant bezpieczny dla URL (- i _)',
-    noPadding: 'Pomiń końcowe znaki paddingu (=)',
-    bad: 'Nie udało się zdekodować. Sprawdź, czy wejście jest poprawnym tekstem Base64.',
-    fileError: 'Nie udało się odczytać wybranego pliku.',
-  },
-} as const;
 
 export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
@@ -111,11 +81,12 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="b64-in">{t.input}</label>
+          <label class="sr-only" for="b64-in">{t.input}</label>
           <textarea
             id="b64-in"
             spellcheck={false}
             value={input}
+            placeholder={t.placeholder}
             onInput={(e) => {
               setInput((e.currentTarget as HTMLTextAreaElement).value);
               setRawFileBase64(null);
@@ -136,7 +107,7 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
           />
         </div>
       </WorkflowStage>
-      {(input.length > 0 || rawFileBase64 !== null) && <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <fieldset class="password-options base64-options">
           <label><input type="checkbox" checked={urlSafe} onChange={(e) => toggleUrlSafe((e.currentTarget as HTMLInputElement).checked)} /> {t.urlSafe}</label>
           <label><input type="checkbox" checked={noPadding} onChange={(e) => toggleNoPadding((e.currentTarget as HTMLInputElement).checked)} /> {t.noPadding}</label>
@@ -144,16 +115,16 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
         <div class="actions">
           <button class="btn" type="button" onClick={encode}>{t.encode}</button>
           <button class="btn btn-quiet" type="button" onClick={decode}>{t.decode}</button>
-          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setRawFileBase64(null); setOutput(''); setError(null); setCopied(false); }}>{t.clear}</button>
         </div>
-      </WorkflowStage>}
-      {(output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      </WorkflowStage>
+      {(input || rawFileBase64 || output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="b64-out">{t.output}</label>
           <textarea id="b64-out" spellcheck={false} readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setRawFileBase64(null); setOutput(''); setError(null); setCopied(false); }}>{t.clear}</button>
           <button class="btn btn-mark" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'base64-output.txt')}>{strings.download}</button>
         </div>

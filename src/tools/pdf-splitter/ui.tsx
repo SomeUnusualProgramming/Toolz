@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { PDFDocument } from 'pdf-lib';
 import type { Lang, ToolInput } from '../../core/types';
+import { T } from '../../i18n/tools/pdf-splitter';
 import { format, formatSize } from '../../core/format';
 import { validateFiles, type FileIssue } from '../../core/validation';
 import Dropzone from '../../components/Dropzone';
@@ -10,7 +11,7 @@ const PDF_INPUT: ToolInput = {
   accept: ['application/pdf', '.pdf'],
   multiple: false,
   maxSizeMB: 50,
-  label: { en: 'PDF', pl: 'PDF' },
+  label: { en: 'PDF', pl: 'PDF', es: 'PDF', fr: 'PDF' },
 };
 
 const ISSUE_KEY: Record<FileIssue['reason'], string> = {
@@ -19,33 +20,6 @@ const ISSUE_KEY: Record<FileIssue['reason'], string> = {
   empty: 'err_empty',
   count: 'err_count',
 };
-
-const T = {
-  en: {
-    choose: 'Choose PDF',
-    pages: 'Page count',
-    singlePage: 'This PDF has 1 page.',
-    from: 'From page',
-    to: 'To page',
-    range: 'Selected range',
-    extract: 'Extract pages',
-    invalidRange: 'Check the range. Pages must be positive and exist in this PDF.',
-    readError: 'Could not read this PDF.',
-    done: 'The extracted PDF is ready.',
-  },
-  pl: {
-    choose: 'Wybierz PDF',
-    pages: 'Liczba stron',
-    singlePage: 'Ten plik PDF ma 1 stronę.',
-    from: 'Od strony',
-    to: 'Do strony',
-    range: 'Wybrany zakres',
-    extract: 'Wyodrębnij strony',
-    invalidRange: 'Sprawdź zakres. Numery stron muszą być dodatnie i istnieć w tym PDF.',
-    readError: 'Nie udało się odczytać tego PDF.',
-    done: 'Wyodrębniony PDF jest gotowy.',
-  },
-} as const;
 
 export default function PdfSplitter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];

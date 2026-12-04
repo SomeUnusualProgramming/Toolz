@@ -9,8 +9,45 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = strings[lang];
-const isPolish = lang === 'pl';
 const alternates = Object.fromEntries(LANGS.map((l) => [l, `/${l}/privacy/`])) as Record<Lang, string>;
+const copy = {
+  en: {
+    intro: 'Toolz is a collection of tools that process files primarily in your browser. Selected files are not uploaded to the application server.',
+    sections: [
+      ['Cookies and local storage', 'The site may store your ad preference in browser local storage and your favorite-tool settings. Google advertising cookies are set only after you accept ads in the consent banner.'],
+      ['Advertising', "When Google AdSense is enabled, its provider may use cookie identifiers and browser data to display, personalize and measure ads according to the user's region and applicable requirements."],
+      ['Your choices', 'You can decline ads in the banner or remove the saved preference in your browser settings. Declining prevents the advertising script from loading.'],
+      ['Contact', "The site operator's identity and contact details must be added before public launch."],
+    ],
+  },
+  pl: {
+    intro: 'Toolz to zestaw narzędzi działających głównie lokalnie w przeglądarce. Wybrane pliki nie są przesyłane na serwer aplikacji.',
+    sections: [
+      ['Pliki cookie i lokalny magazyn', 'Strona może zapisywać preferencję dotyczącą reklam w lokalnym magazynie przeglądarki oraz ustawienia ulubionych narzędzi. Reklamowe pliki cookie Google są ustawiane dopiero po zaakceptowaniu reklam w banerze zgody.'],
+      ['Reklamy', 'Po uruchomieniu Google AdSense dostawca może używać identyfikatorów cookie i danych przeglądarki do wyświetlania, personalizacji i pomiaru reklam zgodnie z wymogami regionu użytkownika.'],
+      ['Twoje wybory', 'Możesz odmówić reklam w banerze lub usunąć zapis preferencji w ustawieniach przeglądarki. Odmowa wyłącza pobieranie skryptu reklamowego.'],
+      ['Kontakt', 'Administrator danych i dane kontaktowe zostaną uzupełnione przed publikacją strony.'],
+    ],
+  },
+  es: {
+    intro: 'Toolz es una colección de herramientas que procesan archivos principalmente en tu navegador. Los archivos seleccionados no se envían al servidor de la aplicación.',
+    sections: [
+      ['Cookies y almacenamiento local', 'El sitio puede guardar en el almacenamiento local del navegador tu preferencia sobre anuncios y la configuración de tus herramientas favoritas. Las cookies publicitarias de Google solo se instalan si aceptas los anuncios en el aviso de consentimiento.'],
+      ['Publicidad', 'Cuando Google AdSense está habilitado, el proveedor puede utilizar identificadores de cookies y datos del navegador para mostrar, personalizar y medir anuncios según la región del usuario y los requisitos aplicables.'],
+      ['Tus opciones', 'Puedes rechazar los anuncios en el aviso o eliminar la preferencia guardada desde la configuración del navegador. Si los rechazas, no se carga el script publicitario.'],
+      ['Contacto', 'La identidad del responsable del sitio y sus datos de contacto se añadirán antes de la publicación.'],
+    ],
+  },
+  fr: {
+    intro: 'Toolz est une collection d’outils qui traitent principalement les fichiers dans votre navigateur. Les fichiers sélectionnés ne sont pas envoyés au serveur de l’application.',
+    sections: [
+      ['Cookies et stockage local', 'Le site peut enregistrer dans le stockage local du navigateur votre choix concernant les annonces ainsi que vos outils favoris. Les cookies publicitaires de Google ne sont installés que si vous acceptez les annonces dans la bannière de consentement.'],
+      ['Publicité', 'Lorsque Google AdSense est activé, son fournisseur peut utiliser des identifiants de cookies et des données du navigateur pour afficher, personnaliser et mesurer les annonces selon la région de l’utilisateur et les exigences applicables.'],
+      ['Vos choix', 'Vous pouvez refuser les annonces dans la bannière ou supprimer votre préférence dans les paramètres du navigateur. Le refus empêche le chargement du script publicitaire.'],
+      ['Contact', 'L’identité de l’exploitant du site et ses coordonnées devront être ajoutées avant sa mise en ligne.'],
+    ],
+  },
+} satisfies Record<Lang, { intro: string; sections: [string, string][] }>;
 ---
 <BaseLayout
   lang={lang}
@@ -21,30 +58,12 @@ const alternates = Object.fromEntries(LANGS.map((l) => [l, `/${l}/privacy/`])) a
 >
   <article class="privacy-page prose">
     <h1>{t.privacyTitle}</h1>
-    {isPolish ? (
+    <p>{copy[lang].intro}</p>
+    {copy[lang].sections.map(([heading, paragraph]) => (
       <>
-        <p>Toolz to zestaw narzędzi działających głównie lokalnie w przeglądarce. Wybrane pliki nie są przesyłane na serwer aplikacji.</p>
-        <h2>Pliki cookie i lokalny magazyn</h2>
-        <p>Strona może zapisywać preferencję dotyczącą reklam w lokalnym magazynie przeglądarki oraz ustawienia ulubionych narzędzi. Reklamowe pliki cookie Google są ustawiane dopiero po zaakceptowaniu reklam w banerze zgodowym.</p>
-        <h2>Reklamy</h2>
-        <p>Po uruchomieniu Google AdSense dostawca może używać identyfikatorów cookie i danych przeglądarki do wyświetlania, personalizacji i pomiaru reklam zgodnie z wymogami regionu użytkownika.</p>
-        <h2>Twoje wybory</h2>
-        <p>Możesz odmówić reklamy w banerze lub usunąć zapis preferencji w ustawieniach przeglądarki. Odmowa wyłącza pobieranie skryptu reklamowego.</p>
-        <h2>Kontakt</h2>
-        <p>Administrator danych i dane kontaktowe zostaną uzupełnione przed publikacją strony.</p>
+        <h2>{heading}</h2>
+        <p>{paragraph}</p>
       </>
-    ) : (
-      <>
-        <p>Toolz is a collection of tools that process files primarily in your browser. Selected files are not uploaded to the application server.</p>
-        <h2>Cookies and local storage</h2>
-        <p>The site may store your ad preference in browser local storage and your favorite-tool settings. Google advertising cookies are set only after you accept ads in the consent banner.</p>
-        <h2>Advertising</h2>
-        <p>When Google AdSense is enabled, its provider may use cookie identifiers and browser data to display, personalize and measure ads according to the user's region and applicable requirements.</p>
-        <h2>Your choices</h2>
-        <p>You can decline ads in the banner or remove the saved preference in your browser settings. Declining prevents the advertising script from loading.</p>
-        <h2>Contact</h2>
-        <p>The site operator's identity and contact details must be added before public launch.</p>
-      </>
-    )}
+    ))}
   </article>
 </BaseLayout>

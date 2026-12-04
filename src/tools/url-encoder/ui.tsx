@@ -1,32 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/url-encoder';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
-
-const T = {
-  en: {
-    input: 'Input',
-    output: 'Output',
-    encode: 'Encode',
-    decode: 'Decode',
-    copy: 'Copy',
-    copied: 'Copied',
-    clear: 'Clear',
-    placeholder: 'Paste or type text…',
-    bad: 'Could not decode this string.',
-  },
-  pl: {
-    input: 'Wejście',
-    output: 'Wyjście',
-    encode: 'Koduj',
-    decode: 'Dekoduj',
-    copy: 'Kopiuj',
-    copied: 'Skopiowano',
-    clear: 'Wyczyść',
-    placeholder: 'Wklej lub wpisz tekst…',
-    bad: 'Nie udało się zdekodować tego ciągu.',
-  },
-} as const;
 
 export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
@@ -65,11 +41,8 @@ export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Rec
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="url-in">{t.input}</label>
+          <label class="sr-only" for="url-in">{t.input}</label>
           <textarea id="url-in" spellcheck={false} value={input} placeholder={t.placeholder} onInput={(e) => setInput((e.currentTarget as HTMLTextAreaElement).value)} />
-        </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setOutput(''); setError(null); }}>{t.clear}</button>
         </div>
       </WorkflowStage>
       {input.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
@@ -78,13 +51,14 @@ export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Rec
           <button class="btn btn-quiet" type="button" onClick={decode}>{t.decode}</button>
         </div>
       </WorkflowStage>}
-      {(output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {(input.length > 0 || output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="url-out">{t.output}</label>
           <textarea id="url-out" spellcheck={false} readOnly value={output} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setOutput(''); setError(null); }}>{t.clear}</button>
           <button class="btn btn-mark" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'url-output.txt')}>{strings.download}</button>
         </div>

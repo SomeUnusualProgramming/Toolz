@@ -31,4 +31,34 @@ export default {
       { q: 'Czy można zamienić Markdown lub HTML na EPUB?', a: 'Tak. Wybierz konwersję TXT/Markdown/HTML do EPUB i ustaw format źródłowy.' },
     ],
   },
+  es: {
+    title: 'Herramientas para documentos y datos: CSV, JSON, PDF y EPUB',
+    description: 'Convierte CSV a JSON, da formato a JSON, exporta CSV o JSON a PDF y transforma TXT, Markdown o HTML en EPUB.',
+    h1: 'Herramientas para documentos y datos',
+    intro: 'Trabaja con formatos habituales de datos y documentos en un solo lugar. Pega el contenido, elige una operación y descarga el resultado.',
+    steps: [
+      'Elige una operación e introduce o pega el contenido.',
+      'Configura el formato de origen y las opciones de conversión.',
+      'Convierte localmente y descarga el resultado.',
+    ],
+    faq: [
+      { q: '¿Se suben mis documentos?', a: 'No. Las conversiones se realizan localmente en tu navegador.' },
+      { q: '¿Puedo convertir Markdown o HTML a EPUB?', a: 'Sí. Elige la operación TXT/Markdown/HTML a EPUB y selecciona el formato de origen.' },
+    ],
+  },
+  fr: {
+    title: 'Outils documentaires et données : CSV, JSON, PDF et EPUB',
+    description: 'Convertissez CSV en JSON, formatez JSON, exportez CSV ou JSON en PDF et transformez TXT, Markdown ou HTML en EPUB.',
+    h1: 'Outils documentaires et données',
+    intro: 'Travaillez avec les formats courants de données et de documents au même endroit. Collez le contenu, choisissez une opération et téléchargez le résultat.',
+    steps: [
+      'Choisissez une opération et saisissez ou collez votre contenu.',
+      'Définissez le format source et les options de conversion.',
+      'Convertissez localement et téléchargez le résultat.',
+    ],
+    faq: [
+      { q: 'Mes documents sont-ils envoyés ?', a: 'Non. Les conversions s’effectuent localement dans votre navigateur.' },
+      { q: 'Puis-je convertir du Markdown ou du HTML en EPUB ?', a: 'Oui. Choisissez l’opération TXT/Markdown/HTML vers EPUB et sélectionnez le format source.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

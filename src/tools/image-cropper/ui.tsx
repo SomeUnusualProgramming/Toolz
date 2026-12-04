@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Lang, ToolInput } from '../../core/types';
+import { T } from '../../i18n/tools/image-cropper';
 import { ToolError } from '../../core/types';
 import { decode, encode, EXT, uniqueName } from '../../core/image-canvas';
 import { format, formatSize } from '../../core/format';
@@ -11,7 +12,7 @@ const CROP_INPUT: ToolInput = {
   accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],
   multiple: true,
   maxSizeMB: 25,
-  label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP' },
+  label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP', es: 'PNG, JPG, WebP, GIF, BMP', fr: 'PNG, JPG, WebP, GIF, BMP' },
 };
 
 const ISSUE_KEY: Record<FileIssue['reason'], string> = {
@@ -20,47 +21,6 @@ const ISSUE_KEY: Record<FileIssue['reason'], string> = {
   empty: 'err_empty',
   count: 'err_count',
 };
-
-const T = {
-  en: {
-    format: 'Output format',
-    same: 'Same as input',
-    png: 'PNG',
-    jpg: 'JPG',
-    webp: 'WebP',
-    crop: 'Crop image',
-    resize: 'Resize image',
-    maxWidth: 'Maximum width',
-    percent: 'Scale',
-    quality: 'Quality',
-    ready: 'Your images are ready.',
-    download: 'Download',
-    remove: 'Remove',
-    empty: 'Choose one or more images.',
-    resizeHandle: 'Resize crop area',
-    process: 'Process images',
-    cropHint: 'Drag the selection to position it. Drag the corner to resize it.',
-  },
-  pl: {
-    format: 'Format wyniku',
-    same: 'Jak wejściowy',
-    png: 'PNG',
-    jpg: 'JPG',
-    webp: 'WebP',
-    crop: 'Przytnij obraz',
-    resize: 'Zmień rozmiar',
-    maxWidth: 'Maksymalna szerokość',
-    percent: 'Skala',
-    quality: 'Jakość',
-    ready: 'Gotowe obrazy są dostępne do pobrania.',
-    download: 'Pobierz',
-    remove: 'Usuń',
-    empty: 'Wybierz jeden lub więcej obrazów.',
-    resizeHandle: 'Zmień rozmiar obszaru przycinania',
-    process: 'Przetwórz obrazy',
-    cropHint: 'Przeciągnij kadr, aby go ustawić. Zmień jego rozmiar za pomocą narożnika.',
-  },
-} as const;
 
 type Selection = { x: number; y: number; w: number; h: number };
 type DragMode = 'move' | 'resize';

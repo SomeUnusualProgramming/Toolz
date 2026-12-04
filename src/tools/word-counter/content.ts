@@ -37,4 +37,38 @@ export default {
       { q: 'Czy spacje liczą się jako znaki?', a: 'Tak w sumie. Jest też osobny licznik bez spacji.' },
     ],
   },
+  es: {
+    title: 'Contador de palabras y caracteres en línea',
+    description: 'Cuenta al instante palabras, caracteres, frases, párrafos y tiempo de lectura. Funciona en tu navegador: el texto nunca se sube.',
+    h1: 'Contador de palabras y caracteres',
+    intro: 'Pega cualquier texto para ver los recuentos en directo. Útil para ensayos, descripciones meta, publicaciones y subtítulos.',
+    steps: [
+      'Pega o escribe el texto en el cuadro.',
+      'Consulta los recuentos de palabras, caracteres y otros datos.',
+      'Borra el cuadro cuando termines: no se ha guardado nada.',
+    ],
+    faq: [
+      { q: '¿Cómo se cuentan las palabras?', a: 'Las secuencias de letras y números cuentan como palabras. Las palabras con guiones o apóstrofos cuentan como una sola.' },
+      { q: '¿En qué se basa el tiempo de lectura?', a: 'En unas 230 palabras por minuto, una estimación habitual para la lectura silenciosa. Con texto, se redondea al menos a un minuto.' },
+      { q: '¿Se guarda mi texto?', a: 'No. El recuento se realiza en tu navegador y el texto no sale de tu dispositivo.' },
+      { q: '¿Los espacios cuentan como caracteres?', a: 'Sí, en el total. También hay un recuento independiente sin espacios.' },
+    ],
+  },
+  fr: {
+    title: 'Compteur de mots et de caractères en ligne',
+    description: 'Comptez instantanément les mots, caractères, phrases, paragraphes et le temps de lecture. Tout se passe dans votre navigateur : votre texte n’est jamais envoyé.',
+    h1: 'Compteur de mots et de caractères',
+    intro: 'Collez un texte pour afficher les statistiques en direct. Pratique pour les dissertations, descriptions meta, publications et légendes.',
+    steps: [
+      'Collez ou saisissez votre texte dans le champ.',
+      'Consultez les nombres de mots, de caractères et les autres statistiques.',
+      'Effacez le champ une fois terminé : rien n’a été enregistré.',
+    ],
+    faq: [
+      { q: 'Comment les mots sont-ils comptés ?', a: 'Les suites de lettres et de chiffres comptent comme des mots. Les mots avec trait d’union ou apostrophe restent un seul mot.' },
+      { q: 'Sur quoi repose le temps de lecture ?', a: 'Environ 230 mots par minute, une estimation courante de la lecture silencieuse. Pour tout texte, le résultat est arrondi à au moins une minute.' },
+      { q: 'Mon texte est-il enregistré ?', a: 'Non. Le comptage se fait dans votre navigateur et le texte ne quitte pas votre appareil.' },
+      { q: 'Les espaces comptent-ils comme des caractères ?', a: 'Oui dans le total. Un décompte séparé sans les espaces est également disponible.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

@@ -1,54 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/margin-calculator';
 import { calculate, parseNum, withVat, type Mode } from './calc';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
-
-const T = {
-  en: {
-    mode: 'What do you know?',
-    price: 'Cost and selling price',
-    margin: 'Cost and target margin',
-    markup: 'Cost and target markup',
-    cost: 'Cost (net)',
-    valPrice: 'Selling price (net)',
-    valMargin: 'Target margin (%)',
-    valMarkup: 'Target markup (%)',
-    vat: 'VAT rate (%), optional',
-    priceOut: 'Selling price (net)',
-    gross: 'Selling price with VAT',
-    profit: 'Profit',
-    marginOut: 'Margin',
-    markupOut: 'Markup',
-    empty: 'Enter a cost and a value to see the result.',
-    invalid: 'Check the numbers: cost cannot be negative, the price must be above zero and the margin below 100%.',
-    invalidNumber: 'Enter a valid decimal number.',
-    invalidCost: 'Cost cannot be negative.',
-    invalidValue: 'Check the value for this calculation.',
-    invalidVat: 'VAT must be zero or greater.',
-  },
-  pl: {
-    mode: 'Co już wiesz?',
-    price: 'Koszt i cenę sprzedaży',
-    margin: 'Koszt i docelową marżę',
-    markup: 'Koszt i docelowy narzut',
-    cost: 'Koszt (netto)',
-    valPrice: 'Cena sprzedaży (netto)',
-    valMargin: 'Docelowa marża (%)',
-    valMarkup: 'Docelowy narzut (%)',
-    vat: 'Stawka VAT (%), opcjonalnie',
-    priceOut: 'Cena sprzedaży (netto)',
-    gross: 'Cena sprzedaży z VAT',
-    profit: 'Zysk',
-    marginOut: 'Marża',
-    markupOut: 'Narzut',
-    empty: 'Wpisz koszt i wartość, aby zobaczyć wynik.',
-    invalid: 'Sprawdź liczby: koszt nie może być ujemny, cena musi być większa od zera, a marża mniejsza niż 100%.',
-    invalidNumber: 'Wpisz poprawną liczbę dziesiętną.',
-    invalidCost: 'Koszt nie może być ujemny.',
-    invalidValue: 'Sprawdź wartość dla tego obliczenia.',
-    invalidVat: 'VAT musi być równy zero lub większy.',
-  },
-} as const;
 
 export default function MarginCalculator({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
@@ -56,9 +10,9 @@ export default function MarginCalculator({ lang, strings }: { lang: Lang; string
   const [cost, setCost] = useState('');
   const [value, setValue] = useState('');
   const [vat, setVat] = useState(lang === 'pl' ? '23' : '');
-
-  const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const percent = (n: number | null) => (n === null ? '—' : `${number.format(n)}${lang === 'pl' ? ' %' : '%'}`);
+  const number = new Intl.NumberFormat(strings.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const percent = (n: number | null) =>
+    n === null ? '—' : new Intl.NumberFormat(strings.locale, { style: 'percent', maximumFractionDigits: 2 }).format(n / 100);
 
   const touched = cost.trim() !== '' && value.trim() !== '';
   const costNum = parseNum(cost);

@@ -1,48 +1,20 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/word-counter';
 import { countText } from './count';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
-
-const T = {
-  en: {
-    input: 'Your text',
-    placeholder: 'Paste or type text…',
-    chars: 'Characters',
-    charsNo: 'Characters (no spaces)',
-    words: 'Words',
-    sentences: 'Sentences',
-    paragraphs: 'Paragraphs',
-    lines: 'Lines',
-    reading: 'Reading time',
-    minutes: '{n} min',
-    clear: 'Clear',
-  },
-  pl: {
-    input: 'Twój tekst',
-    placeholder: 'Wklej lub wpisz tekst…',
-    chars: 'Znaki',
-    charsNo: 'Znaki (bez spacji)',
-    words: 'Słowa',
-    sentences: 'Zdania',
-    paragraphs: 'Akapity',
-    lines: 'Linie',
-    reading: 'Czas czytania',
-    minutes: '{n} min',
-    clear: 'Wyczyść',
-  },
-} as const;
 
 export default function WordCounter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
   const [text, setText] = useState('');
   const stats = countText(text);
-  const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US');
+  const number = new Intl.NumberFormat(strings.locale);
 
   return (
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="wc-input">{t.input}</label>
+          <label class="sr-only" for="wc-input">{t.input}</label>
           <textarea
             id="wc-input"
             value={text}
@@ -50,11 +22,8 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
             placeholder={t.placeholder}
           />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
-        </div>
       </WorkflowStage>
-      {text.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
+      <WorkflowStage step={3} title={strings.workflowOutput}>
         <dl class="out">
           <dt>{t.words}</dt>
           <dd>{number.format(stats.words)}</dd>
@@ -71,7 +40,10 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
           <dt>{t.reading}</dt>
           <dd>{t.minutes.replace('{n}', number.format(stats.readingMinutes))}</dd>
         </dl>
-      </WorkflowStage>}
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
+        </div>
+      </WorkflowStage>
     </WorkflowStages>
   );
 }

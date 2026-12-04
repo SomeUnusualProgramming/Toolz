@@ -1,7 +1,7 @@
 import type { ComponentType } from 'preact';
 
-export type Lang = 'en' | 'pl';
-export const LANGS: Lang[] = ['en', 'pl'];
+export type Lang = 'en' | 'pl' | 'es' | 'fr';
+export const LANGS: Lang[] = ['en', 'pl', 'es', 'fr'];
 export const DEFAULT_LANG: Lang = 'en';
 export type Localized<T> = Record<Lang, T>;
 

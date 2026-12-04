@@ -37,4 +37,38 @@ export default {
       { q: 'Czy można zamienić JSON z powrotem?', a: 'Tak. Wybierz JSON → CSV i podaj tablicę obiektów.' },
     ],
   },
+  es: {
+    title: 'Convertir CSV a JSON y JSON a CSV en línea',
+    description: 'Convierte CSV, TSV y tablas Markdown sencillas a JSON, o transforma un array de objetos JSON en CSV. Todo se procesa en tu navegador.',
+    h1: 'Conversor de CSV y JSON',
+    intro: 'Pega datos o elige un archivo, revisa la vista previa de la tabla, ajusta las opciones de análisis y convierte en cualquier dirección.',
+    steps: [
+      'Elige CSV → JSON o JSON → CSV y pega los datos o selecciona un archivo.',
+      'Configura el separador y, si quieres, las reglas de análisis.',
+      'Convierte, copia el resultado o descarga el archivo.',
+    ],
+    faq: [
+      { q: '¿Se suben mis datos?', a: 'No. El análisis y la conversión se realizan completamente en tu navegador.' },
+      { q: '¿Qué hace el separador automático?', a: 'Examina la primera línea no vacía y elige coma, punto y coma o tabulador fuera de las comillas.' },
+      { q: '¿Cómo se convierte CSV a JSON?', a: 'La primera fila proporciona las claves de los objetos; cada fila siguiente se convierte en un objeto.' },
+      { q: '¿Puedo volver a convertir JSON?', a: 'Sí. Elige JSON → CSV y proporciona un array de objetos.' },
+    ],
+  },
+  fr: {
+    title: 'Convertir CSV en JSON et JSON en CSV en ligne',
+    description: 'Convertissez des tableaux CSV, TSV et Markdown simples en JSON, ou transformez un tableau d’objets JSON en CSV. Tout se passe dans votre navigateur.',
+    h1: 'Convertisseur CSV et JSON',
+    intro: 'Collez des données ou choisissez un fichier, prévisualisez le tableau, ajustez les options d’analyse et convertissez dans les deux sens.',
+    steps: [
+      'Choisissez CSV → JSON ou JSON → CSV, puis collez les données ou sélectionnez un fichier.',
+      'Définissez un séparateur et, si besoin, des règles d’analyse.',
+      'Convertissez, copiez le résultat ou téléchargez-le.',
+    ],
+    faq: [
+      { q: 'Mes données sont-elles envoyées ?', a: 'Non. L’analyse et la conversion s’effectuent entièrement dans votre navigateur.' },
+      { q: 'Que fait la détection automatique du séparateur ?', a: 'Elle examine la première ligne non vide et choisit la virgule, le point-virgule ou la tabulation hors des guillemets.' },
+      { q: 'Comment le CSV devient-il du JSON ?', a: 'La première ligne fournit les clés des objets ; chaque ligne suivante devient un objet.' },
+      { q: 'Puis-je reconvertir du JSON ?', a: 'Oui. Choisissez JSON → CSV et fournissez un tableau d’objets.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

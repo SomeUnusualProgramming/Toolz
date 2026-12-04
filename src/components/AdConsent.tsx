@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { Lang } from '../core/types';
 
 interface Props {
-  lang: 'en' | 'pl';
+  lang: Lang;
   accept: string;
   decline: string;
   text: string;
+  label: string;
   privacyLabel: string;
   privacyPath: string;
 }
 
 const CONSENT_KEY = 'toolz_ad_consent';
 
-export default function AdConsent({ lang, accept, decline, text, privacyLabel, privacyPath }: Props) {
+export default function AdConsent({ lang, accept, decline, text, label, privacyLabel, privacyPath }: Props) {
   const [choice, setChoice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export default function AdConsent({ lang, accept, decline, text, privacyLabel, p
   if (choice !== null) return null;
 
   return (
-    <aside class="consent-banner" lang={lang} aria-label="Consent">
+    <aside class="consent-banner" lang={lang} aria-label={label}>
       <p>{text}</p>
       <div class="consent-actions">
         <a class="consent-link" href={privacyPath}>{privacyLabel}</a>

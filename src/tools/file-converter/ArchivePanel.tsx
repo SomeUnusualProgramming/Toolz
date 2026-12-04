@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Lang, ToolInput } from '../../core/types';
+import { T } from '../../i18n/tools/file-converter-archive';
 import { ToolError } from '../../core/types';
 import { formatSize } from '../../core/format';
 import { validateFiles, type FileIssue } from '../../core/validation';
@@ -11,33 +12,6 @@ import { transformArchiveEntries } from './transform-archive-entries';
 type Action = 'extract' | 'pack' | 'convert';
 interface Download { name: string; url: string; size: number }
 
-const T = {
-  en: {
-    action: 'Archive action', extract: 'Unpack archive', pack: 'Create archive', convertContents: 'Convert contents and repack',
-    archiveType: 'Output archive', zip: 'ZIP', tar: 'TAR', input: 'Archive files',
-    targetFormat: 'Convert entries to',
-    runExtract: 'Unpack files', runPack: 'Create archive', ready: 'Archive task complete.',
-    runConvert: 'Convert and repack',
-    choose: 'Choose a ZIP or TAR file to unpack.', files: 'Choose files to pack.',
-    remove: 'Remove', download: 'Download', error: 'Could not process this archive.',
-    unsafe: 'Unsafe archive paths are rejected.', limits: 'Up to 1000 entries and 64 MB total archive content.',
-    duplicate: 'Archive file names must be unique.',
-    unsupportedEntry: 'An archive entry cannot be converted to this format.',
-  },
-  pl: {
-    action: 'Operacja na archiwum', extract: 'Rozpakuj archiwum', pack: 'Utwórz archiwum', convertContents: 'Konwertuj zawartość i spakuj ponownie',
-    archiveType: 'Format archiwum', zip: 'ZIP', tar: 'TAR', input: 'Pliki archiwum',
-    targetFormat: 'Konwertuj pliki do',
-    runExtract: 'Rozpakuj pliki', runPack: 'Utwórz archiwum', ready: 'Operacja na archiwum zakończona.',
-    runConvert: 'Konwertuj i spakuj',
-    choose: 'Wybierz archiwum ZIP lub TAR do rozpakowania.', files: 'Wybierz pliki do spakowania.',
-    remove: 'Usuń', download: 'Pobierz', error: 'Nie udało się przetworzyć archiwum.',
-    unsafe: 'Niebezpieczne ścieżki w archiwum są odrzucane.', limits: 'Maksymalnie 1000 wpisów i 64 MB rozpakowanej zawartości.',
-    duplicate: 'Nazwy plików w archiwum muszą być unikalne.',
-    unsupportedEntry: 'Nie można przekonwertować jednego z plików archiwum do tego formatu.',
-  },
-} as const;
-
 const ISSUE_KEY: Record<FileIssue['reason'], string> = {
   type: 'err_unsupported', size: 'err_size', empty: 'err_empty', count: 'err_count',
 };
@@ -46,7 +20,9 @@ const archiveInput = (action: Action): ToolInput => ({
   accept: action === 'pack' ? ['*/*'] : ['application/zip', 'application/x-zip-compressed', 'application/x-tar', '.zip', '.tar'],
   multiple: action === 'pack',
   maxSizeMB: action === 'pack' ? 64 : 25,
-  label: action === 'pack' ? { en: 'any files', pl: 'dowolne pliki' } : { en: 'ZIP, TAR', pl: 'ZIP, TAR' },
+  label: action === 'pack'
+    ? { en: 'any files', pl: 'dowolne pliki', es: 'cualquier archivo', fr: 'tous les fichiers' }
+    : { en: 'ZIP, TAR', pl: 'ZIP, TAR', es: 'ZIP, TAR', fr: 'ZIP, TAR' },
 });
 
 export default function ArchivePanel({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {

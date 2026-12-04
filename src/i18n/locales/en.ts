@@ -1,12 +1,15 @@
 export const en = {
   langName: 'English',
+  locale: 'en-US',
+  advertisement: 'Advertisement',
+  consentLabel: 'Consent',
   skip: 'Skip to content',
   language: 'Language',
   homeTitle: 'Toolz: simple tools for files, text and numbers',
   homeDescription:
     'A handy collection of tools for images, documents, text, code and everyday calculations. Find a tool by searching or browsing its category.',
   searchLabel: 'Search tools',
-  searchPlaceholder: 'Search, e.g. “convert image”, “json” or “margin”',
+  searchPlaceholder: 'Search tools…',
   noResults: 'No tool matches “{q}”. Try fewer or different words.',
   home: 'Home',
   howTo: 'How to use it',

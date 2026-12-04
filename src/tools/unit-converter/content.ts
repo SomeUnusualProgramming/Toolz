@@ -33,4 +33,36 @@ export default {
       { q: 'Czy dane są wysyłane?', a: 'Nie. Przeliczanie odbywa się w przeglądarce.' },
     ],
   },
+  es: {
+    title: 'Conversor de unidades de longitud, masa y temperatura',
+    description: 'Convierte unidades métricas e imperiales de longitud y masa, además de grados Celsius, Fahrenheit y Kelvin. Funciona localmente en tu navegador.',
+    h1: 'Conversor de unidades',
+    intro: 'Convierte medidas habituales entre unidades métricas e imperiales. El resultado se actualiza al escribir y no se suben datos.',
+    steps: [
+      'Elige el tipo de medida: longitud, masa o temperatura.',
+      'Introduce un valor y selecciona las unidades de origen y destino.',
+      'Consulta el resultado o intercambia las unidades.',
+    ],
+    faq: [
+      { q: '¿Qué unidades se admiten?', a: 'Longitud: unidades métricas, millas, pies y pulgadas. Masa: unidades métricas, libras y onzas. Temperatura: Celsius, Fahrenheit y Kelvin.' },
+      { q: '¿Qué precisión tienen los resultados?', a: 'Las conversiones utilizan factores estándar y muestran hasta ocho decimales.' },
+      { q: '¿Se suben mis datos?', a: 'No. La conversión se realiza en tu navegador.' },
+    ],
+  },
+  fr: {
+    title: 'Convertisseur d’unités de longueur, de masse et de température',
+    description: 'Convertissez les unités métriques et impériales de longueur et de masse, ainsi que les degrés Celsius, Fahrenheit et Kelvin. Tout se passe localement.',
+    h1: 'Convertisseur d’unités',
+    intro: 'Convertissez les mesures courantes entre unités métriques et impériales. Le résultat s’actualise pendant la saisie, sans envoi de données.',
+    steps: [
+      'Choisissez un type de mesure : longueur, masse ou température.',
+      'Saisissez une valeur et sélectionnez les unités de départ et d’arrivée.',
+      'Consultez le résultat ou inversez les unités.',
+    ],
+    faq: [
+      { q: 'Quelles unités sont prises en charge ?', a: 'Longueur : unités métriques, miles, pieds et pouces. Masse : unités métriques, livres et onces. Température : Celsius, Fahrenheit et Kelvin.' },
+      { q: 'Quelle est la précision des résultats ?', a: 'Les conversions utilisent des facteurs standard et affichent jusqu’à huit décimales.' },
+      { q: 'Mes données sont-elles envoyées ?', a: 'Non. La conversion s’effectue dans votre navigateur.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

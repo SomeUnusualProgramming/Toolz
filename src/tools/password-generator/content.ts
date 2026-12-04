@@ -35,4 +35,38 @@ export default {
       { q: 'Jakiej długości hasła powinienem używać?', a: 'Co najmniej 16 znaków to praktyczny standard dla większości kont. Do ważnych kont używaj dłuższych haseł lub tyle, ile wymagany serwis.' },
     ],
   },
+  es: {
+    title: 'Generador de contraseñas seguras en línea',
+    description: 'Genera contraseñas seguras localmente. Elige la longitud, la cantidad y los grupos de caracteres, además de caracteres permitidos, obligatorios o prohibidos.',
+    h1: 'Generador de contraseñas',
+    intro: 'Genera contraseñas únicas localmente con la API criptográfica del navegador. No se sube nada.',
+    steps: [
+      'Elige una longitud, una cantidad y las reglas de caracteres.',
+      'Genera las contraseñas y consulta su nivel de seguridad estimado.',
+      'Copia un resultado o todos a la vez.',
+    ],
+    faq: [
+      { q: '¿Cómo se genera la contraseña?', a: 'Utiliza el generador criptográficamente seguro del navegador y garantiza al menos un carácter de cada tipo seleccionado.' },
+      { q: '¿Para qué sirven los caracteres permitidos?', a: 'Si se especifica una lista, sustituye a los grupos seleccionados. Los caracteres obligatorios deben estar en ella y no estar prohibidos.' },
+      { q: '¿Se guarda o envía mi contraseña?', a: 'No. La generación se realiza íntegramente en tu dispositivo y esta herramienta no sube ni guarda contraseñas.' },
+      { q: '¿Qué longitud debería elegir?', a: 'Una longitud de 16 caracteres o más es un valor práctico para la mayoría de las cuentas. Usa contraseñas más largas para cuentas importantes o cuando sea necesario.' },
+    ],
+  },
+  fr: {
+    title: 'Générateur de mots de passe robustes en ligne',
+    description: 'Générez des mots de passe sécurisés localement. Choisissez longueur, nombre et types de caractères, ainsi que les caractères autorisés, obligatoires ou interdits.',
+    h1: 'Générateur de mots de passe',
+    intro: 'Générez des mots de passe uniques localement à l’aide de l’API cryptographique du navigateur. Aucun envoi.',
+    steps: [
+      'Choisissez une longueur, un nombre et les règles de caractères.',
+      'Générez les mots de passe et consultez leur niveau de sécurité estimé.',
+      'Copiez un résultat ou tous les résultats à la fois.',
+    ],
+    faq: [
+      { q: 'Comment le mot de passe est-il généré ?', a: 'Il utilise le générateur aléatoire cryptographique du navigateur et garantit au moins un caractère de chaque type sélectionné.' },
+      { q: 'À quoi servent les caractères autorisés ?', a: 'Si elle est définie, la liste personnalisée remplace les groupes sélectionnés. Les caractères obligatoires doivent s’y trouver et ne pas être interdits.' },
+      { q: 'Mon mot de passe est-il enregistré ou envoyé ?', a: 'Non. La génération se fait entièrement sur votre appareil ; cet outil n’envoie ni n’enregistre aucun mot de passe.' },
+      { q: 'Quelle longueur choisir ?', a: 'Une longueur d’au moins 16 caractères est un choix pratique pour la plupart des comptes. Utilisez des mots de passe plus longs pour les comptes importants ou si nécessaire.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

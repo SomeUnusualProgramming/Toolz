@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { PDFDocument } from 'pdf-lib';
 import type { Lang, ToolInput } from '../../core/types';
+import { T } from '../../i18n/tools/pdf-tools';
 import { ToolError } from '../../core/types';
 import { format, formatSize } from '../../core/format';
 import { validateFiles, type FileIssue } from '../../core/validation';
@@ -12,42 +13,19 @@ type Mode = 'merge' | 'pages' | 'images';
 type PageAction = 'reorder' | 'extract';
 
 const INPUTS: Record<Mode, ToolInput> = {
-  merge: { accept: ['application/pdf', '.pdf'], multiple: true, maxSizeMB: 50, label: { en: 'PDF', pl: 'PDF' } },
-  pages: { accept: ['application/pdf', '.pdf'], multiple: false, maxSizeMB: 50, label: { en: 'PDF', pl: 'PDF' } },
+  merge: { accept: ['application/pdf', '.pdf'], multiple: true, maxSizeMB: 50, label: { en: 'PDF', pl: 'PDF', es: 'PDF', fr: 'PDF' } },
+  pages: { accept: ['application/pdf', '.pdf'], multiple: false, maxSizeMB: 50, label: { en: 'PDF', pl: 'PDF', es: 'PDF', fr: 'PDF' } },
   images: {
     accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],
     multiple: true,
     maxSizeMB: 25,
-    label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP' },
+    label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP', es: 'PNG, JPG, WebP, GIF, BMP', fr: 'PNG, JPG, WebP, GIF, BMP' },
   },
 };
 
 const ISSUE_KEY: Record<FileIssue['reason'], string> = {
   type: 'err_unsupported', size: 'err_size', empty: 'err_empty', count: 'err_count',
 };
-
-const T = {
-  en: {
-    merge: 'Merge PDFs', pages: 'Reorder or extract pages', images: 'Images to PDF',
-    task: 'PDF task', action: 'Page action', reorder: 'Reorder pages', extract: 'Extract pages',
-    pagesLabel: 'Page order or selection', pageHelp: 'Comma-separated pages and ranges, e.g. 3, 1-2, 5.',
-    pageCount: 'Pages', select: 'Choose files', runMerge: 'Merge PDFs', runPages: 'Create PDF',
-    runImages: 'Convert images to PDF', ready: 'Your PDF is ready.', invalidOrder: 'Reorder must include every page exactly once.',
-    readError: 'Could not read the PDF. Check that the file is valid.',
-    error: 'Could not create the PDF. Check the selected files and page list.',
-    remove: 'Remove', download: 'Download', empty: 'Choose files to get started.', moveUp: 'Move up', moveDown: 'Move down',
-  },
-  pl: {
-    merge: 'Połącz PDF-y', pages: 'Zmień kolejność lub wyodrębnij strony', images: 'Obrazy na PDF',
-    task: 'Zadanie PDF', action: 'Operacja na stronach', reorder: 'Zmień kolejność', extract: 'Wyodrębnij strony',
-    pagesLabel: 'Kolejność lub wybór stron', pageHelp: 'Numery i zakresy oddziel przecinkami, np. 3, 1-2, 5.',
-    pageCount: 'Strony', select: 'Wybierz pliki', runMerge: 'Połącz PDF-y', runPages: 'Utwórz PDF',
-    runImages: 'Konwertuj obrazy na PDF', ready: 'Gotowy PDF jest dostępny do pobrania.', invalidOrder: 'Nowa kolejność musi zawierać każdą stronę dokładnie raz.',
-    readError: 'Nie udało się odczytać PDF-a. Sprawdź, czy plik jest prawidłowy.',
-    error: 'Nie udało się utworzyć PDF-a. Sprawdź pliki i listę stron.',
-    remove: 'Usuń', download: 'Pobierz', empty: 'Wybierz pliki, aby rozpocząć.', moveUp: 'Przenieś wyżej', moveDown: 'Przenieś niżej',
-  },
-} as const;
 
 interface Result { name: string; size: number; url: string }
 
@@ -138,7 +116,6 @@ export default function PdfTools({ lang, strings }: { lang: Lang; strings: Recor
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <span class="field-label">{t.task}</span>
           <div class="converter-choice-list" role="group" aria-label={t.task}>
             {([
               ['merge', t.merge],
@@ -213,8 +190,8 @@ export default function PdfTools({ lang, strings }: { lang: Lang; strings: Recor
             </div>
           </>
         )}
-        {mode === 'merge' && <p class="muted">{lang === 'pl' ? 'PDF-y zostaną połączone w kolejności z listy plików.' : 'PDFs are merged in the order shown in the file list.'}</p>}
-        {mode === 'images' && <p class="muted">{lang === 'pl' ? 'Każdy obraz zostanie umieszczony na osobnej stronie.' : 'Each image will be placed on its own page.'}</p>}
+        {mode === 'merge' && <p class="muted">{t.mergeHelp}</p>}
+        {mode === 'images' && <p class="muted">{t.imagesHelp}</p>}
         <div class="actions">
           <button class="btn" type="button" disabled={files.length === 0 || running} onClick={() => void run()}>
             {running ? strings.working.replace('{done}', '1').replace('{total}', '1') : actionLabel}

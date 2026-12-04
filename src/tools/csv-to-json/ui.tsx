@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/csv-to-json';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
 import {
@@ -15,71 +16,6 @@ import {
 type Direction = 'csv-json' | 'json-csv';
 type InputView = 'table' | 'raw';
 type Separator = 'auto' | ',' | ';' | 'tab';
-
-const T = {
-  en: {
-    csvJson: 'CSV → JSON',
-    jsonCsv: 'JSON → CSV',
-    input: 'Input',
-    output: 'Output',
-    table: 'Table',
-    raw: 'Raw',
-    chooseFile: 'Choose file',
-    copy: 'Copy',
-    copied: 'Copied',
-    clear: 'Clear',
-    download: 'Download',
-    convert: 'Convert',
-    placeholderCsv: 'Paste CSV, TSV or a Markdown table here',
-    placeholderJson: 'Paste a JSON array of objects here',
-    separator: 'Separator',
-    auto: 'Auto-detect',
-    comma: 'Comma',
-    semicolon: 'Semicolon',
-    tab: 'Tab',
-    parseNumbers: 'Parse numbers',
-    parseJson: 'Parse JSON values in cells',
-    skipEmptyFields: 'Skip empty fields',
-    nullAsNull: 'Convert empty fields to null',
-    transpose: 'Transpose rows and columns',
-    minifyJson: 'Minify JSON',
-    readError: 'Could not read this file.',
-    convertError: 'Could not convert the input. Check the format and options.',
-    copyError: 'Could not copy. Check clipboard permissions.',
-    noRows: 'No table to preview.',
-  },
-  pl: {
-    csvJson: 'CSV → JSON',
-    jsonCsv: 'JSON → CSV',
-    input: 'Wejście',
-    output: 'Wynik',
-    table: 'Tabela',
-    raw: 'Surowy tekst',
-    chooseFile: 'Wybierz plik',
-    copy: 'Kopiuj',
-    copied: 'Skopiowano',
-    clear: 'Wyczyść',
-    download: 'Pobierz',
-    convert: 'Konwertuj',
-    placeholderCsv: 'Wklej tutaj CSV, TSV lub tabelę Markdown',
-    placeholderJson: 'Wklej tutaj tablicę obiektów JSON',
-    separator: 'Separator',
-    auto: 'Wykryj automatycznie',
-    comma: 'Przecinek',
-    semicolon: 'Średnik',
-    tab: 'Tabulator',
-    parseNumbers: 'Konwertuj liczby',
-    parseJson: 'Konwertuj wartości JSON w komórkach',
-    skipEmptyFields: 'Pomiń puste pola',
-    nullAsNull: 'Zamień puste pola na null',
-    transpose: 'Zamień wiersze z kolumnami',
-    minifyJson: 'Minifikuj JSON',
-    readError: 'Nie udało się odczytać tego pliku.',
-    convertError: 'Nie udało się przekonwertować danych. Sprawdź format i ustawienia.',
-    copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
-    noRows: 'Brak tabeli do podglądu.',
-  },
-} as const;
 
 function getDelimiter(separator: Separator, input: string): string {
   if (separator === 'tab') return '\t';
@@ -287,16 +223,16 @@ export default function CsvJsonTool({ lang, strings }: { lang: Lang; strings: Re
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
           <button class="btn" type="button" onClick={convert}>{t.convert}</button>
-          <button class="btn btn-quiet" type="button" onClick={() => { updateInput(''); setOutput(''); setFileName(''); setError(''); }}>{t.clear}</button>
         </div>
       </WorkflowStage>}
-      {(output || error === t.copyError) && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {(input.trim() || output || error === t.copyError) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label class="sr-only" for="csv-output">{t.output}</label>
           <textarea id="csv-output" spellcheck={false} readOnly value={output} />
         </div>
         {outputTable.headers.length > 0 && <TablePreview headers={outputTable.headers} rows={outputTable.rows} />}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => { updateInput(''); setOutput(''); setFileName(''); setError(''); }}>{t.clear}</button>
           <button class="btn btn-mark" type="button" disabled={!output} onClick={() => void copy()}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={download}>{t.download}</button>
         </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Lang, ToolInput } from '../../core/types';
+import { T } from '../../i18n/tools/document-data';
 import { ToolError } from '../../core/types';
 import { formatSize } from '../../core/format';
 import { convertDocument, jsonToCsv, type DataSource, type DocumentOperation } from './convert';
@@ -10,31 +11,8 @@ const DOCUMENT_INPUT: ToolInput = {
   accept: ['.csv', '.tsv', '.json', '.txt', '.md', '.markdown', '.html', '.htm'],
   multiple: false,
   maxSizeMB: 50,
-  label: { en: 'CSV, JSON, TXT, MD, HTML', pl: 'CSV, JSON, TXT, MD, HTML' },
+  label: { en: 'CSV, JSON, TXT, MD, HTML', pl: 'CSV, JSON, TXT, MD, HTML', es: 'CSV, JSON, TXT, MD, HTML', fr: 'CSV, JSON, TXT, MD, HTML' },
 };
-
-const T = {
-  en: {
-    operation: 'Operation', csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', jsonFormat: 'Format JSON',
-    toPdf: 'CSV/JSON → PDF', toEpub: 'TXT/Markdown/HTML → EPUB', source: 'Source format', csv: 'CSV',
-    json: 'JSON', txt: 'Plain text', md: 'Markdown', html: 'HTML', input: 'Input data',
-    placeholder: 'Paste or type your content here', file: 'Load a file', indent: 'Indent', minify: 'Minify JSON',
-    fileHint: 'CSV, JSON, TXT, Markdown, and HTML · processed locally',
-    convert: 'Convert', running: 'Converting…', download: 'Download', ready: 'Your file is ready.',
-    remove: 'Clear', invalid: 'Could not convert the input. Check its format and try again.',
-    privacy: 'Your content stays on this device.',
-  },
-  pl: {
-    operation: 'Operacja', csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', jsonFormat: 'Formatuj JSON',
-    toPdf: 'CSV/JSON → PDF', toEpub: 'TXT/Markdown/HTML → EPUB', source: 'Format źródłowy', csv: 'CSV',
-    json: 'JSON', txt: 'Zwykły tekst', md: 'Markdown', html: 'HTML', input: 'Dane wejściowe',
-    placeholder: 'Wklej lub wpisz tutaj treść', file: 'Wczytaj plik', indent: 'Wcięcie', minify: 'Minifikuj JSON',
-    fileHint: 'CSV, JSON, TXT, Markdown i HTML · przetwarzanie lokalne',
-    convert: 'Konwertuj', running: 'Konwersja…', download: 'Pobierz', ready: 'Gotowy plik jest dostępny.',
-    remove: 'Wyczyść', invalid: 'Nie udało się przekonwertować danych. Sprawdź format i spróbuj ponownie.',
-    privacy: 'Treść pozostaje na tym urządzeniu.',
-  },
-} as const;
 
 const operationSource: Record<DocumentOperation, DataSource> = {
   'csv-json': 'csv',
@@ -136,7 +114,6 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={t.input}>
         <div class="field">
-          <span class="field-label">{t.operation}</span>
           <div class="converter-choice-list" role="group" aria-label={t.operation}>
             {([
               ['csv-json', t.csvJson],
@@ -167,7 +144,7 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
           </div>
         )}
         <div class="field">
-          <label for="document-input">{t.input}</label>
+          <label class="sr-only" for="document-input">{t.input}</label>
           <textarea
             id="document-input"
             spellcheck={false}
@@ -203,24 +180,25 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
         <p class="muted">{t.privacy}</p>
         <div class="actions">
           <button type="button" class="btn" disabled={!input.trim() || running} onClick={() => void run()}>{running ? t.running : t.convert}</button>
+        </div>
+        {error && <p class="err" role="alert">{error}</p>}
+      </WorkflowStage>}
+      {(input.trim() || error || result) && <WorkflowStage step={3} title={strings.workflowOutput}>
+        {result && (
+          <div role="status">
+            <p><strong>{t.ready}</strong></p>
+            {result.preview !== undefined && <pre class="document-result-preview">{result.preview}</pre>}
+            <p class="muted">{result.name} ({formatSize(result.size)})</p>
+          </div>
+        )}
+        <div class="actions">
           <button type="button" class="btn btn-quiet" disabled={!input && !result} onClick={() => {
             setInput('');
             setError('');
             clearResult();
           }}>{t.remove}</button>
+          {result && <a class="btn" href={result.url} download={result.name}>{t.download}</a>}
         </div>
-        {error && <p class="err" role="alert">{error}</p>}
-      </WorkflowStage>}
-      {result && <WorkflowStage step={3} title={strings.workflowOutput}>
-        {result ? (
-          <div role="status">
-            <p><strong>{t.ready}</strong></p>
-            {result.preview !== undefined && <pre class="document-result-preview">{result.preview}</pre>}
-            <ul class="files">
-              <li><span>{result.name} <span class="muted">({formatSize(result.size)})</span></span><a class="btn" href={result.url} download={result.name}>{t.download}</a></li>
-            </ul>
-          </div>
-        ) : null}
       </WorkflowStage>}
     </WorkflowStages>
   );
