@@ -110,7 +110,7 @@ export default function PasswordGenerator({ lang, strings }: { lang: Lang; strin
           </div>
         </div>
         {error && <p class="err" role="alert">{error}</p>}
-        <div class="actions">
+        <div class="actions password-generate-actions">
           <button class="btn" type="button" onClick={generate}>{t.generate}</button>
         </div>
       </WorkflowStage>

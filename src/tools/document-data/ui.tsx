@@ -17,8 +17,8 @@ const T = {
   en: {
     operation: 'Operation', csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', jsonFormat: 'Format JSON',
     toPdf: 'CSV/JSON → PDF', toEpub: 'TXT/Markdown/HTML → EPUB', source: 'Source format', csv: 'CSV',
-    json: 'JSON', txt: 'Plain text', md: 'Markdown', html: 'HTML', input: 'Input data',
-    placeholder: 'Paste or type your content here', file: 'Load a file', indent: 'Indent', minify: 'Minify JSON',
+    json: 'JSON', txt: 'Plain text', md: 'Markdown', html: 'HTML', input: 'Enter or paste content',
+    placeholder: 'Paste or type your content here, or add a file below', file: 'Load a file', indent: 'Indent', minify: 'Minify JSON',
     fileHint: 'CSV, JSON, TXT, Markdown, and HTML · processed locally',
     convert: 'Convert', running: 'Converting…', download: 'Download', ready: 'Your file is ready.',
     remove: 'Clear', invalid: 'Could not convert the input. Check its format and try again.',
@@ -27,8 +27,8 @@ const T = {
   pl: {
     operation: 'Operacja', csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', jsonFormat: 'Formatuj JSON',
     toPdf: 'CSV/JSON → PDF', toEpub: 'TXT/Markdown/HTML → EPUB', source: 'Format źródłowy', csv: 'CSV',
-    json: 'JSON', txt: 'Zwykły tekst', md: 'Markdown', html: 'HTML', input: 'Dane wejściowe',
-    placeholder: 'Wklej lub wpisz tutaj treść', file: 'Wczytaj plik', indent: 'Wcięcie', minify: 'Minifikuj JSON',
+    json: 'JSON', txt: 'Zwykły tekst', md: 'Markdown', html: 'HTML', input: 'Wklej lub wpisz treść',
+    placeholder: 'Wklej lub wpisz treść albo dodaj plik poniżej', file: 'Wczytaj plik', indent: 'Wcięcie', minify: 'Minifikuj JSON',
     fileHint: 'CSV, JSON, TXT, Markdown i HTML · przetwarzanie lokalne',
     convert: 'Konwertuj', running: 'Konwersja…', download: 'Pobierz', ready: 'Gotowy plik jest dostępny.',
     remove: 'Wyczyść', invalid: 'Nie udało się przekonwertować danych. Sprawdź format i spróbuj ponownie.',
@@ -136,7 +136,6 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={t.input}>
         <div class="field">
-          <span class="field-label">{t.operation}</span>
           <div class="converter-choice-list" role="group" aria-label={t.operation}>
             {([
               ['csv-json', t.csvJson],
@@ -167,7 +166,7 @@ export default function DocumentData({ lang, strings }: { lang: Lang; strings: R
           </div>
         )}
         <div class="field">
-          <label for="document-input">{t.input}</label>
+          <label class="sr-only" for="document-input">{t.input}</label>
           <textarea
             id="document-input"
             spellcheck={false}

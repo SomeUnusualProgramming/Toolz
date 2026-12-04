@@ -7,6 +7,7 @@ import { downloadText } from '../../core/download';
 const T = {
   en: {
     input: 'Title or text',
+    placeholder: 'Paste or type text…',
     separator: 'Word separator',
     hyphen: 'Hyphen (-)',
     underscore: 'Underscore (_)',
@@ -18,6 +19,7 @@ const T = {
   },
   pl: {
     input: 'Tytuł lub tekst',
+    placeholder: 'Wklej lub wpisz tekst…',
     separator: 'Separator wyrazów',
     hyphen: 'Myślnik (-)',
     underscore: 'Podkreślenie (_)',
@@ -53,17 +55,22 @@ export default function SlugGenerator({ lang, strings }: { lang: Lang; strings: 
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="slug-input">{t.input}</label>
-          <textarea id="slug-input" value={text} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
+          <label class="sr-only" for="slug-input">{t.input}</label>
+          <textarea
+            id="slug-input"
+            value={text}
+            placeholder={t.placeholder}
+            onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)}
+          />
         </div>
         <div class="actions">
           <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      {text.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="field">
-          <span class="field-label" id="slug-separator-label">{t.separator}</span>
-          <div class="seg option-buttons" role="group" aria-labelledby="slug-separator-label">
+          <span class="sr-only" id="slug-separator-label">{t.separator}</span>
+          <div class="seg option-buttons slug-separator-options" role="group" aria-labelledby="slug-separator-label">
             {([
               ['-', t.hyphen],
               ['_', t.underscore],
@@ -72,7 +79,7 @@ export default function SlugGenerator({ lang, strings }: { lang: Lang; strings: 
             ))}
           </div>
         </div>
-      </WorkflowStage>}
+      </WorkflowStage>
       {slug.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="slug-output">{t.result}</label>

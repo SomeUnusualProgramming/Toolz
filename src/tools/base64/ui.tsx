@@ -16,6 +16,7 @@ const T = {
     copy: 'Copy output',
     copied: 'Copied',
     clear: 'Clear',
+    placeholder: 'Paste or type text…',
     file: 'Encode a file',
     urlSafe: 'URL-safe alphabet (- and _)',
     noPadding: 'Omit trailing padding (=)',
@@ -30,6 +31,7 @@ const T = {
     copy: 'Kopiuj wynik',
     copied: 'Skopiowano',
     clear: 'Wyczyść',
+    placeholder: 'Wklej lub wpisz tekst…',
     file: 'Zakoduj plik',
     urlSafe: 'Wariant bezpieczny dla URL (- i _)',
     noPadding: 'Pomiń końcowe znaki paddingu (=)',
@@ -111,11 +113,12 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="b64-in">{t.input}</label>
+          <label class="sr-only" for="b64-in">{t.input}</label>
           <textarea
             id="b64-in"
             spellcheck={false}
             value={input}
+            placeholder={t.placeholder}
             onInput={(e) => {
               setInput((e.currentTarget as HTMLTextAreaElement).value);
               setRawFileBase64(null);
@@ -136,7 +139,7 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
           />
         </div>
       </WorkflowStage>
-      {(input.length > 0 || rawFileBase64 !== null) && <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <fieldset class="password-options base64-options">
           <label><input type="checkbox" checked={urlSafe} onChange={(e) => toggleUrlSafe((e.currentTarget as HTMLInputElement).checked)} /> {t.urlSafe}</label>
           <label><input type="checkbox" checked={noPadding} onChange={(e) => toggleNoPadding((e.currentTarget as HTMLInputElement).checked)} /> {t.noPadding}</label>
@@ -146,7 +149,7 @@ export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Rec
           <button class="btn btn-quiet" type="button" onClick={decode}>{t.decode}</button>
           <button class="btn btn-quiet" type="button" onClick={() => { setInput(''); setRawFileBase64(null); setOutput(''); setError(null); setCopied(false); }}>{t.clear}</button>
         </div>
-      </WorkflowStage>}
+      </WorkflowStage>
       {(output || error) && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="b64-out">{t.output}</label>

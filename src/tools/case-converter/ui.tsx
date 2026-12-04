@@ -7,6 +7,7 @@ import { downloadText } from '../../core/download';
 const T = {
   en: {
     input: 'Text',
+    placeholder: 'Paste or type text…',
     transform: 'Case style',
     lower: 'lower case',
     upper: 'UPPER CASE',
@@ -22,6 +23,7 @@ const T = {
   },
   pl: {
     input: 'Tekst',
+    placeholder: 'Wklej lub wpisz tekst…',
     transform: 'Sposób zapisu',
     lower: 'małe litery',
     upper: 'WIELKIE LITERY',
@@ -60,14 +62,14 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="case-in">{t.input}</label>
-          <textarea id="case-in" value={text} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
+          <label class="sr-only" for="case-in">{t.input}</label>
+          <textarea id="case-in" value={text} placeholder={t.placeholder} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
         <div class="actions">
           <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      {text.length > 0 && <WorkflowStage step={2} title={strings.workflowConfiguration}>
+      <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="seg case-mode-options" role="group" aria-label={t.transform}>
           {([
             ['lower', t.lower],
@@ -80,7 +82,7 @@ export default function CaseConverter({ lang, strings }: { lang: Lang; strings: 
             <button type="button" key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>
           ))}
         </div>
-      </WorkflowStage>}
+      </WorkflowStage>
       {output.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="case-out">{t.result}</label>

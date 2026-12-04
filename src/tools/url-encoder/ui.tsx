@@ -65,7 +65,7 @@ export default function UrlEncoder({ lang, strings }: { lang: Lang; strings: Rec
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="url-in">{t.input}</label>
+          <label class="sr-only" for="url-in">{t.input}</label>
           <textarea id="url-in" spellcheck={false} value={input} placeholder={t.placeholder} onInput={(e) => setInput((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
         <div class="actions">

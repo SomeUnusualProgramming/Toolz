@@ -29,14 +29,9 @@ const T = {
     detected: 'Detected',
     manuallyChosen: 'Input format',
     unknownFormat: 'Format not recognized. Choose an input type below to continue.',
-    pickInput: 'Choose the input format',
     input: 'Input format',
     output: 'Output format',
-    stepInput: '01 / SOURCE',
-    stepOutput: '02 / RESULT',
-    chooseInput: 'Select the format of your file',
     inputLocked: 'Detected input format is locked until you remove the file.',
-    chooseOutput: 'Choose an available output',
     noFormats: 'No local formats available',
     unavailable: 'No local formats available',
     browserLimit: 'This browser cannot perform the selected conversion. Try a current browser with audio/video recording support.',
@@ -86,14 +81,9 @@ const T = {
     detected: 'Wykryto',
     manuallyChosen: 'Format wejściowy',
     unknownFormat: 'Nie rozpoznano formatu. Wybierz typ wejściowy poniżej.',
-    pickInput: 'Wybierz format wejściowy',
     input: 'Format wejściowy',
     output: 'Format wyjściowy',
-    stepInput: '01 / ŹRÓDŁO',
-    stepOutput: '02 / WYNIK',
-    chooseInput: 'Wybierz format pliku',
     inputLocked: 'Wykryty format wejściowy jest zablokowany do czasu usunięcia pliku.',
-    chooseOutput: 'Wybierz dostępny format',
     noFormats: 'Brak lokalnie obsługiwanych formatów',
     unavailable: 'Brak lokalnie obsługiwanych formatów',
     browserLimit: 'Ta przeglądarka nie obsługuje wybranej konwersji. Użyj aktualnej przeglądarki z obsługą nagrywania audio/wideo.',
@@ -330,10 +320,9 @@ export default function FileConverter({ lang, strings }: Props) {
       <div class="converter-matrix">
         <section class="converter-panel" aria-labelledby="converter-input-title">
           <header class="converter-panel-head">
-            <span>{t.stepInput}</span>
             <h2 id="converter-input-title">{t.input}</h2>
           </header>
-          <p class="converter-panel-hint">{file && detectFormat(file) ? t.inputLocked : t.chooseInput}</p>
+          {file && detectFormat(file) && <p class="converter-panel-hint">{t.inputLocked}</p>}
           <div class="converter-groups" role="group" aria-label={t.sourceLabel}>
             {FORMAT_CATEGORIES.map((category) => categoriesFor(category, 'input'))}
           </div>
@@ -343,10 +332,8 @@ export default function FileConverter({ lang, strings }: Props) {
 
         <section class="converter-panel converter-output-panel" aria-labelledby="converter-output-title">
           <header class="converter-panel-head">
-            <span>{t.stepOutput}</span>
             <h2 id="converter-output-title">{t.output}</h2>
           </header>
-          <p class="converter-panel-hint">{inputFormat ? t.chooseOutput : t.pickInput}</p>
           {inputFormat && supportedOutputs(inputFormat).length === 0
             && <p class="converter-browser-limit">{t.noConversionForInput}</p>}
           {inputFormat && supportedOutputs(inputFormat).length > 0

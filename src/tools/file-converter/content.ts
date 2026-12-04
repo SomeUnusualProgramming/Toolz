@@ -2,10 +2,10 @@ import type { Localized, ToolContent } from '../../core/types';
 
 export default {
   en: {
-    title: 'All-in-one local file converter and archive tools',
-    description: 'Convert documents, images, archives, audio and video locally. Unpack ZIP/TAR archives or create new archives from files.',
-    h1: 'All-in-one file converter',
-    intro: 'Convert documents, images, archives, audio and video in one place. You can also unpack ZIP/TAR files or create a new archive from files.',
+    title: 'File converter and archive manager',
+    description: 'Convert common document, image, audio, video and ebook formats in your browser. Unpack or create ZIP/TAR archives locally.',
+    h1: 'File converter & archive manager',
+    intro: 'Convert supported document, image, audio, video and ebook formats right in your browser. You can also unpack ZIP/TAR files or create an archive from selected files.',
     steps: [
       'Choose whether to convert formats or manage an archive, then add your files.',
       'Choose an input format manually if needed, then select an enabled output format.',
@@ -25,10 +25,10 @@ export default {
     ],
   },
   pl: {
-    title: 'Konwerter plików All in 1 i narzędzia archiwów',
-    description: 'Konwertuj dokumenty, obrazy, archiwa, audio i wideo lokalnie. Rozpakowuj ZIP/TAR lub twórz archiwa z plików.',
-    h1: 'Konwerter plików All in 1',
-    intro: 'Konwertuj dokumenty, obrazy, archiwa, audio i wideo w jednym miejscu. Możesz też rozpakować ZIP/TAR lub utworzyć archiwum z plików.',
+    title: 'Konwerter plików i archiwów',
+    description: 'Konwertuj popularne formaty dokumentów, obrazów, audio, wideo i e-booków w przeglądarce. Rozpakowuj i twórz archiwa ZIP/TAR.',
+    h1: 'Konwerter plików i archiwów',
+    intro: 'Konwertuj obsługiwane formaty dokumentów, obrazów, audio, wideo i e-booków bezpośrednio w przeglądarce. Możesz też rozpakowywać ZIP/TAR lub tworzyć archiwa z wybranych plików.',
     steps: [
       'Wybierz konwersję formatów albo obsługę archiwum, a następnie dodaj pliki.',
       'W razie potrzeby wybierz ręcznie format wejściowy, a następnie jeden z dostępnych formatów wyjściowych.',

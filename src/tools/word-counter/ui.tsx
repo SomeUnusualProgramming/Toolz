@@ -42,7 +42,7 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <label for="wc-input">{t.input}</label>
+          <label class="sr-only" for="wc-input">{t.input}</label>
           <textarea
             id="wc-input"
             value={text}
@@ -54,7 +54,7 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
           <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
         </div>
       </WorkflowStage>
-      {text.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
+      <WorkflowStage step={3} title={strings.workflowOutput}>
         <dl class="out">
           <dt>{t.words}</dt>
           <dd>{number.format(stats.words)}</dd>
@@ -71,7 +71,7 @@ export default function WordCounter({ lang, strings }: { lang: Lang; strings: Re
           <dt>{t.reading}</dt>
           <dd>{t.minutes.replace('{n}', number.format(stats.readingMinutes))}</dd>
         </dl>
-      </WorkflowStage>}
+      </WorkflowStage>
     </WorkflowStages>
   );
 }

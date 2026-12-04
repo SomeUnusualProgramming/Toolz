@@ -138,7 +138,6 @@ export default function PdfTools({ lang, strings }: { lang: Lang; strings: Recor
     <WorkflowStages count={3}>
       <WorkflowStage step={1} title={strings.workflowInput}>
         <div class="field">
-          <span class="field-label">{t.task}</span>
           <div class="converter-choice-list" role="group" aria-label={t.task}>
             {([
               ['merge', t.merge],
