@@ -304,6 +304,7 @@ a { color: inherit; }
   width: 100%;
   height: 2.15rem;
   padding: 0 2.25rem 0 0.65rem;
+  font-size: 0.82rem;
   color: var(--text);
   background: var(--raised);
   border: 1px solid var(--border);
@@ -349,7 +350,7 @@ a { color: inherit; }
 .favorite-toggle.is-favorite svg { fill: currentColor; }
 .catalog-list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .catalog-list ul, .category-tool-links { margin: 0; padding: 0.35rem 0.75rem 0.75rem; list-style: none; }
-.catalog-list ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.28rem; }
+.catalog-list ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
 .catalog-list li { min-width: 0; margin: 0; }
 .catalog-row {
   display: grid;
@@ -361,14 +362,15 @@ a { color: inherit; }
   padding: 0.22rem 0.35rem;
   color: var(--text);
   text-decoration: none;
-  background: rgb(28 34 40 / 45%);
-  border: 1px solid var(--border);
+  background: rgb(28 34 40 / 65%);
+  border: 0;
   border-radius: 0.38rem;
-  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+  transition: background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
-.catalog-row:hover { background: var(--raised); border-color: #52616d; }
+.catalog-row:hover { background: var(--raised); }
 .catalog-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.catalog-row.is-active { background: #19312e; border-color: var(--accent); }
+.catalog-row.is-active { background: #19312e; box-shadow: inset 3px 0 0 var(--accent); }
+.catalog-row.is-active:hover { background: #21403b; }
 .catalog-row.is-active .catalog-row-name { color: var(--accent); }
 .catalog-row-icon {
   display: grid;

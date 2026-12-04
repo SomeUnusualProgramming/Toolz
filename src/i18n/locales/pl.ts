@@ -8,7 +8,7 @@ const pl: UIStrings = {
   homeDescription:
     'Przydatny zestaw narzędzi do obrazów, dokumentów, tekstu, kodu i codziennych obliczeń. Znajdź potrzebną funkcję przez wyszukiwarkę lub kategorię.',
   searchLabel: 'Szukaj narzędzi',
-  searchPlaceholder: 'Szukaj, np. „konwertuj obraz”, „json” lub „marża”',
+  searchPlaceholder: 'Szukaj narzędzi…',
   noResults: 'Żadne narzędzie nie pasuje do „{q}”. Spróbuj mniej lub innych słów.',
   home: 'Strona główna',
   howTo: 'Jak z tego korzystać',

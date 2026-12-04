@@ -74,9 +74,6 @@ export default function TextLineTools({ lang, strings }: { lang: Lang; strings: 
           <label class="sr-only" for="lines-input">{t.input}</label>
           <textarea id="lines-input" value={text} placeholder={t.placeholder} onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)} />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
-        </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <fieldset class="line-options">
@@ -96,6 +93,7 @@ export default function TextLineTools({ lang, strings }: { lang: Lang; strings: 
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
           <button class="btn" type="button" disabled={!output} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!output} onClick={() => downloadText(output, 'processed-lines.txt')}>{strings.download}</button>
         </div>

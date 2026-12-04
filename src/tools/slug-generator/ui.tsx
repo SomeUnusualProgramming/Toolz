@@ -63,9 +63,6 @@ export default function SlugGenerator({ lang, strings }: { lang: Lang; strings: 
             onInput={(e) => setText((e.currentTarget as HTMLTextAreaElement).value)}
           />
         </div>
-        <div class="actions">
-          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
-        </div>
       </WorkflowStage>
       <WorkflowStage step={2} title={strings.workflowConfiguration}>
         <div class="field">
@@ -80,13 +77,14 @@ export default function SlugGenerator({ lang, strings }: { lang: Lang; strings: 
           </div>
         </div>
       </WorkflowStage>
-      {slug.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
+      {text.length > 0 && <WorkflowStage step={3} title={strings.workflowOutput}>
         <div class="field">
           <label for="slug-output">{t.result}</label>
           <textarea id="slug-output" spellcheck={false} readOnly value={slug} />
         </div>
         {error && <p class="err" role="alert">{error}</p>}
         <div class="actions">
+          <button class="btn btn-quiet" type="button" onClick={() => setText('')}>{t.clear}</button>
           <button class="btn" type="button" disabled={!slug} onClick={copy}>{copied ? t.copied : t.copy}</button>
           <button class="btn btn-quiet" type="button" disabled={!slug} onClick={() => downloadText(slug, 'slugs.txt')}>{strings.download}</button>
         </div>
