@@ -1,74 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/margin-calculator';
 import { calculate, parseNum, withVat, type Mode } from './calc';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
-
-const T = {
-  en: {
-    mode: 'What do you know?',
-    price: 'Cost and selling price',
-    margin: 'Cost and target margin',
-    markup: 'Cost and target markup',
-    cost: 'Cost (net)',
-    valPrice: 'Selling price (net)',
-    valMargin: 'Target margin (%)',
-    valMarkup: 'Target markup (%)',
-    vat: 'VAT rate (%), optional',
-    priceOut: 'Selling price (net)',
-    gross: 'Selling price with VAT',
-    profit: 'Profit',
-    marginOut: 'Margin',
-    markupOut: 'Markup',
-    empty: 'Enter a cost and a value to see the result.',
-    invalid: 'Check the numbers: cost cannot be negative, the price must be above zero and the margin below 100%.',
-    invalidNumber: 'Enter a valid decimal number.',
-    invalidCost: 'Cost cannot be negative.',
-    invalidValue: 'Check the value for this calculation.',
-    invalidVat: 'VAT must be zero or greater.',
-  },
-  pl: {
-    mode: 'Co już wiesz?',
-    price: 'Koszt i cenę sprzedaży',
-    margin: 'Koszt i docelową marżę',
-    markup: 'Koszt i docelowy narzut',
-    cost: 'Koszt (netto)',
-    valPrice: 'Cena sprzedaży (netto)',
-    valMargin: 'Docelowa marża (%)',
-    valMarkup: 'Docelowy narzut (%)',
-    vat: 'Stawka VAT (%), opcjonalnie',
-    priceOut: 'Cena sprzedaży (netto)',
-    gross: 'Cena sprzedaży z VAT',
-    profit: 'Zysk',
-    marginOut: 'Marża',
-    markupOut: 'Narzut',
-    empty: 'Wpisz koszt i wartość, aby zobaczyć wynik.',
-    invalid: 'Sprawdź liczby: koszt nie może być ujemny, cena musi być większa od zera, a marża mniejsza niż 100%.',
-    invalidNumber: 'Wpisz poprawną liczbę dziesiętną.',
-    invalidCost: 'Koszt nie może być ujemny.',
-    invalidValue: 'Sprawdź wartość dla tego obliczenia.',
-    invalidVat: 'VAT musi być równy zero lub większy.',
-  },
-  es: {
-    mode: '¿Qué dato conoces?', price: 'Coste y precio de venta', margin: 'Coste y margen objetivo', markup: 'Coste y recargo objetivo',
-    cost: 'Coste (neto)', valPrice: 'Precio de venta (neto)', valMargin: 'Margen objetivo (%)', valMarkup: 'Recargo objetivo (%)',
-    vat: 'Tipo de IVA (%), opcional', priceOut: 'Precio de venta (neto)', gross: 'Precio de venta con IVA',
-    profit: 'Beneficio', marginOut: 'Margen', markupOut: 'Recargo',
-    empty: 'Introduce un coste y un valor para ver el resultado.',
-    invalid: 'Revisa los números: el coste no puede ser negativo, el precio debe ser mayor que cero y el margen inferior al 100 %.',
-    invalidNumber: 'Introduce un número decimal válido.', invalidCost: 'El coste no puede ser negativo.',
-    invalidValue: 'Revisa el valor de este cálculo.', invalidVat: 'El IVA debe ser cero o superior.',
-  },
-  fr: {
-    mode: 'Quelle donnée connaissez-vous ?', price: 'Coût et prix de vente', margin: 'Coût et taux de marque cible', markup: 'Coût et taux de marge cible',
-    cost: 'Coût (HT)', valPrice: 'Prix de vente (HT)', valMargin: 'Taux de marque cible (%)', valMarkup: 'Taux de marge cible (%)',
-    vat: 'Taux de TVA (%), facultatif', priceOut: 'Prix de vente (HT)', gross: 'Prix de vente TTC',
-    profit: 'Bénéfice', marginOut: 'Taux de marque', markupOut: 'Taux de marge',
-    empty: 'Saisissez un coût et une valeur pour afficher le résultat.',
-    invalid: 'Vérifiez les nombres : le coût ne peut pas être négatif, le prix doit être supérieur à zéro et le taux inférieur à 100 %.',
-    invalidNumber: 'Saisissez un nombre décimal valide.', invalidCost: 'Le coût ne peut pas être négatif.',
-    invalidValue: 'Vérifiez la valeur de ce calcul.', invalidVat: 'La TVA doit être supérieure ou égale à zéro.',
-  },
-} as const;
 
 export default function MarginCalculator({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];

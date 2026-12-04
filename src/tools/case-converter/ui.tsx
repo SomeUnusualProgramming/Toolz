@@ -1,57 +1,9 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/case-converter';
 import { convert, type Mode } from './convert';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
-
-const T = {
-  en: {
-    input: 'Text',
-    placeholder: 'Paste or type text…',
-    transform: 'Case style',
-    lower: 'lower case',
-    upper: 'UPPER CASE',
-    title: 'Title Case',
-    sentence: 'Sentence case',
-    alternating: 'aLtErNaTiNg',
-    inverse: 'Invert case',
-    result: 'Result',
-    copy: 'Copy',
-    copied: 'Copied',
-    clear: 'Clear',
-    copyError: 'Could not copy. Check clipboard permissions.',
-  },
-  pl: {
-    input: 'Tekst',
-    placeholder: 'Wklej lub wpisz tekst…',
-    transform: 'Sposób zapisu',
-    lower: 'małe litery',
-    upper: 'WIELKIE LITERY',
-    title: 'Każde Słowo',
-    sentence: 'Zdanie',
-    alternating: 'nApRzEmIeNnE',
-    inverse: 'Odwrócone',
-    result: 'Wynik',
-    copy: 'Kopiuj',
-    copied: 'Skopiowano',
-    clear: 'Wyczyść',
-    copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
-  },
-  es: {
-    input: 'Texto', placeholder: 'Pega o escribe texto…', transform: 'Estilo de mayúsculas',
-    lower: 'minúsculas', upper: 'MAYÚSCULAS', title: 'Estilo título', sentence: 'Estilo oración',
-    alternating: 'aLtErNaNdO', inverse: 'Invertir mayúsculas', result: 'Resultado',
-    copy: 'Copiar', copied: 'Copiado', clear: 'Borrar',
-    copyError: 'No se pudo copiar. Comprueba los permisos del portapapeles.',
-  },
-  fr: {
-    input: 'Texte', placeholder: 'Collez ou saisissez du texte…', transform: 'Style de casse',
-    lower: 'minuscules', upper: 'MAJUSCULES', title: 'Casse de titre', sentence: 'Casse de phrase',
-    alternating: 'aLtErNaNcE', inverse: 'Inverser la casse', result: 'Résultat',
-    copy: 'Copier', copied: 'Copié', clear: 'Effacer',
-    copyError: 'Impossible de copier. Vérifiez les autorisations du presse-papiers.',
-  },
-} as const;
 
 export default function CaseConverter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];

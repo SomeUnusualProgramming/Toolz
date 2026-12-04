@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Lang, ToolInput } from '../../core/types';
+import { T } from '../../i18n/tools/image-cropper';
 import { ToolError } from '../../core/types';
 import { decode, encode, EXT, uniqueName } from '../../core/image-canvas';
 import { format, formatSize } from '../../core/format';
@@ -20,61 +21,6 @@ const ISSUE_KEY: Record<FileIssue['reason'], string> = {
   empty: 'err_empty',
   count: 'err_count',
 };
-
-const T = {
-  en: {
-    format: 'Output format',
-    same: 'Same as input',
-    png: 'PNG',
-    jpg: 'JPG',
-    webp: 'WebP',
-    crop: 'Crop image',
-    resize: 'Resize image',
-    maxWidth: 'Maximum width',
-    percent: 'Scale',
-    quality: 'Quality',
-    ready: 'Your images are ready.',
-    download: 'Download',
-    remove: 'Remove',
-    empty: 'Choose one or more images.',
-    resizeHandle: 'Resize crop area',
-    process: 'Process images',
-    cropHint: 'Drag the selection to position it. Drag the corner to resize it.',
-  },
-  pl: {
-    format: 'Format wyniku',
-    same: 'Jak wejściowy',
-    png: 'PNG',
-    jpg: 'JPG',
-    webp: 'WebP',
-    crop: 'Przytnij obraz',
-    resize: 'Zmień rozmiar',
-    maxWidth: 'Maksymalna szerokość',
-    percent: 'Skala',
-    quality: 'Jakość',
-    ready: 'Gotowe obrazy są dostępne do pobrania.',
-    download: 'Pobierz',
-    remove: 'Usuń',
-    empty: 'Wybierz jeden lub więcej obrazów.',
-    resizeHandle: 'Zmień rozmiar obszaru przycinania',
-    process: 'Przetwórz obrazy',
-    cropHint: 'Przeciągnij kadr, aby go ustawić. Zmień jego rozmiar za pomocą narożnika.',
-  },
-  es: {
-    format: 'Formato de salida', same: 'Igual que el original', png: 'PNG', jpg: 'JPG', webp: 'WebP',
-    crop: 'Recortar imagen', resize: 'Cambiar tamaño', maxWidth: 'Anchura máxima', percent: 'Escala', quality: 'Calidad',
-    ready: 'Tus imágenes están listas.', download: 'Descargar', remove: 'Eliminar', empty: 'Elige una o varias imágenes.',
-    resizeHandle: 'Cambiar tamaño del área de recorte', process: 'Procesar imágenes',
-    cropHint: 'Arrastra la selección para colocarla. Arrastra una esquina para cambiar su tamaño.',
-  },
-  fr: {
-    format: 'Format de sortie', same: 'Identique à l’original', png: 'PNG', jpg: 'JPG', webp: 'WebP',
-    crop: 'Recadrer l’image', resize: 'Redimensionner l’image', maxWidth: 'Largeur maximale', percent: 'Échelle', quality: 'Qualité',
-    ready: 'Vos images sont prêtes.', download: 'Télécharger', remove: 'Supprimer', empty: 'Choisissez une ou plusieurs images.',
-    resizeHandle: 'Redimensionner la zone de recadrage', process: 'Traiter les images',
-    cropHint: 'Faites glisser la sélection pour la positionner. Faites glisser un coin pour la redimensionner.',
-  },
-} as const;
 
 type Selection = { x: number; y: number; w: number; h: number };
 type DragMode = 'move' | 'resize';

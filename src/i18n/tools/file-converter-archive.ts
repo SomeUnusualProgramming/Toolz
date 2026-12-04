@@ -1,0 +1,48 @@
+import { defineMessages } from './define-messages';
+
+export const T = defineMessages({
+  en: {
+    action: 'Archive action', extract: 'Unpack archive', pack: 'Create archive', convertContents: 'Convert contents and repack',
+    archiveType: 'Output archive', zip: 'ZIP', tar: 'TAR', input: 'Archive files',
+    targetFormat: 'Convert entries to',
+    runExtract: 'Unpack files', runPack: 'Create archive', ready: 'Archive task complete.',
+    runConvert: 'Convert and repack',
+    choose: 'Choose a ZIP or TAR file to unpack.', files: 'Choose files to pack.',
+    remove: 'Remove', download: 'Download', error: 'Could not process this archive.',
+    unsafe: 'Unsafe archive paths are rejected.', limits: 'Up to 1000 entries and 64 MB total archive content.',
+    duplicate: 'Archive file names must be unique.',
+    unsupportedEntry: 'An archive entry cannot be converted to this format.',
+  },
+  pl: {
+    action: 'Operacja na archiwum', extract: 'Rozpakuj archiwum', pack: 'Utwórz archiwum', convertContents: 'Konwertuj zawartość i spakuj ponownie',
+    archiveType: 'Format archiwum', zip: 'ZIP', tar: 'TAR', input: 'Pliki archiwum',
+    targetFormat: 'Konwertuj pliki do',
+    runExtract: 'Rozpakuj pliki', runPack: 'Utwórz archiwum', ready: 'Operacja na archiwum zakończona.',
+    runConvert: 'Konwertuj i spakuj',
+    choose: 'Wybierz archiwum ZIP lub TAR do rozpakowania.', files: 'Wybierz pliki do spakowania.',
+    remove: 'Usuń', download: 'Pobierz', error: 'Nie udało się przetworzyć archiwum.',
+    unsafe: 'Niebezpieczne ścieżki w archiwum są odrzucane.', limits: 'Maksymalnie 1000 wpisów i 64 MB rozpakowanej zawartości.',
+    duplicate: 'Nazwy plików w archiwum muszą być unikalne.',
+    unsupportedEntry: 'Nie można przekonwertować jednego z plików archiwum do tego formatu.',
+  },
+  es: {
+    action: 'Acción de archivo', extract: 'Extraer archivo', pack: 'Crear archivo', convertContents: 'Convertir contenido y volver a comprimir',
+    archiveType: 'Archivo de salida', zip: 'ZIP', tar: 'TAR', input: 'Archivos del archivo comprimido',
+    targetFormat: 'Convertir entradas a', runExtract: 'Extraer archivos', runPack: 'Crear archivo', ready: 'Tarea de archivo completada.',
+    runConvert: 'Convertir y volver a comprimir', choose: 'Elige un archivo ZIP o TAR para extraer.', files: 'Elige los archivos que quieres comprimir.',
+    remove: 'Eliminar', download: 'Descargar', error: 'No se pudo procesar este archivo comprimido.',
+    unsafe: 'Se rechazan las rutas no seguras del archivo comprimido.', limits: 'Hasta 1.000 entradas y 64 MB de contenido total.',
+    duplicate: 'Los nombres de archivo del archivo comprimido deben ser únicos.',
+    unsupportedEntry: 'No se puede convertir una de las entradas a este formato.',
+  },
+  fr: {
+    action: 'Action sur l’archive', extract: 'Extraire une archive', pack: 'Créer une archive', convertContents: 'Convertir le contenu et recréer l’archive',
+    archiveType: 'Archive de sortie', zip: 'ZIP', tar: 'TAR', input: 'Fichiers de l’archive',
+    targetFormat: 'Convertir les entrées en', runExtract: 'Extraire les fichiers', runPack: 'Créer une archive', ready: 'Opération sur l’archive terminée.',
+    runConvert: 'Convertir et recréer l’archive', choose: 'Choisissez une archive ZIP ou TAR à extraire.', files: 'Choisissez les fichiers à archiver.',
+    remove: 'Supprimer', download: 'Télécharger', error: 'Impossible de traiter cette archive.',
+    unsafe: 'Les chemins non sécurisés dans les archives sont rejetés.', limits: 'Jusqu’à 1 000 entrées et 64 Mo de contenu total.',
+    duplicate: 'Les noms de fichiers dans l’archive doivent être uniques.',
+    unsupportedEntry: 'Une entrée de l’archive ne peut pas être convertie dans ce format.',
+  },
+} as const);

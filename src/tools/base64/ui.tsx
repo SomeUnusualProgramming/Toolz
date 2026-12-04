@@ -1,58 +1,12 @@
 import { useState } from 'preact/hooks';
 import type { Lang } from '../../core/types';
+import { T } from '../../i18n/tools/base64';
 import { format } from '../../core/format';
 import { applyEncodingOptions, base64ToText, bytesToBase64, textToBase64 } from './codec';
 import { WorkflowStage, WorkflowStages } from '../../components/WorkflowStages';
 import { downloadText } from '../../core/download';
 
 const MAX_FILE_MB = 25;
-
-const T = {
-  en: {
-    input: 'Input',
-    output: 'Output',
-    encode: 'Encode to Base64',
-    decode: 'Decode from Base64',
-    copy: 'Copy output',
-    copied: 'Copied',
-    clear: 'Clear',
-    placeholder: 'Paste or type text…',
-    file: 'Encode a file',
-    urlSafe: 'URL-safe alphabet (- and _)',
-    noPadding: 'Omit trailing padding (=)',
-    bad: 'Could not decode. Check that the input is valid Base64 text.',
-    fileError: 'Could not read the selected file.',
-  },
-  pl: {
-    input: 'Wejście',
-    output: 'Wyjście',
-    encode: 'Koduj do Base64',
-    decode: 'Dekoduj z Base64',
-    copy: 'Kopiuj wynik',
-    copied: 'Skopiowano',
-    clear: 'Wyczyść',
-    placeholder: 'Wklej lub wpisz tekst…',
-    file: 'Zakoduj plik',
-    urlSafe: 'Wariant bezpieczny dla URL (- i _)',
-    noPadding: 'Pomiń końcowe znaki paddingu (=)',
-    bad: 'Nie udało się zdekodować. Sprawdź, czy wejście jest poprawnym tekstem Base64.',
-    fileError: 'Nie udało się odczytać wybranego pliku.',
-  },
-  es: {
-    input: 'Entrada', output: 'Salida', encode: 'Codificar en Base64', decode: 'Decodificar Base64',
-    copy: 'Copiar resultado', copied: 'Copiado', clear: 'Borrar', placeholder: 'Pega o escribe texto…',
-    file: 'Codificar un archivo', urlSafe: 'Alfabeto seguro para URL (- y _)', noPadding: 'Omitir el relleno final (=)',
-    bad: 'No se pudo decodificar. Comprueba que la entrada sea texto Base64 válido.',
-    fileError: 'No se pudo leer el archivo seleccionado.',
-  },
-  fr: {
-    input: 'Entrée', output: 'Résultat', encode: 'Encoder en Base64', decode: 'Décoder du Base64',
-    copy: 'Copier le résultat', copied: 'Copié', clear: 'Effacer', placeholder: 'Collez ou saisissez du texte…',
-    file: 'Encoder un fichier', urlSafe: 'Alphabet compatible avec les URL (- et _)', noPadding: 'Supprimer le remplissage final (=)',
-    bad: 'Impossible de décoder. Vérifiez que l’entrée est du texte Base64 valide.',
-    fileError: 'Impossible de lire le fichier sélectionné.',
-  },
-} as const;
 
 export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
