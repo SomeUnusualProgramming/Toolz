@@ -33,4 +33,36 @@ export default {
       { q: 'Czy PDF jest wysyłany?', a: 'Nie. PDF jest otwierany i przetwarzany lokalnie w przeglądarce.' },
     ],
   },
+  es: {
+    title: 'Extraer páginas de un PDF',
+    description: 'Divide un PDF y extrae las páginas seleccionadas en tu navegador. Indica rangos de páginas sencillos y descarga el nuevo PDF localmente.',
+    h1: 'Dividir PDF',
+    intro: 'Extrae páginas individuales o rangos de un PDF sin enviar el archivo a un servidor.',
+    steps: [
+      'Elige el PDF que quieres dividir.',
+      'Introduce un rango de páginas, como 1-3 o 1, 4-6.',
+      'Extrae las páginas y descarga el nuevo PDF.',
+    ],
+    faq: [
+      { q: '¿Qué sintaxis de rango se admite?', a: 'Separa las selecciones con comas y usa guiones para los rangos, por ejemplo, 1-3, 5, 8-10.' },
+      { q: '¿En qué orden aparecerán las páginas?', a: 'Las páginas seleccionadas mantienen el orden indicado en el rango.' },
+      { q: '¿Se sube mi PDF?', a: 'No. El PDF se abre y procesa localmente en tu navegador.' },
+    ],
+  },
+  fr: {
+    title: 'Extraire des pages d’un PDF',
+    description: 'Fractionnez un PDF et extrayez les pages choisies dans votre navigateur. Saisissez des plages simples et téléchargez le nouveau PDF localement.',
+    h1: 'Fractionner un PDF',
+    intro: 'Extrayez des pages ou des plages d’un PDF sans envoyer le fichier à un serveur.',
+    steps: [
+      'Choisissez le PDF à fractionner.',
+      'Saisissez une plage de pages, par exemple 1-3 ou 1, 4-6.',
+      'Extrayez les pages et téléchargez le nouveau PDF.',
+    ],
+    faq: [
+      { q: 'Quelle syntaxe utiliser pour les plages ?', a: 'Séparez les sélections par des virgules et indiquez les plages avec un tiret, par exemple 1-3, 5, 8-10.' },
+      { q: 'Dans quel ordre les pages apparaîtront-elles ?', a: 'Les pages sélectionnées conservent l’ordre indiqué dans la plage.' },
+      { q: 'Mon PDF est-il envoyé ?', a: 'Non. Le PDF est ouvert et traité localement dans votre navigateur.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

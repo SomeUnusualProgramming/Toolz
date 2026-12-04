@@ -30,13 +30,23 @@ const T = {
     minutes: '{n} min',
     clear: 'Wyczyść',
   },
+  es: {
+    input: 'Tu texto', placeholder: 'Pega o escribe texto…', chars: 'Caracteres', charsNo: 'Caracteres (sin espacios)',
+    words: 'Palabras', sentences: 'Frases', paragraphs: 'Párrafos', lines: 'Líneas',
+    reading: 'Tiempo de lectura', minutes: '{n} min', clear: 'Borrar',
+  },
+  fr: {
+    input: 'Votre texte', placeholder: 'Collez ou saisissez du texte…', chars: 'Caractères', charsNo: 'Caractères (sans espaces)',
+    words: 'Mots', sentences: 'Phrases', paragraphs: 'Paragraphes', lines: 'Lignes',
+    reading: 'Temps de lecture', minutes: '{n} min', clear: 'Effacer',
+  },
 } as const;
 
 export default function WordCounter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
   const t = T[lang];
   const [text, setText] = useState('');
   const stats = countText(text);
-  const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US');
+  const number = new Intl.NumberFormat(strings.locale);
 
   return (
     <WorkflowStages count={3}>

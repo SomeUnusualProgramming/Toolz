@@ -26,6 +26,16 @@ const T = {
     result: 'Wynik',
     invalid: 'Wpisz poprawną liczbę i temperaturę nie niższą niż zero bezwzględne.',
   },
+  es: {
+    category: 'Tipo de unidad', value: 'Valor', decrease: 'Reducir el valor', increase: 'Aumentar el valor',
+    from: 'De', to: 'A', swap: 'Intercambiar unidades', result: 'Resultado',
+    invalid: 'Introduce un número válido y una temperatura igual o superior al cero absoluto.',
+  },
+  fr: {
+    category: 'Type d’unité', value: 'Valeur', decrease: 'Diminuer la valeur', increase: 'Augmenter la valeur',
+    from: 'De', to: 'À', swap: 'Inverser les unités', result: 'Résultat',
+    invalid: 'Saisissez un nombre valide et une température supérieure ou égale au zéro absolu.',
+  },
 } as const;
 
 export default function UnitConverter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {
@@ -40,7 +50,7 @@ export default function UnitConverter({ lang, strings }: { lang: Lang; strings: 
     return normalized === '' ? Number.NaN : Number(normalized);
   };
   const result = convertUnit(parseValue(value), category, from, to);
-  const number = new Intl.NumberFormat(lang === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 8 });
+  const number = new Intl.NumberFormat(strings.locale, { maximumFractionDigits: 8 });
 
   const changeCategory = (next: UnitCategory) => {
     setCategory(next);

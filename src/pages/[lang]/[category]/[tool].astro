@@ -98,7 +98,7 @@ const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
           publisherId={publisherId || 'ca-pub-preview'}
           slot={leaderboardSlot || 'preview'}
           format="leaderboard"
-          label={lang === 'pl' ? 'Reklama' : 'Advertisement'}
+          label={t.advertisement}
           preview={previewAds}
         />
       )}
@@ -109,7 +109,7 @@ const previewAds = import.meta.env.DEV && !showLeaderboard && !showRectangle;
           publisherId={publisherId}
           slot={rectangleSlot}
           format="rectangle"
-          label={lang === 'pl' ? 'Reklama' : 'Advertisement'}
+          label={t.advertisement}
         />
       )}
     </section>

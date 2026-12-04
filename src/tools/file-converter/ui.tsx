@@ -70,6 +70,7 @@ const T = {
     targetLabel: 'Output format options',
     conversionMode: 'Convert formats',
     archiveMode: 'Unpack or create archive',
+    toolMode: 'Tool mode',
   },
   pl: {
     dropTitle: 'Upuść plik, aby rozpocząć',
@@ -122,6 +123,63 @@ const T = {
     targetLabel: 'Dostępne formaty wyjściowe',
     conversionMode: 'Konwertuj formaty',
     archiveMode: 'Rozpakuj lub spakuj archiwum',
+    toolMode: 'Tryb narzędzia',
+  },
+  es: {
+    dropTitle: 'Suelta un archivo para empezar', dropOr: 'o', browse: 'buscar archivos',
+    dropHint: 'Un archivo cada vez · procesamiento local', fileLimits: 'Los límites dependen del formato · vídeo hasta 3 min',
+    selectedFile: 'Archivo seleccionado', detected: 'Detectado', manuallyChosen: 'Formato de entrada',
+    unknownFormat: 'Formato no reconocido. Elige un tipo de entrada abajo para continuar.',
+    input: 'Formato de entrada', output: 'Formato de salida', inputLocked: 'El formato detectado permanece bloqueado hasta que elimines el archivo.',
+    noFormats: 'No hay formatos locales disponibles', unavailable: 'No hay formatos locales disponibles',
+    browserLimit: 'Este navegador no puede realizar la conversión seleccionada. Prueba un navegador actualizado compatible con la grabación de audio y vídeo.',
+    tooLarge: 'El archivo supera el límite local de tamaño para este formato.',
+    noConversionForInput: 'No hay más conversiones locales disponibles para este formato de entrada.',
+    sizeError: 'El archivo, el contenido del archivo comprimido o el resultado supera el límite de tamaño seguro.',
+    durationError: 'El audio o vídeo dura más de lo que admite esta conversión local.',
+    archivePathError: 'Se rechazó el archivo comprimido porque contiene una ruta no segura.',
+    archiveFormatError: 'El archivo comprimido utiliza un tipo o una estructura de entrada no compatibles.',
+    cadSubsetError: 'Este dibujo contiene geometría fuera del subconjunto 2D DXF/SVG compatible.',
+    ebookError: 'Este EPUB hace referencia a contenido de libro externo o no compatible.',
+    categories: { archives: 'Archivos comprimidos', audio: 'Audio', cad: 'CAD', documents: 'Documentos', ebooks: 'Libros electrónicos', images: 'Imágenes', video: 'Vídeo' },
+    convert: 'Convertir archivo', converting: 'Convirtiendo localmente…', needFile: 'Elige primero un archivo.',
+    needFormats: 'Elige un formato de entrada y salida válidos.',
+    error: 'No se pudo convertir el archivo. Comprueba que su contenido coincida con el formato seleccionado.',
+    decodeError: 'No se pudo leer el archivo. Comprueba que sea válido y coincida con el formato de entrada.',
+    encodeError: 'No se pudo crear el resultado. Comprueba la compatibilidad del navegador y elimina los caracteres no compatibles de los PDF de texto.',
+    unsupportedError: 'Esta conversión no está disponible.', download: 'Descargar archivo convertido', reset: 'Eliminar archivo',
+    ready: 'Listo para convertir', done: 'Conversión completada', privacy: 'El archivo permanece en este dispositivo',
+    chooseFile: 'Elegir archivo', sourceLabel: 'Opciones de formato de entrada', targetLabel: 'Opciones de formato de salida',
+    conversionMode: 'Convertir formatos', archiveMode: 'Extraer o crear archivo comprimido',
+    toolMode: 'Modo de la herramienta',
+  },
+  fr: {
+    dropTitle: 'Déposez un fichier pour commencer', dropOr: 'ou', browse: 'parcourir les fichiers',
+    dropHint: 'Un fichier à la fois · traitement local', fileLimits: 'Limites selon le format · vidéo jusqu’à 3 min',
+    selectedFile: 'Fichier sélectionné', detected: 'Détecté', manuallyChosen: 'Format source',
+    unknownFormat: 'Format non reconnu. Choisissez un type source ci-dessous pour continuer.',
+    input: 'Format source', output: 'Format de sortie', inputLocked: 'Le format détecté reste verrouillé jusqu’à la suppression du fichier.',
+    noFormats: 'Aucun format local disponible', unavailable: 'Aucun format local disponible',
+    browserLimit: 'Ce navigateur ne peut pas effectuer la conversion choisie. Essayez un navigateur récent compatible avec l’enregistrement audio/vidéo.',
+    tooLarge: 'Ce fichier dépasse la limite de taille locale pour son format.',
+    noConversionForInput: 'Aucune autre conversion locale n’est disponible pour ce format source.',
+    sizeError: 'Le fichier, le contenu de l’archive ou le résultat dépasse la limite de taille autorisée.',
+    durationError: 'La durée de l’audio ou de la vidéo dépasse celle prise en charge par cette conversion locale.',
+    archivePathError: 'Cette archive a été rejetée, car elle contient un chemin non sécurisé.',
+    archiveFormatError: 'Cette archive utilise un type ou une structure d’entrée non pris en charge.',
+    cadSubsetError: 'Ce dessin contient une géométrie hors du sous-ensemble 2D DXF/SVG pris en charge.',
+    ebookError: 'Cet EPUB fait référence à un contenu externe ou non pris en charge.',
+    categories: { archives: 'Archives', audio: 'Audio', cad: 'CAO', documents: 'Documents', ebooks: 'Livres numériques', images: 'Images', video: 'Vidéo' },
+    convert: 'Convertir le fichier', converting: 'Conversion locale…', needFile: 'Choisissez d’abord un fichier.',
+    needFormats: 'Choisissez des formats source et de sortie valides.',
+    error: 'Impossible de convertir ce fichier. Vérifiez que son contenu correspond au format choisi.',
+    decodeError: 'Impossible de lire ce fichier. Vérifiez qu’il est valide et correspond au format source.',
+    encodeError: 'Impossible de créer le résultat. Vérifiez la compatibilité du navigateur et retirez les caractères non pris en charge des PDF texte.',
+    unsupportedError: 'Cette conversion n’est pas disponible.', download: 'Télécharger le fichier converti', reset: 'Supprimer le fichier',
+    ready: 'Prêt à convertir', done: 'Conversion terminée', privacy: 'Votre fichier reste sur cet appareil',
+    chooseFile: 'Choisir un fichier', sourceLabel: 'Options de format source', targetLabel: 'Options de format de sortie',
+    conversionMode: 'Convertir les formats', archiveMode: 'Extraire ou créer une archive',
+    toolMode: 'Mode de l’outil',
   },
 } as const;
 
@@ -263,7 +321,7 @@ export default function FileConverter({ lang, strings }: Props) {
 
   return (
     <div class="file-converter-shell">
-      <div class="file-converter-modes" role="group" aria-label={lang === 'pl' ? 'Tryb narzędzia' : 'Tool mode'}>
+      <div class="file-converter-modes" role="group" aria-label={t.toolMode}>
         <button type="button" class={task === 'convert' ? 'is-selected' : ''} aria-pressed={task === 'convert'} onClick={() => setTask('convert')}>
           {t.conversionMode}
         </button>
@@ -301,7 +359,7 @@ export default function FileConverter({ lang, strings }: Props) {
         <span class="converter-drop-icon" aria-hidden="true">↥</span>
         <strong>{file ? file.name : t.dropTitle}</strong>
         <span>{t.dropOr} <button type="button" class="converter-browse" onClick={() => fileInput.current?.click()}>{t.browse}</button></span>
-        <small>{file ? `${t.selectedFile} · ${file.size.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en-US')} B` : `${t.dropHint} · ${t.fileLimits}`}</small>
+        <small>{file ? `${t.selectedFile} · ${file.size.toLocaleString(lang)} B` : `${t.dropHint} · ${t.fileLimits}`}</small>
         {file && (
           <button type="button" class="converter-remove" onClick={reset} disabled={busy}>
             {t.reset}

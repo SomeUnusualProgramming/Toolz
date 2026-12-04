@@ -39,4 +39,40 @@ export default {
       { q: 'Co to Base64 URL-safe?', a: 'Zamienia + i / na - i _, dzięki czemu znaki nie kolidują z adresami URL.' },
     ],
   },
+  es: {
+    title: 'Codificar y decodificar Base64 en línea',
+    description: 'Codifica texto UTF-8 en Base64 o vuelve a convertir Base64 en texto desde el navegador. Útil para URL de datos y depuración. No se sube nada.',
+    h1: 'Codificar y decodificar Base64',
+    intro: 'Convierte texto UTF-8 o archivos a Base64 y viceversa. Admite salida segura para URL y la opción de omitir el relleno.',
+    steps: [
+      'Pega texto o elige un archivo para codificar; para decodificar, pega texto Base64.',
+      'Si quieres, selecciona el alfabeto seguro para URL o elimina el relleno.',
+      'Copia el resultado para usarlo donde lo necesites.',
+    ],
+    faq: [
+      { q: '¿Se sube mi texto?', a: 'No. La codificación y la decodificación se realizan únicamente en tu navegador.' },
+      { q: '¿Admite Unicode?', a: 'Sí. El texto se convierte a UTF-8 antes de codificarse en Base64, por lo que admite tildes y emojis.' },
+      { q: '¿Por qué falla la decodificación?', a: 'La entrada debe ser Base64 válido que contenga texto UTF-8. Se aceptan espacios y el relleno omitido.' },
+      { q: '¿Puedo codificar archivos?', a: 'Sí. Elige cualquier archivo y sus bytes se codificarán directamente; el resultado Base64 aparecerá como texto.' },
+      { q: '¿Qué es Base64 seguro para URL?', a: 'Sustituye + y / por - y _, evitando caracteres reservados en las URL.' },
+    ],
+  },
+  fr: {
+    title: 'Encoder et décoder du Base64 en ligne',
+    description: 'Encodez du texte UTF-8 en Base64 ou décodez du Base64 dans votre navigateur. Pratique pour les URL de données et le débogage. Aucun envoi.',
+    h1: 'Encoder et décoder du Base64',
+    intro: 'Convertissez du texte UTF-8 ou un fichier en Base64 et inversement. La sortie compatible avec les URL et la suppression du remplissage sont disponibles.',
+    steps: [
+      'Collez du texte ou choisissez un fichier à encoder ; pour décoder, collez du Base64.',
+      'Vous pouvez choisir l’alphabet compatible avec les URL ou supprimer le remplissage.',
+      'Copiez le résultat pour l’utiliser ailleurs.',
+    ],
+    faq: [
+      { q: 'Mon texte est-il envoyé ?', a: 'Non. L’encodage et le décodage s’effectuent uniquement dans votre navigateur.' },
+      { q: 'Unicode est-il pris en charge ?', a: 'Oui. Le texte est encodé en UTF-8 avant le Base64 ; les accents et les emojis fonctionnent donc.' },
+      { q: 'Pourquoi le décodage échoue-t-il ?', a: 'L’entrée doit être du Base64 valide contenant du texte UTF-8. Les espaces et l’absence de remplissage sont acceptés.' },
+      { q: 'Puis-je encoder des fichiers ?', a: 'Oui. Choisissez n’importe quel fichier : ses octets sont encodés directement et le résultat Base64 s’affiche sous forme de texte.' },
+      { q: 'Qu’est-ce que le Base64 compatible avec les URL ?', a: 'Il remplace + et / par - et _, ce qui évite les caractères réservés dans les URL.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

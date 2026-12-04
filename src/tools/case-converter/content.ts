@@ -38,4 +38,38 @@ export default {
       { q: 'Czy tekst jest wysyłany?', a: 'Nie. Wszystko zostaje w przeglądarce.' },
     ],
   },
+  es: {
+    title: 'Cambiar mayúsculas y minúsculas: título, oración y más',
+    description: 'Convierte texto a minúsculas, MAYÚSCULAS, estilo título, estilo oración, alternado o inverso en tu navegador.',
+    h1: 'Conversor de mayúsculas y minúsculas',
+    intro: 'Cambia el uso de mayúsculas de cualquier texto. Elige un modo y copia el resultado.',
+    steps: [
+      'Pega o escribe el texto.',
+      'Elige minúsculas, mayúsculas, estilo título, oración, alternado o inverso.',
+      'Copia el texto convertido.',
+    ],
+    faq: [
+      { q: '¿Qué es el estilo título?', a: 'Cada palabra comienza con mayúscula. Aquí también se capitalizan las palabras cortas para que el resultado sea predecible.' },
+      { q: '¿Qué es el estilo oración?', a: 'La primera letra de cada oración se escribe en mayúscula y el resto en minúscula.' },
+      { q: '¿Funciona con caracteres acentuados?', a: 'Sí. La conversión tiene en cuenta Unicode.' },
+      { q: '¿Se sube el texto?', a: 'No. Todo permanece en tu navegador.' },
+    ],
+  },
+  fr: {
+    title: 'Convertir la casse : minuscules, majuscules et titres',
+    description: 'Convertissez le texte en minuscules, MAJUSCULES, casse de titre, casse de phrase, alternée ou inversée dans votre navigateur.',
+    h1: 'Convertisseur de casse',
+    intro: 'Modifiez la casse de n’importe quel texte. Choisissez un mode et copiez le résultat.',
+    steps: [
+      'Collez ou saisissez votre texte.',
+      'Choisissez les minuscules, majuscules, la casse de titre ou de phrase, l’alternance ou l’inversion.',
+      'Copiez le texte converti.',
+    ],
+    faq: [
+      { q: 'Qu’est-ce que la casse de titre ?', a: 'Chaque mot commence par une majuscule. Les petits mots le sont aussi ici, pour un résultat prévisible.' },
+      { q: 'Qu’est-ce que la casse de phrase ?', a: 'La première lettre de chaque phrase est en majuscule ; le reste demeure en minuscules.' },
+      { q: 'Les caractères accentués sont-ils pris en charge ?', a: 'Oui. La conversion tient compte d’Unicode.' },
+      { q: 'Le texte est-il envoyé ?', a: 'Non. Tout reste dans votre navigateur.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

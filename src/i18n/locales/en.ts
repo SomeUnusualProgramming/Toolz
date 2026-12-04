@@ -1,5 +1,8 @@
 export const en = {
   langName: 'English',
+  locale: 'en-US',
+  advertisement: 'Advertisement',
+  consentLabel: 'Consent',
   skip: 'Skip to content',
   language: 'Language',
   homeTitle: 'Toolz: simple tools for files, text and numbers',

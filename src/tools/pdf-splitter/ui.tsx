@@ -10,7 +10,7 @@ const PDF_INPUT: ToolInput = {
   accept: ['application/pdf', '.pdf'],
   multiple: false,
   maxSizeMB: 50,
-  label: { en: 'PDF', pl: 'PDF' },
+  label: { en: 'PDF', pl: 'PDF', es: 'PDF', fr: 'PDF' },
 };
 
 const ISSUE_KEY: Record<FileIssue['reason'], string> = {
@@ -44,6 +44,18 @@ const T = {
     invalidRange: 'Sprawdź zakres. Numery stron muszą być dodatnie i istnieć w tym PDF.',
     readError: 'Nie udało się odczytać tego PDF.',
     done: 'Wyodrębniony PDF jest gotowy.',
+  },
+  es: {
+    choose: 'Elegir PDF', pages: 'Número de páginas', singlePage: 'Este PDF tiene 1 página.',
+    from: 'Desde la página', to: 'Hasta la página', range: 'Rango seleccionado',
+    extract: 'Extraer páginas', invalidRange: 'Comprueba el rango. Las páginas deben ser positivas y existir en este PDF.',
+    readError: 'No se pudo leer este PDF.', done: 'El PDF extraído está listo.',
+  },
+  fr: {
+    choose: 'Choisir un PDF', pages: 'Nombre de pages', singlePage: 'Ce PDF contient 1 page.',
+    from: 'De la page', to: 'À la page', range: 'Plage sélectionnée',
+    extract: 'Extraire les pages', invalidRange: 'Vérifiez la plage. Les pages doivent être positives et exister dans ce PDF.',
+    readError: 'Impossible de lire ce PDF.', done: 'Le PDF extrait est prêt.',
   },
 } as const;
 

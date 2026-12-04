@@ -79,6 +79,26 @@ const T = {
     copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
     noRows: 'Brak tabeli do podglądu.',
   },
+  es: {
+    csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', input: 'Entrada', output: 'Salida', table: 'Tabla', raw: 'Texto sin formato',
+    chooseFile: 'Elegir archivo', copy: 'Copiar', copied: 'Copiado', clear: 'Borrar', download: 'Descargar', convert: 'Convertir',
+    placeholderCsv: 'Pega aquí CSV, TSV o una tabla Markdown', placeholderJson: 'Pega aquí un array de objetos JSON',
+    separator: 'Separador', auto: 'Detectar automáticamente', comma: 'Coma', semicolon: 'Punto y coma', tab: 'Tabulador',
+    parseNumbers: 'Analizar números', parseJson: 'Analizar valores JSON de las celdas', skipEmptyFields: 'Omitir campos vacíos',
+    nullAsNull: 'Convertir campos vacíos en null', transpose: 'Transponer filas y columnas', minifyJson: 'Minificar JSON',
+    readError: 'No se pudo leer este archivo.', convertError: 'No se pudo convertir la entrada. Comprueba el formato y las opciones.',
+    copyError: 'No se pudo copiar. Comprueba los permisos del portapapeles.', noRows: 'No hay ninguna tabla para previsualizar.',
+  },
+  fr: {
+    csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', input: 'Entrée', output: 'Résultat', table: 'Tableau', raw: 'Texte brut',
+    chooseFile: 'Choisir un fichier', copy: 'Copier', copied: 'Copié', clear: 'Effacer', download: 'Télécharger', convert: 'Convertir',
+    placeholderCsv: 'Collez ici un CSV, TSV ou tableau Markdown', placeholderJson: 'Collez ici un tableau d’objets JSON',
+    separator: 'Séparateur', auto: 'Détection automatique', comma: 'Virgule', semicolon: 'Point-virgule', tab: 'Tabulation',
+    parseNumbers: 'Analyser les nombres', parseJson: 'Analyser les valeurs JSON des cellules', skipEmptyFields: 'Ignorer les champs vides',
+    nullAsNull: 'Convertir les champs vides en null', transpose: 'Transposer les lignes et les colonnes', minifyJson: 'Minifier JSON',
+    readError: 'Impossible de lire ce fichier.', convertError: 'Impossible de convertir l’entrée. Vérifiez le format et les options.',
+    copyError: 'Impossible de copier. Vérifiez les autorisations du presse-papiers.', noRows: 'Aucun tableau à prévisualiser.',
+  },
 } as const;
 
 function getDelimiter(separator: Separator, input: string): string {

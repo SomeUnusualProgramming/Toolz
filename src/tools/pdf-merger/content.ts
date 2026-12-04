@@ -33,4 +33,36 @@ export default {
       { q: 'Czy zostaną zakładki i linki?', a: 'Treść stron jest zachowana, ale metadane i zaawansowane elementy PDF mogą się różnić.' },
     ],
   },
+  es: {
+    title: 'Unir archivos PDF en línea',
+    description: 'Combina documentos PDF en el orden indicado. Une archivos de forma segura en tu navegador, sin subirlos a un servidor.',
+    h1: 'Unir PDF',
+    intro: 'Une varios archivos PDF en un solo documento. Se mantiene el orden en que los añades o vuelves a añadir.',
+    steps: [
+      'Añade los archivos PDF en el orden en que deben aparecer.',
+      'Usa Eliminar para cambiar la lista si es necesario.',
+      'Pulsa Unir PDF y descarga el documento combinado.',
+    ],
+    faq: [
+      { q: '¿Puedo cambiar el orden de los PDF?', a: 'Elimina un archivo y vuelve a añadirlo en la posición deseada.' },
+      { q: '¿Se suben los archivos PDF?', a: 'No. Los documentos se cargan y combinan localmente en tu navegador.' },
+      { q: '¿Se conservan los marcadores y enlaces?', a: 'Se conserva el contenido principal de las páginas, pero los metadatos y las funciones avanzadas pueden variar.' },
+    ],
+  },
+  fr: {
+    title: 'Fusionner des fichiers PDF en ligne',
+    description: 'Combinez des documents PDF dans l’ordre souhaité. Fusionnez les fichiers en toute sécurité dans votre navigateur, sans les envoyer à un serveur.',
+    h1: 'Fusionner des PDF',
+    intro: 'Réunissez plusieurs fichiers PDF dans un seul document. L’ordre d’ajout des fichiers est conservé.',
+    steps: [
+      'Ajoutez les fichiers PDF dans l’ordre souhaité.',
+      'Utilisez Supprimer pour modifier la liste si nécessaire.',
+      'Cliquez sur Fusionner les PDF et téléchargez le document obtenu.',
+    ],
+    faq: [
+      { q: 'Puis-je réorganiser les fichiers PDF ?', a: 'Supprimez un fichier, puis ajoutez-le à nouveau à la position souhaitée.' },
+      { q: 'Les fichiers PDF sont-ils envoyés ?', a: 'Non. Les documents sont chargés et fusionnés localement dans votre navigateur.' },
+      { q: 'Les signets et les liens sont-ils conservés ?', a: 'Le contenu principal des pages est conservé, mais les métadonnées et les fonctions avancées peuvent varier.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

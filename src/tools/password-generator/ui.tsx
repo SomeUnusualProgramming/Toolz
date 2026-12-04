@@ -23,6 +23,24 @@ const T = {
     copyOne: 'Kopiuj', error: 'Wybierz rodzaj znaków albo wpisz dozwolone znaki.',
     genericError: 'Reguły znaków są sprzeczne. Sprawdź dozwolone, wymagane i wykluczone znaki.',
   },
+  es: {
+    length: 'Longitud', count: 'Número de contraseñas', uppercase: 'Mayúsculas', lowercase: 'Minúsculas', numbers: 'Números',
+    symbols: 'Puntuación y símbolos', ambiguous: 'Excluir caracteres ambiguos', generate: 'Generar contraseñas',
+    copy: 'Copiar todas', copied: 'Copiado', strength: 'Seguridad estimada', bits: 'bits',
+    allowed: 'Caracteres permitidos (opcional; sustituyen los tipos de caracteres)',
+    required: 'Caracteres obligatorios', forbidden: 'Caracteres prohibidos',
+    copyOne: 'Copiar', error: 'Elige un tipo de carácter o introduce caracteres permitidos.',
+    genericError: 'Las reglas de caracteres son incompatibles. Revisa los caracteres permitidos, obligatorios y prohibidos.',
+  },
+  fr: {
+    length: 'Longueur', count: 'Nombre de mots de passe', uppercase: 'Majuscules', lowercase: 'Minuscules', numbers: 'Chiffres',
+    symbols: 'Ponctuation et symboles', ambiguous: 'Exclure les caractères ambigus', generate: 'Générer des mots de passe',
+    copy: 'Tout copier', copied: 'Copié', strength: 'Robustesse estimée', bits: 'bits',
+    allowed: 'Caractères autorisés (facultatif ; remplace les types de caractères)',
+    required: 'Caractères obligatoires', forbidden: 'Caractères interdits',
+    copyOne: 'Copier', error: 'Choisissez un type de caractère ou saisissez des caractères autorisés.',
+    genericError: 'Les règles de caractères sont incompatibles. Vérifiez les caractères autorisés, obligatoires et interdits.',
+  },
 } as const;
 
 export default function PasswordGenerator({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {

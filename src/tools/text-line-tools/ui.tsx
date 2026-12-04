@@ -33,6 +33,18 @@ const T = {
     placeholder: 'Wklej lub wpisz tekst…',
     copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
   },
+  es: {
+    input: 'Texto de entrada', output: 'Texto procesado', trim: 'Quitar espacios al principio y al final de cada línea',
+    removeEmpty: 'Eliminar líneas vacías', unique: 'Eliminar líneas duplicadas', sort: 'Ordenar líneas A–Z',
+    reverse: 'Invertir el orden de las líneas', copy: 'Copiar', copied: 'Copiado', clear: 'Borrar',
+    placeholder: 'Pega o escribe texto…', copyError: 'No se pudo copiar. Comprueba los permisos del portapapeles.',
+  },
+  fr: {
+    input: 'Texte source', output: 'Texte traité', trim: 'Supprimer les espaces au début et à la fin de chaque ligne',
+    removeEmpty: 'Supprimer les lignes vides', unique: 'Supprimer les lignes en double', sort: 'Trier les lignes A–Z',
+    reverse: 'Inverser l’ordre des lignes', copy: 'Copier', copied: 'Copié', clear: 'Effacer',
+    placeholder: 'Collez ou saisissez du texte…', copyError: 'Impossible de copier. Vérifiez les autorisations du presse-papiers.',
+  },
 } as const;
 
 const DEFAULT_OPTIONS: LineOptions = { trim: false, removeEmpty: false, unique: false, sort: false, reverse: false };
@@ -43,7 +55,7 @@ export default function TextLineTools({ lang, strings }: { lang: Lang; strings: 
   const [options, setOptions] = useState<LineOptions>(DEFAULT_OPTIONS);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
-  const output = useMemo(() => processLines(text, options, lang === 'pl' ? 'pl-PL' : 'en-US'), [text, options, lang]);
+  const output = useMemo(() => processLines(text, options, strings.locale), [text, options, strings.locale]);
 
   const toggle = (key: keyof LineOptions) => setOptions((current) => ({ ...current, [key]: !current[key] }));
 

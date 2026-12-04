@@ -4,6 +4,8 @@ import { SITE_NAME, strings } from '../i18n';
 import { homePath } from '../core/urls';
 const en = strings.en;
 const pl = strings.pl;
+const es = strings.es;
+const fr = strings.fr;
 ---
 <!doctype html>
 <html lang="en">
@@ -29,9 +31,13 @@ const pl = strings.pl;
           <h1 id="not-found-heading">{en.notFoundTitle}</h1>
           <p>{en.notFoundText}</p>
           <p class="muted" lang="pl">{pl.notFoundText}</p>
+          <p class="muted" lang="es">{es.notFoundText}</p>
+          <p class="muted" lang="fr">{fr.notFoundText}</p>
           <div class="actions">
             <a class="btn" href={homePath('en')}>{en.langName}</a>
             <a class="btn btn-quiet" href={homePath('pl')} lang="pl">{pl.langName}</a>
+            <a class="btn btn-quiet" href={homePath('es')} lang="es">{es.langName}</a>
+            <a class="btn btn-quiet" href={homePath('fr')} lang="fr">{fr.langName}</a>
           </div>
         </div>
       </section>

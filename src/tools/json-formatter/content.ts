@@ -37,4 +37,38 @@ export default {
       { q: 'Czy minifikacja tylko kasuje spacje?', a: 'Ponownie serializuje sparsowaną wartość do zwartego JSON. Niepoprawne dane nie są zmieniane.' },
     ],
   },
+  es: {
+    title: 'Formatear y validar JSON en línea',
+    description: 'Embellece, minifica y valida JSON en tu navegador. Consulta los errores de análisis al instante. No se sube nada: tus datos permanecen localmente.',
+    h1: 'Formateador de JSON',
+    intro: 'Pega JSON para darle formato, minificarlo o comprobar que sea válido. Toda la herramienta se ejecuta en tu dispositivo.',
+    steps: [
+      'Pega el JSON en el cuadro.',
+      'Elige el tamaño de sangría y pulsa Embellecer, o Minificar para obtener una sola línea.',
+      'Corrige los errores que indique el analizador y copia el resultado.',
+    ],
+    faq: [
+      { q: '¿Se envía mi JSON a un servidor?', a: 'No. El análisis y el formato se realizan únicamente en tu navegador.' },
+      { q: '¿Por qué aparece un error de análisis?', a: 'JSON es estricto: las claves deben llevar comillas dobles y no se permiten comas finales ni comentarios. El mensaje señala la zona del problema.' },
+      { q: '¿Puedo formatear un archivo grande?', a: 'Sí, para cargas habituales de API. Los textos enormes pueden ralentizar la pestaña porque todo se procesa en memoria.' },
+      { q: '¿Minificar solo elimina espacios?', a: 'El valor analizado se vuelve a serializar como JSON compacto. Las entradas no válidas no se modifican.' },
+    ],
+  },
+  fr: {
+    title: 'Formater et valider du JSON en ligne',
+    description: 'Embellissez, minifiez et validez du JSON dans votre navigateur. Les erreurs d’analyse apparaissent immédiatement. Rien n’est envoyé : vos données restent locales.',
+    h1: 'Formateur JSON',
+    intro: 'Collez du JSON pour le mettre en forme, le minifier ou vérifier sa validité. L’outil fonctionne entièrement sur votre appareil.',
+    steps: [
+      'Collez votre JSON dans le champ.',
+      'Choisissez la taille de l’indentation, puis cliquez sur Embellir, ou sur Minifier pour obtenir une seule ligne.',
+      'Corrigez les erreurs signalées par l’analyseur, puis copiez le résultat.',
+    ],
+    faq: [
+      { q: 'Mon JSON est-il envoyé à un serveur ?', a: 'Non. L’analyse et le formatage se font uniquement dans votre navigateur.' },
+      { q: 'Pourquoi ai-je une erreur d’analyse ?', a: 'JSON est strict : les clés doivent être entre guillemets doubles, sans virgule finale ni commentaire. Le message indique où chercher.' },
+      { q: 'Puis-je formater un gros fichier ?', a: 'Oui pour les charges utiles d’API habituelles. Les textes extrêmement volumineux peuvent ralentir l’onglet, car tout reste en mémoire.' },
+      { q: 'La minification supprime-t-elle seulement les espaces ?', a: 'La valeur analysée est resérialisée en JSON compact. Une entrée non valide n’est pas modifiée.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

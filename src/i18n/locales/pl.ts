@@ -2,6 +2,9 @@ import type { UIStrings } from './en';
 
 const pl: UIStrings = {
   langName: 'Polski',
+  locale: 'pl-PL',
+  advertisement: 'Reklama',
+  consentLabel: 'Zgoda',
   skip: 'Przejdź do treści',
   language: 'Język',
   homeTitle: 'Toolz: proste narzędzia do plików, tekstu i liczb',

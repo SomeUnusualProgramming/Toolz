@@ -29,6 +29,18 @@ const T = {
     clear: 'Wyczyść',
     copyError: 'Nie udało się skopiować. Sprawdź uprawnienia schowka.',
   },
+  es: {
+    input: 'Título o texto', placeholder: 'Pega o escribe texto…', separator: 'Separador de palabras',
+    hyphen: 'Guion (-)', underscore: 'Guion bajo (_)', result: 'Slug compatible con URL',
+    copy: 'Copiar', copied: 'Copiado', clear: 'Borrar',
+    copyError: 'No se pudo copiar. Comprueba los permisos del portapapeles.',
+  },
+  fr: {
+    input: 'Titre ou texte', placeholder: 'Collez ou saisissez du texte…', separator: 'Séparateur de mots',
+    hyphen: 'Tiret (-)', underscore: 'Tiret bas (_)', result: 'Slug compatible avec les URL',
+    copy: 'Copier', copied: 'Copié', clear: 'Effacer',
+    copyError: 'Impossible de copier. Vérifiez les autorisations du presse-papiers.',
+  },
 } as const;
 
 export default function SlugGenerator({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {

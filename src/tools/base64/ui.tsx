@@ -38,6 +38,20 @@ const T = {
     bad: 'Nie udało się zdekodować. Sprawdź, czy wejście jest poprawnym tekstem Base64.',
     fileError: 'Nie udało się odczytać wybranego pliku.',
   },
+  es: {
+    input: 'Entrada', output: 'Salida', encode: 'Codificar en Base64', decode: 'Decodificar Base64',
+    copy: 'Copiar resultado', copied: 'Copiado', clear: 'Borrar', placeholder: 'Pega o escribe texto…',
+    file: 'Codificar un archivo', urlSafe: 'Alfabeto seguro para URL (- y _)', noPadding: 'Omitir el relleno final (=)',
+    bad: 'No se pudo decodificar. Comprueba que la entrada sea texto Base64 válido.',
+    fileError: 'No se pudo leer el archivo seleccionado.',
+  },
+  fr: {
+    input: 'Entrée', output: 'Résultat', encode: 'Encoder en Base64', decode: 'Décoder du Base64',
+    copy: 'Copier le résultat', copied: 'Copié', clear: 'Effacer', placeholder: 'Collez ou saisissez du texte…',
+    file: 'Encoder un fichier', urlSafe: 'Alphabet compatible avec les URL (- et _)', noPadding: 'Supprimer le remplissage final (=)',
+    bad: 'Impossible de décoder. Vérifiez que l’entrée est du texte Base64 valide.',
+    fileError: 'Impossible de lire le fichier sélectionné.',
+  },
 } as const;
 
 export default function Base64Tool({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {

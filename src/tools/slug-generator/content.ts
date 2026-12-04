@@ -33,4 +33,36 @@ export default {
       { q: 'Czy tekst jest wysyłany?', a: 'Nie. Slug powstaje w całości w przeglądarce.' },
     ],
   },
+  es: {
+    title: 'Generador de slugs para URL claras y optimizadas para SEO',
+    description: 'Crea slugs legibles para URL a partir de títulos y textos. Elige guiones o guiones bajos; todo se procesa localmente en tu navegador.',
+    h1: 'Generador de slugs',
+    intro: 'Convierte un título en un segmento de URL limpio. Normaliza los caracteres acentuados, elimina la puntuación y unifica los separadores.',
+    steps: [
+      'Escribe o pega un título.',
+      'Elige guiones o guiones bajos entre las palabras.',
+      'Copia el slug generado.',
+    ],
+    faq: [
+      { q: '¿Qué es un slug de URL?', a: 'Es la parte legible de una URL que identifica una página y suele basarse en su título.' },
+      { q: '¿Se admiten caracteres acentuados?', a: 'Los caracteres latinos acentuados habituales se normalizan a sus equivalentes sin acento.' },
+      { q: '¿Se sube mi texto?', a: 'No. El slug se genera íntegramente en tu navegador.' },
+    ],
+  },
+  fr: {
+    title: 'Générateur de slugs pour URL claires et SEO',
+    description: 'Créez des slugs lisibles à partir de titres et de textes. Choisissez des tirets ou des tirets bas ; tout est traité localement dans votre navigateur.',
+    h1: 'Générateur de slugs',
+    intro: 'Transformez un titre en segment d’URL lisible. Les lettres accentuées sont normalisées, la ponctuation supprimée et les séparateurs uniformisés.',
+    steps: [
+      'Saisissez ou collez un titre.',
+      'Choisissez des tirets ou des tirets bas entre les mots.',
+      'Copiez le slug généré.',
+    ],
+    faq: [
+      { q: 'Qu’est-ce qu’un slug d’URL ?', a: 'C’est la partie lisible d’une URL qui identifie une page, généralement à partir de son titre.' },
+      { q: 'Les caractères accentués sont-ils pris en charge ?', a: 'Les caractères latins accentués courants sont normalisés en leurs équivalents sans accent.' },
+      { q: 'Mon texte est-il envoyé ?', a: 'Non. Le slug est généré entièrement dans votre navigateur.' },
+    ],
+  },
 } satisfies Localized<ToolContent>;

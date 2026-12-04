@@ -28,6 +28,16 @@ const T = {
     ok: 'Poprawny JSON',
     empty: 'Wklej JSON, aby go sformatować lub sprawdzić.',
   },
+  es: {
+    input: 'JSON', output: 'Resultado', indent: 'Sangría', format: 'Embellecer', minify: 'Minificar',
+    clear: 'Borrar', copy: 'Copiar', copied: 'Copiado', ok: 'JSON válido',
+    empty: 'Pega JSON para darle formato o validarlo.',
+  },
+  fr: {
+    input: 'JSON', output: 'Résultat', indent: 'Indentation', format: 'Embellir', minify: 'Minifier',
+    clear: 'Effacer', copy: 'Copier', copied: 'Copié', ok: 'JSON valide',
+    empty: 'Collez du JSON pour le formater ou le valider.',
+  },
 } as const;
 
 export default function JsonFormatter({ lang, strings }: { lang: Lang; strings: Record<string, string> }) {

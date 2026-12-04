@@ -11,7 +11,7 @@ const CROP_INPUT: ToolInput = {
   accept: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'],
   multiple: true,
   maxSizeMB: 25,
-  label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP' },
+  label: { en: 'PNG, JPG, WebP, GIF, BMP', pl: 'PNG, JPG, WebP, GIF, BMP', es: 'PNG, JPG, WebP, GIF, BMP', fr: 'PNG, JPG, WebP, GIF, BMP' },
 };
 
 const ISSUE_KEY: Record<FileIssue['reason'], string> = {
@@ -59,6 +59,20 @@ const T = {
     resizeHandle: 'Zmień rozmiar obszaru przycinania',
     process: 'Przetwórz obrazy',
     cropHint: 'Przeciągnij kadr, aby go ustawić. Zmień jego rozmiar za pomocą narożnika.',
+  },
+  es: {
+    format: 'Formato de salida', same: 'Igual que el original', png: 'PNG', jpg: 'JPG', webp: 'WebP',
+    crop: 'Recortar imagen', resize: 'Cambiar tamaño', maxWidth: 'Anchura máxima', percent: 'Escala', quality: 'Calidad',
+    ready: 'Tus imágenes están listas.', download: 'Descargar', remove: 'Eliminar', empty: 'Elige una o varias imágenes.',
+    resizeHandle: 'Cambiar tamaño del área de recorte', process: 'Procesar imágenes',
+    cropHint: 'Arrastra la selección para colocarla. Arrastra una esquina para cambiar su tamaño.',
+  },
+  fr: {
+    format: 'Format de sortie', same: 'Identique à l’original', png: 'PNG', jpg: 'JPG', webp: 'WebP',
+    crop: 'Recadrer l’image', resize: 'Redimensionner l’image', maxWidth: 'Largeur maximale', percent: 'Échelle', quality: 'Qualité',
+    ready: 'Vos images sont prêtes.', download: 'Télécharger', remove: 'Supprimer', empty: 'Choisissez une ou plusieurs images.',
+    resizeHandle: 'Redimensionner la zone de recadrage', process: 'Traiter les images',
+    cropHint: 'Faites glisser la sélection pour la positionner. Faites glisser un coin pour la redimensionner.',
   },
 } as const;
 

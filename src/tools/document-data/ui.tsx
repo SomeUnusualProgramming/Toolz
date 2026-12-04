@@ -10,7 +10,7 @@ const DOCUMENT_INPUT: ToolInput = {
   accept: ['.csv', '.tsv', '.json', '.txt', '.md', '.markdown', '.html', '.htm'],
   multiple: false,
   maxSizeMB: 50,
-  label: { en: 'CSV, JSON, TXT, MD, HTML', pl: 'CSV, JSON, TXT, MD, HTML' },
+  label: { en: 'CSV, JSON, TXT, MD, HTML', pl: 'CSV, JSON, TXT, MD, HTML', es: 'CSV, JSON, TXT, MD, HTML', fr: 'CSV, JSON, TXT, MD, HTML' },
 };
 
 const T = {
@@ -33,6 +33,26 @@ const T = {
     convert: 'Konwertuj', running: 'Konwersja…', download: 'Pobierz', ready: 'Gotowy plik jest dostępny.',
     remove: 'Wyczyść', invalid: 'Nie udało się przekonwertować danych. Sprawdź format i spróbuj ponownie.',
     privacy: 'Treść pozostaje na tym urządzeniu.',
+  },
+  es: {
+    operation: 'Operación', csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', jsonFormat: 'Formatear JSON',
+    toPdf: 'CSV/JSON → PDF', toEpub: 'TXT/Markdown/HTML → EPUB', source: 'Formato de origen', csv: 'CSV',
+    json: 'JSON', txt: 'Texto sin formato', md: 'Markdown', html: 'HTML', input: 'Introduce o pega el contenido',
+    placeholder: 'Pega o escribe el contenido aquí, o añade un archivo abajo', file: 'Cargar archivo', indent: 'Sangría', minify: 'Minificar JSON',
+    fileHint: 'CSV, JSON, TXT, Markdown y HTML · procesamiento local',
+    convert: 'Convertir', running: 'Convirtiendo…', download: 'Descargar', ready: 'Tu archivo está listo.',
+    remove: 'Borrar', invalid: 'No se pudo convertir la entrada. Comprueba el formato e inténtalo de nuevo.',
+    privacy: 'Tu contenido permanece en este dispositivo.',
+  },
+  fr: {
+    operation: 'Opération', csvJson: 'CSV → JSON', jsonCsv: 'JSON → CSV', jsonFormat: 'Formater JSON',
+    toPdf: 'CSV/JSON → PDF', toEpub: 'TXT/Markdown/HTML → EPUB', source: 'Format source', csv: 'CSV',
+    json: 'JSON', txt: 'Texte brut', md: 'Markdown', html: 'HTML', input: 'Saisissez ou collez le contenu',
+    placeholder: 'Collez ou saisissez votre contenu ici, ou ajoutez un fichier ci-dessous', file: 'Charger un fichier', indent: 'Indentation', minify: 'Minifier JSON',
+    fileHint: 'CSV, JSON, TXT, Markdown et HTML · traitement local',
+    convert: 'Convertir', running: 'Conversion…', download: 'Télécharger', ready: 'Votre fichier est prêt.',
+    remove: 'Effacer', invalid: 'Impossible de convertir l’entrée. Vérifiez son format et réessayez.',
+    privacy: 'Votre contenu reste sur cet appareil.',
   },
 } as const;
 
